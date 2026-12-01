@@ -359,7 +359,27 @@
       .bs-dynamic-access-row .bs-form-group:nth-child(2) { width: calc(100% - 140px); flex: unset; }
       .bs-mapel-grid { grid-template-columns: 1fr; }
     }
-</style>
+    body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    .main-content { scroll-behavior: smooth; }
+    .container { border: 1px solid #edf1f4; box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06), 0 8px 20px rgba(16, 24, 40, 0.06); }
+    .dashboard-section { animation: sectionFade 0.25s ease; }
+    @keyframes sectionFade { from { opacity: 0; } to { opacity: 1; } }
+    th, td { border-color: #e8edf1; }
+    th { background-color: #f1f5f8; letter-spacing: 0.3px; }
+    tbody tr { transition: background-color 0.15s ease; }
+    tbody tr:hover { background-color: #eaf4fb; }
+    input:hover:not(:focus), select:hover:not(:focus), textarea:hover:not(:focus) { border-color: #aab7c4; }
+    button:focus-visible, .icon-button:focus-visible, .switch input:focus-visible + .slider { outline: 2px solid #3498db; outline-offset: 2px; }
+    .modal { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); animation: modalBackdropFade 0.2s ease; }
+    .modal-content { animation: modalPop 0.22s ease; }
+    @keyframes modalBackdropFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalPop { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .main-content, .table-responsive { scrollbar-width: thin; scrollbar-color: #b8c4ce transparent; }
+    .main-content::-webkit-scrollbar, .table-responsive::-webkit-scrollbar { width: 8px; height: 8px; }
+    .main-content::-webkit-scrollbar-thumb, .table-responsive::-webkit-scrollbar-thumb { background: #b8c4ce; border-radius: 8px; }
+    .main-content::-webkit-scrollbar-thumb:hover, .table-responsive::-webkit-scrollbar-thumb:hover { background: #94a3b0; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+    </style>
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -938,7 +958,6 @@
     import { getDatabase, ref, push, onValue, update, remove, get, set, off, child, query, orderByChild, startAt, limitToLast } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, EmailAuthProvider, reauthenticateWithCredential, setPersistence, inMemoryPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
 
-
     const configAturan = {
         apiKey: "AIzaSyAoH-kHpL15GHnFa41ZdG7dWFUsUZ4QJKc",
         authDomain: "aturan-694fe.firebaseapp.com",
@@ -948,7 +967,6 @@
         messagingSenderId: "1008762962672",
         appId: "1:1008762962672:web:57815d4f3c49f211ebf835"
     };
-
 
     const config7 = {
         apiKey: "AIzaSyBkhBZw3oADXUAJ9FXY9-g7XBsSmQhzZVk",
@@ -960,7 +978,6 @@
         appId: "1:129712840107:web:ab10576fed95f735dd46ee"
     };
 
-
     const config8 = {
         apiKey: "AIzaSyAwilwwwEJ2MAdSf09BotxNH-z6RiXaHXY",
         authDomain: "abc-43e73.firebaseapp.com",
@@ -970,7 +987,6 @@
         messagingSenderId: "1043754727577",
         appId: "1:1043754727577:web:56c3732bf2a6ac900c2008"
     };
-
 
     const config9 = {
         apiKey: "AIzaSyBZ6JR3ggnUiZFQ-wdrewbfhzMUwFaGGzQ",
@@ -982,12 +998,10 @@
         appId: "1:1036605132828:web:2b59f91290d50afe304fd9"
     };
 
-
     const appAturan = initializeApp(configAturan, "appAturan");
     const app7 = initializeApp(config7, "app7");
     const app8 = initializeApp(config8, "app8");
     const app9 = initializeApp(config9, "app9");
-
 
     const authAturan = getAuth(appAturan);
     const dbAturan = getDatabase(appAturan);
@@ -1001,7 +1015,6 @@
     const auth9 = getAuth(app9);
     const db9 = getDatabase(app9);
 
-
     const defaultLocationCoordinate = '-7.868779, 110.284737';
     const THIRTY_DAYS_IN_MS = 30 * 24 * 60 * 60 * 1000;
     const FIFTEEN_MINUTES_IN_MS = 15 * 60 * 1000;
@@ -1009,7 +1022,6 @@
     const DASHBOARD_DISPLAY_GRACE_MS = 30 * 60 * 1000;
     const PROGRESS_STUCK_ZERO_MS = 10 * 60 * 1000;
     const PROGRESS_STUCK_MOVING_MS = 15 * 60 * 1000;
-
 
     function computeStuckThresholdMinutes(computedStatus, jumlahDijawab, totalSoal, examStartTime, lastAnswerSaveTimestamp) {
         if (computedStatus !== 'Sedang mengerjakan') return false;
@@ -1024,9 +1036,7 @@
         return (refTime && (Date.now() - refTime) > PROGRESS_STUCK_MOVING_MS) ? 15 : false;
     }
 
-
     let globalBankSoalUrl = '';
-
 
     function getDbForGrade(gradeInput) {
         const gradeStr = String(gradeInput).trim().toUpperCase();
@@ -1104,7 +1114,6 @@
 
     let lastSelectedTokens = { '7': 'DEFAULT', '8': 'DEFAULT', '9': 'DEFAULT' };
 
-
     window.bsApp = window.bsApp || {};
     let bsState = { mapels: [], gurus: {}, ujians: {}, akses: {}, bankSoal: [] };
     let bsGithubToken = null;
@@ -1132,13 +1141,11 @@
         document.getElementById(`sidebar-bs-tab-${tabId}`)?.classList.add('active');
     };
 
-
     function syncBankSoalSubmenuActive() {
         document.querySelectorAll('.submenu-item').forEach(b => b.classList.remove('active'));
         const activeLink = document.querySelector('.bs-nav-link.active');
         if (activeLink) document.getElementById(`sidebar-${activeLink.id}`)?.classList.add('active');
     }
-
 
     window.toggleBankSoalSubmenu = (buttonElement) => {
         const section = document.getElementById('bankSoalSection');
@@ -1151,7 +1158,6 @@
         if (caret) caret.classList.toggle('rotated', shouldOpen);
     };
 
-
     window.handleBankSoalSubmenuClick = (tabId) => {
         window.showSection('bankSoalSection');
         window.bsSwitchTab(tabId);
@@ -1161,7 +1167,6 @@
             document.getElementById('bankSoalCaret')?.classList.add('rotated');
         }
     };
-
 
     const sidebar = document.getElementById('sidebar');
     const loginSection = document.getElementById('loginSection');
@@ -1202,6 +1207,8 @@
     const formatDisplayTime = (dateTimeString) => { if (!dateTimeString) return '-'; const date = new Date(dateTimeString); return date.toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }); };
     const getNumericClass = (classString) => String(classString || '').match(/^(\d+)/)?.[1] || null;
     const escapeHtmlAttributeForJsString = (s) => String(s).replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&#x3E;');
+    const escapeHtml = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
     const showNotification = (message, isError = false) => {
         const n = document.getElementById('notification');
         n.innerText = message;
@@ -1299,7 +1306,6 @@
         await Promise.all(oneTimePromises);
     }
 
-
     function bsPopulateTahunAjaranDropdowns() {
         const date = new Date(), cy = date.getFullYear(), cm = date.getMonth();
         let las = (cm < 6) ? cy - 1 : cy;
@@ -1360,13 +1366,13 @@
     function bsRenderMapelTable() {
         const tb = document.getElementById('mapel-table-body');
         const sm = [...bsState.mapels].sort((a, b) => a.localeCompare(b));
-        tb.innerHTML = sm.length ? sm.map((m, i) => `<tr><td>${i + 1}</td><td>${m}</td><td class="bs-actions-cell"><button onclick="window.bsApp.editMapel(${bsState.mapels.indexOf(m)})"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z"></path></svg></button><button onclick="window.bsApp.deleteMapel(${bsState.mapels.indexOf(m)})"><svg class="delete-btn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></td></tr>`).join('') : `<tr><td colspan="3" class="bs-empty-state">Belum ada mata pelajaran.</td></tr>`;
+        tb.innerHTML = sm.length ? sm.map((m, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(m)}</td><td class="bs-actions-cell"><button onclick="window.bsApp.editMapel(${bsState.mapels.indexOf(m)})"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z"></path></svg></button><button onclick="window.bsApp.deleteMapel(${bsState.mapels.indexOf(m)})"><svg class="delete-btn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></td></tr>`).join('') : `<tr><td colspan="3" class="bs-empty-state">Belum ada mata pelajaran.</td></tr>`;
     }
 
     function bsRenderGuruTable() {
         const tb = document.getElementById('guru-table-body');
         const sg = Object.keys(bsState.gurus).sort((a, b) => bsState.gurus[a].nama.localeCompare(bsState.gurus[b].nama));
-        tb.innerHTML = sg.length ? sg.map((id, i) => `<tr><td>${i + 1}</td><td>${bsState.gurus[id].nama}</td><td>${bsState.gurus[id].username}</td><td>******</td><td class="bs-actions-cell"><button onclick="window.bsApp.editGuru('${id}')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z"></path></svg></button><button onclick="window.bsApp.deleteGuru('${id}')"><svg class="delete-btn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></td></tr>`).join('') : `<tr><td colspan="5" class="bs-empty-state">Belum ada guru.</td></tr>`;
+        tb.innerHTML = sg.length ? sg.map((id, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(bsState.gurus[id].nama)}</td><td>${escapeHtml(bsState.gurus[id].username)}</td><td>******</td><td class="bs-actions-cell"><button onclick="window.bsApp.editGuru('${id}')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z"></path></svg></button><button onclick="window.bsApp.deleteGuru('${id}')"><svg class="delete-btn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></td></tr>`).join('') : `<tr><td colspan="5" class="bs-empty-state">Belum ada guru.</td></tr>`;
     }
 
     function bsRenderUjianTable() {
@@ -1374,7 +1380,7 @@
         const au = [];
         for (const ta in bsState.ujians) for (const id in bsState.ujians[ta]) au.push({ id, ...bsState.ujians[ta][id], tahunAjaran: ta });
         au.sort((a, b) => b.tahunAjaran.localeCompare(a.tahunAjaran) || a.name.localeCompare(b.name));
-        tb.innerHTML = au.length ? au.map((u, i) => `<tr><td>${i + 1}</td><td>${u.name}</td><td>${u.tahunAjaran.replace('-','/')}</td><td><label class="bs-toggle-switch"><input type="checkbox" onchange="window.bsApp.toggleUjianStatus('${u.tahunAjaran}', '${u.id}')" ${u.active ? 'checked' : ''}><span class="slider"></span></label></td><td class="bs-actions-cell"><button onclick="window.bsApp.editUjian('${u.tahunAjaran}', '${u.id}')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z"></path></svg></button><button onclick="window.bsApp.deleteUjian('${u.tahunAjaran}', '${u.id}')"><svg class="delete-btn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></td></tr>`).join('') : `<tr><td colspan="5" class="bs-empty-state">Belum ada topik ujian.</td></tr>`;
+        tb.innerHTML = au.length ? au.map((u, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(u.name)}</td><td>${u.tahunAjaran.replace('-','/')}</td><td><label class="bs-toggle-switch"><input type="checkbox" onchange="window.bsApp.toggleUjianStatus('${u.tahunAjaran}', '${u.id}')" ${u.active ? 'checked' : ''}><span class="slider"></span></label></td><td class="bs-actions-cell"><button onclick="window.bsApp.editUjian('${u.tahunAjaran}', '${u.id}')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z"></path></svg></button><button onclick="window.bsApp.deleteUjian('${u.tahunAjaran}', '${u.id}')"><svg class="delete-btn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></td></tr>`).join('') : `<tr><td colspan="5" class="bs-empty-state">Belum ada topik ujian.</td></tr>`;
     }
 
     function bsRenderAksesTable() {
@@ -1383,7 +1389,7 @@
         tb.innerHTML = sg.length ? sg.map((gid, i) => {
             const al = bsState.akses[gid] || [];
             al.sort((a,b) => a.kelas - b.kelas || a.mapel.localeCompare(b.mapel));
-            return `<tr><td>${i + 1}</td><td><strong>${bsState.gurus[gid].nama}</strong></td><td style="white-space: normal;">${al.length ? al.map(a => `<span class="bs-akses-tag">Kelas ${a.kelas}: ${a.mapel}</span>`).join(' ') : '<span style="color: #95a5a6; font-style: italic;">Belum ada akses</span>'}</td><td class="bs-actions-cell"><button onclick="window.bsApp.editAksesGuru('${gid}')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z"></path></svg></button></td></tr>`;
+            return `<tr><td>${i + 1}</td><td><strong>${escapeHtml(bsState.gurus[gid].nama)}</strong></td><td style="white-space: normal;">${al.length ? al.map(a => `<span class="bs-akses-tag">Kelas ${a.kelas}: ${escapeHtml(a.mapel)}</span>`).join(' ') : '<span style="color: #95a5a6; font-style: italic;">Belum ada akses</span>'}</td><td class="bs-actions-cell"><button onclick="window.bsApp.editAksesGuru('${gid}')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z"></path></svg></button></td></tr>`;
         }).join('') : `<tr><td colspan="4" class="bs-empty-state">Belum ada data guru.</td></tr>`;
     }
 
@@ -1413,12 +1419,11 @@
                     const d3 = document.createElement('div'); d3.className = 'bs-accordion-item level-3';
                     const ml = g[ta][uj][kl];
 
-
                     ml.sort((a,b) => a.mapel.localeCompare(b.mapel));
 
                     let gh = `<div class="bs-mapel-grid">`;
                     ml.forEach(i => {
-                        gh += `<div class="bs-mapel-card"><div class="bs-mapel-info"><h4>${i.mapel}</h4><div class="bs-mapel-meta"><span class="bs-badge-count">${i.jmlSoal} Soal</span><span><small>${i.updateTerakhir}</small></span></div></div><button class="bs-btn-danger" style="padding: 6px; border-radius: 6px; border:none; cursor:pointer;" onclick='window.bsApp.deleteBankSoal(${JSON.stringify(i)})'><svg style="width:18px;height:18px;color:white;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></div>`;
+                        gh += `<div class="bs-mapel-card"><div class="bs-mapel-info"><h4>${escapeHtml(i.mapel)}</h4><div class="bs-mapel-meta"><span class="bs-badge-count">${i.jmlSoal} Soal</span><span><small>${i.updateTerakhir}</small></span></div></div><button class="bs-btn-danger" style="padding: 6px; border-radius: 6px; border:none; cursor:pointer;" onclick='window.bsApp.deleteBankSoal(${JSON.stringify(i)})'><svg style="width:18px;height:18px;color:white;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></div>`;
                     });
                     gh += `</div>`;
                     d3.innerHTML = `<div class="bs-accordion-header bs-level-3-header" onclick="window.bsApp.toggleAccordion(this)"><div class="bs-accordion-title-wrapper"><div class="bs-accordion-title" style="font-size: 0.95rem;"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:16px;height:16px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>Kelas ${kl}</div><button class="bs-btn-danger-sm" style="margin-left: auto;" onclick="event.stopPropagation(); window.bsApp.deleteHierarchy('kelas', '${ta}', '${uj}', '${kl}')" title="Hapus Kelas"><svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></div><svg class="bs-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></div><div class="bs-accordion-content">${gh}</div>`;
@@ -1482,7 +1487,7 @@
     };
 
     function bsRenderModalAccessList() {
-        document.getElementById('bs-dynamic-access-list').innerHTML = bsTempAccessList.map((it, i) => `<div class="bs-dynamic-access-row"><div class="bs-form-group" style="flex:0 0 auto;width:80px;"><label class="text-xs uppercase font-bold" style="color:#3498db;">Kelas</label><select class="bs-form-control" style="text-align:center;" onchange="window.bsApp.updateAccessRow(${i},'kelas',this.value)"><option value="7" ${it.kelas==='7'?'selected':''}>7</option><option value="8" ${it.kelas==='8'?'selected':''}>8</option><option value="9" ${it.kelas==='9'?'selected':''}>9</option></select></div><div class="bs-form-group" style="flex:1;"><label class="text-xs uppercase font-bold" style="color:#3498db;">Mata Pelajaran</label><select class="bs-form-control" onchange="window.bsApp.updateAccessRow(${i},'mapel',this.value)">${bsState.mapels.map(m=>`<option value="${m}" ${it.mapel===m?'selected':''}>${m}</option>`).join('')}</select></div>${i>0?`<button type="button" class="bs-remove-row-btn" onclick="window.bsApp.removeTempAccess(${i})"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>`:'<div style="width:42px;"></div>'}</div>`).join('');
+        document.getElementById('bs-dynamic-access-list').innerHTML = bsTempAccessList.map((it, i) => `<div class="bs-dynamic-access-row"><div class="bs-form-group" style="flex:0 0 auto;width:80px;"><label class="text-xs uppercase font-bold" style="color:#3498db;">Kelas</label><select class="bs-form-control" style="text-align:center;" onchange="window.bsApp.updateAccessRow(${i},'kelas',this.value)"><option value="7" ${it.kelas==='7'?'selected':''}>7</option><option value="8" ${it.kelas==='8'?'selected':''}>8</option><option value="9" ${it.kelas==='9'?'selected':''}>9</option></select></div><div class="bs-form-group" style="flex:1;"><label class="text-xs uppercase font-bold" style="color:#3498db;">Mata Pelajaran</label><select class="bs-form-control" onchange="window.bsApp.updateAccessRow(${i},'mapel',this.value)">${bsState.mapels.map(m=>`<option value="${escapeHtml(m)}" ${it.mapel===m?'selected':''}>${escapeHtml(m)}</option>`).join('')}</select></div>${i>0?`<button type="button" class="bs-remove-row-btn" onclick="window.bsApp.removeTempAccess(${i})"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>`:'<div style="width:42px;"></div>'}</div>`).join('');
     }
 
     window.bsApp.updateAccessRow = (i, f, v) => { if(bsTempAccessList[i]) bsTempAccessList[i][f] = v; };
@@ -1548,12 +1553,10 @@
     document.getElementById('empty-guru-btn').addEventListener('click', () => window.bsApp.emptyGuru());
     document.getElementById('add-ujian-btn').addEventListener('click', () => { const f = document.getElementById('bs-ujian-form'); f.reset(); delete f.dataset.id; document.getElementById('bs-ujian-modal-ta-select').value = document.getElementById('bs-ujian-modal-ta-select').options[0].value; bsOpenModal('ujian'); });
 
-
     function setupRealtimeListeners() {
         let loadedListeners = 0;
         let initialLoadDone = false;
         let uiUpdateTimeout = null;
-
 
         const checkLoadComplete = () => {
             if (!initialLoadDone) {
@@ -1671,7 +1674,6 @@
                     for (const stuId in val) {
                         const data = val[stuId];
 
-
                         if (data.lastAccessTimestamp) {
                             const trackingKey = `${key}_${stuId}`;
 
@@ -1683,7 +1685,6 @@
                             }
                         }
 
-
                         if (data.isLoggedIn && data.lastResetTime && data.examStartTime) {
                             const timeOffline = Date.now() - data.lastResetTime;
 
@@ -1693,7 +1694,6 @@
                             autoUpdates[`${stuId}/lastResetTime`] = null;
                             hasAutoUpdates = true;
 
-
                             val[stuId].examStartTime = newExamStartTime;
                             delete val[stuId].lastResetTime;
                         }
@@ -1702,7 +1702,6 @@
 
                         update(r, autoUpdates).catch(err => console.error("Gagal auto-resume waktu:", err));
                     }
-
 
                     tokenAccessStatus[key] = val;
                     triggerDebouncedUIUpdate();
@@ -1737,7 +1736,6 @@
         });
     }
 
-
     function updateStuckBadge() {
         const badge = document.getElementById('stuckStudentBadge');
         if (!badge) return;
@@ -1749,7 +1747,6 @@
                 const a = perStudent[studentIdPadded];
                 if (!a || !a.isLoggedIn) return;
                 if (submittedExamsCache[fbKey]?.[studentIdPadded]?.isSubmitted) return;
-
 
                 const last = a.lastAccessTimestamp || 0;
                 let gap = 0;
@@ -1782,7 +1779,6 @@
         if (!visibleSection) return;
 
         updateDashboard();
-
 
         const actionMap = {
             'tokenSection': renderTokenTable,
@@ -2278,7 +2274,6 @@
 
         const bankSoalKelas = bsBankSoalCache[`${getNumericClass(kelasVal)}`] || [];
 
-
         let tersediaTahun = new Set();
         let tersediaUjian = new Set();
         let tersediaMapel = new Set();
@@ -2309,7 +2304,7 @@
         resetSelect(mapelSel, '-- Pilih Mata Pelajaran --');
         if (taSel.value && ujianSel.value) {
              bankSoalKelas.filter(b => b.tahunAjaran === taSel.value.replace(/\//g, '-') && b.ujian === ujianSel.value).forEach(b => tersediaMapel.add(b.mapel));
-             Array.from(tersediaMapel).sort().forEach(mapel => { mapelSel.innerHTML += `<option value="${mapel}">${mapel}</option>`; });
+             Array.from(tersediaMapel).sort().forEach(mapel => { mapelSel.innerHTML += `<option value="${escapeHtml(mapel)}">${escapeHtml(mapel)}</option>`; });
              mapelSel.disabled = false;
         }
         if (selectedMapel && mapelSel.querySelector(`option[value="${selectedMapel}"]`)) mapelSel.value = selectedMapel;
@@ -2332,7 +2327,6 @@
 
         if (bankSoalData) {
             const soalCount = bankSoalData.jmlSoal;
-
 
             let countPG = 0, countPGK = 0, countBS = 0;
             if (bankSoalData.kunjab) {
@@ -2455,7 +2449,6 @@
         document.getElementById('editModal').style.display = 'none';
     };
 
-
     window.openExamStatusModal = () => {
         populateExamSelectionDropdowns();
         document.getElementById('examStatusModal').style.display = 'flex';
@@ -2463,7 +2456,6 @@
     window.closeExamStatusModal = () => {
         document.getElementById('examStatusModal').style.display = 'none';
     };
-
 
     window.onclick = (event) => {
         if (event.target.classList.contains('modal')) {
@@ -2473,7 +2465,6 @@
             else event.target.style.display = 'none';
         }
     };
-
 
     window.attachEventListeners = function() {
         document.getElementById('tokenSearchSubject').addEventListener('keyup', renderTokenTable);
@@ -2548,7 +2539,6 @@
                     const submittedSnap = await get(ref(targetDb, `submitted_exams/${token.key}`));
                     const submittedVal = submittedSnap.val() || {};
 
-
                     const fetchMissingAnswers = [];
                     const missingStudentIds = [];
 
@@ -2559,7 +2549,6 @@
                             fetchMissingAnswers.push(get(ref(targetDb, `student_answers/${token.key}/${studentId}`)));
                         }
                     }
-
 
                     let answersVal = null;
                     if (fetchMissingAnswers.length > 0) {
@@ -2591,7 +2580,6 @@
                 if (res) {
                     let submittedData = res.submittedVal;
 
-
                     if (res.answersVal) {
                         const numericClass = getNumericClass(res.tokenData.kelas);
                         const bankSoalArray = bsBankSoalCache[numericClass] || [];
@@ -2617,7 +2605,6 @@
                                 update(ref(res.targetDb), updates).catch(err => console.error("Gagal patch nilai otomatis:", err));
                             }
                         }
-
 
                         if (!studentAnswersCache[res.key]) studentAnswersCache[res.key] = {};
                         Object.assign(studentAnswersCache[res.key], res.answersVal);
@@ -2713,7 +2700,6 @@
 
         consolidatedTokens.forEach((data, index) => {
             const row = document.createElement('tr');
-
 
             const isExpired = !data.isForceActive && (nowTime >= new Date(data.endTime).getTime());
             if (isExpired) {
@@ -2844,7 +2830,6 @@
         } catch (err) { showNotification("Gagal menghapus: " + err.message, true); } finally { loadingOverlay.style.display = 'none'; closeDeleteModal(); }
     };
 
-
     window.toggleStudentManagementSelection = (key) => {
         if (selectedManagementKeys.has(key)) { selectedManagementKeys.delete(key); } else { selectedManagementKeys.add(key); }
         updateManagementBulkControlVisibility();
@@ -2880,7 +2865,6 @@
             floatingManagementBulkActions.classList.remove('visible');
         }
     }
-
 
     window.openBulkEditStudentModal = () => {
         document.getElementById('bulkEditCount').innerText = selectedManagementKeys.size;
@@ -2962,7 +2946,6 @@
         }
     };
 
-
     window.openBulkDeleteStudentModal = () => {
         document.getElementById('bulkDeleteCount').innerText = selectedManagementKeys.size;
         document.getElementById('bulkDeleteStudentModal').style.display = 'flex';
@@ -3037,9 +3020,9 @@
                         <span>${(page - 1) * selectedItemsPerPage + index + 1}</span>
                     </div>
                 </td>
-                <td>${student.id}</td>
-                <td>${student.name}</td>
-                <td>${student.class}</td>
+                <td>${escapeHtml(student.id)}</td>
+                <td>${escapeHtml(student.name)}</td>
+                <td>${escapeHtml(student.class)}</td>
                 <td>${padRoomNumber(student.room)}</td>
                 <td>
                     <div class="action-buttons-group">
@@ -3130,7 +3113,6 @@
                 }
             });
 
-
             let timeSinceLastPing = 0;
             if (lastAccessTimestamp > 0 && activeFbKey) {
                 const trackingKey = `${activeFbKey}_${studentIdPadded}`;
@@ -3141,7 +3123,6 @@
                 } else {
                     timeSinceLastPing = Date.now() - lastAccessTimestamp;
                 }
-
 
                 if ((Date.now() - lastAccessTimestamp) > 300000) {
                     timeSinceLastPing = Date.now() - lastAccessTimestamp;
@@ -3158,7 +3139,6 @@
                 }
             }
             else if (hasAccessedAny) computedStatus = 'Belum Login (reset)';
-
 
             const stuckMinutes = computeStuckThresholdMinutes(computedStatus, jumlahDijawab, totalSoal, examStartTime, lastAnswerSaveTimestamp);
             const isStuck = !!stuckMinutes;
@@ -3266,7 +3246,6 @@
                 const deleteDisabled = !isSubmitted;
                 const actionButtonsHtml = `<button class="icon-button reset" onclick="promptResetStudent('${student.key}', '${student.id}', '${escape(student.name)}', '${student.class}')" title="Reset Status Login" ${resetDisabled ? 'disabled' : ''}><i class="fas fa-redo"></i></button><button class="icon-button submit" onclick="promptSubmitAnswer('${student.key}', '${student.id}', '${escape(student.name)}', '${student.class}')" title="Kirim Jawaban Manual" ${submitDisabled ? 'disabled' : ''}><i class="fas fa-paper-plane"></i></button><button class="icon-button erase" onclick="promptDeleteAnswer('${student.key}', '${student.id}', '${escape(student.name)}', '${student.class}')" title="Hapus Jawaban" ${deleteDisabled ? 'disabled' : ''}><i class="fas fa-eraser"></i></button>`;
 
-
                 let progresHtml = '<td style="text-align: center; color: #bdc3c7;">-</td>';
                 const stuckBadge = student._isStuck ? ` <i class="fas fa-triangle-exclamation" style="color:#c0392b;" title="Lebih ${student._stuckMinutes} menit tidak ada aktivitas. Cek koneksi/device siswa ini."></i>` : '';
                 if (isSubmitted) {
@@ -3283,7 +3262,7 @@
                     }
                 }
 
-                row.innerHTML = `<td style="text-align: center;"><div style="display: flex; align-items: center; justify-content: center; gap: 5px;"><input type="checkbox" class="status-checkbox" value="${student.key}" style="margin: 0; width: 16px; height: 16px;" ${isChecked ? 'checked' : ''} onchange="toggleStudentStatusSelection('${student.key}')"><span>${(page - 1) * selectedItemsPerPage + index + 1}</span></div></td><td>${student.id}</td><td>${student.name}</td><td>${student.class}</td><td>${padRoomNumber(student.room)}</td>${statusCellHtml}${sisaWaktuHtml}${progresHtml}<td><div class="action-buttons-group">${actionButtonsHtml}</div></td>`;
+                row.innerHTML = `<td style="text-align: center;"><div style="display: flex; align-items: center; justify-content: center; gap: 5px;"><input type="checkbox" class="status-checkbox" value="${student.key}" style="margin: 0; width: 16px; height: 16px;" ${isChecked ? 'checked' : ''} onchange="toggleStudentStatusSelection('${student.key}')"><span>${(page - 1) * selectedItemsPerPage + index + 1}</span></div></td><td>${escapeHtml(student.id)}</td><td>${escapeHtml(student.name)}</td><td>${escapeHtml(student.class)}</td><td>${padRoomNumber(student.room)}</td>${statusCellHtml}${sisaWaktuHtml}${progresHtml}<td><div class="action-buttons-group">${actionButtonsHtml}</div></td>`;
                 fragment.appendChild(row);
             }
         });
@@ -3416,7 +3395,7 @@
         tbody.innerHTML = '';
         pendingBulkActionStudents.forEach(item => {
             const row = document.createElement('tr');
-            row.innerHTML = `<td>${item.student.id}</td><td>${item.student.name}</td><td>${item.student.class}</td><td style="color: ${statusColor}; font-weight: bold;">${item.status}</td>`;
+            row.innerHTML = `<td>${escapeHtml(item.student.id)}</td><td>${escapeHtml(item.student.name)}</td><td>${escapeHtml(item.student.class)}</td><td style="color: ${statusColor}; font-weight: bold;">${item.status}</td>`;
             tbody.appendChild(row);
         });
 
@@ -3521,7 +3500,6 @@
         localStorage.setItem('lastSelectedTokens', JSON.stringify(lastSelectedTokens));
         showNotification('Pilihan ujian disimpan.');
         manageTokenListeners();
-
 
         closeExamStatusModal();
         renderStudentStatusTable(1);
@@ -3629,7 +3607,6 @@
         });
     };
 
-
     function loadSetlokasiSettings() { return new Promise(r => onValue(ref(dbAturan, 'setlokasi'), s => { const val=s.val()||{}; isLocationEnabledAdmin=val.isLocationEnabled||!1; allowedRadiusMeterAdmin=(val.allowedRadiusKm||0.075)*1000; currentLocationKeyAdmin=val.currentKey||''; keyLastGeneratedAdmin=val.keyLastGenerated||0; if(isLocationEnabledAdmin && Date.now()-keyLastGeneratedAdmin > FIFTEEN_MINUTES_IN_MS) update(ref(dbAturan,'setlokasi'),{currentKey:generateRandomKey(5),keyLastGenerated:Date.now()}); r(); }, {onlyOnce:!0})); }
 
     function loadMinDurationSettings() { return new Promise(r => onValue(ref(dbAturan, 'min_duration_settings'), s => { const val=s.val()||{}; isMinDurationEnabledAdmin=val.isMinDurationEnabled||!1; minSubmitDurationSecondsAdmin=val.minDurationSeconds||1800; r(); }, {onlyOnce:!0})); }
@@ -3644,8 +3621,6 @@
     const customButtonsRef = () => ref(dbAturan, 'publicSettings/customButtons');
 
     function loadCustomButtons() { return new Promise(r => onValue(customButtonsRef(), s => { customButtonsCache = s.val() || {}; r(); }, { onlyOnce: true })); }
-
-    const escapeHtml = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     function renderCustomButtonTable() {
         const body = document.getElementById('customButtonTableBody');
@@ -3745,14 +3720,12 @@
     function updateHighlightCards() {
         const now = Date.now();
 
-
         let upcomingOrActiveTokens = { '7': 0, '8': 0, '9': 0 };
         let expiredTokens = { '7': 0, '8': 0, '9': 0 };
 
         Array.from(consolidatedTokensMap.values()).forEach(t => {
             const grade = getNumericClass(t.kelas);
             if (!grade) return;
-
 
             const isExpired = !t.isForceActive && (now >= new Date(t.endTime).getTime());
 
@@ -3763,13 +3736,11 @@
             }
         });
 
-
         let students = { '7': 0, '8': 0, '9': 0 };
         studentCache.forEach(s => {
             const grade = getNumericClass(s.class);
             if (students[grade] !== undefined) students[grade]++;
         });
-
 
         const locStatus = isLocationEnabledAdmin ? 'ON' : 'OFF';
         const locColor = isLocationEnabledAdmin ? '#27ae60' : '#e74c3c';
@@ -4231,13 +4202,13 @@
         });
         const examColumns = Array.from(uniqueColsMap.values());
 
-        scoreTableHeader.innerHTML = `<tr><th>NO</th><th>NAMA SISWA</th><th>KELAS</th>${examColumns.map(col => `<th class="vertical-header" title="${col.mapel} - ${col.ujian} (${col.ta})"><div class="v-text">${generateSmartAbbreviation(col.mapel)} <span style="font-weight:normal; font-size:0.9em;">(${col.ujian})</span></div></th>`).join('')}</tr>`;
+        scoreTableHeader.innerHTML = `<tr><th>NO</th><th>NAMA SISWA</th><th>KELAS</th>${examColumns.map(col => `<th class="vertical-header" title="${escapeHtml(col.mapel)} - ${escapeHtml(col.ujian)} (${escapeHtml(col.ta)})"><div class="v-text">${escapeHtml(generateSmartAbbreviation(col.mapel))} <span style="font-weight:normal; font-size:0.9em;">(${escapeHtml(col.ujian)})</span></div></th>`).join('')}</tr>`;
 
         const scoresForPage = filteredScores.slice((page - 1) * selectedItemsPerPage, page * selectedItemsPerPage);
         scoreTableBody.innerHTML = '';
         scoresForPage.forEach((student, index) => {
             const row = document.createElement('tr');
-            let rowContent = `<td>${(page - 1) * selectedItemsPerPage + index + 1}</td><td>${student.name}</td><td>${student.class}</td>`;
+            let rowContent = `<td>${(page - 1) * selectedItemsPerPage + index + 1}</td><td>${escapeHtml(student.name)}</td><td>${escapeHtml(student.class)}</td>`;
             examColumns.forEach(col => {
                 let score = '-';
                 let isExpired = false;
@@ -4334,12 +4305,9 @@
     setInterval(updateTime, 1000);
     updateTime();
 
-
     const autoSubmitInProgress = new Set();
 
-
     setInterval(updateStuckBadge, 5000);
-
 
     setInterval(() => {
         const timerElements = document.querySelectorAll('.live-student-timer');
@@ -4360,7 +4328,6 @@
 
                 const trackingKey = `${tokenKey}_${studentId}`;
 
-
                 if (!autoSubmitInProgress.has(trackingKey)) {
                     autoSubmitInProgress.add(trackingKey);
                     executeAutoSubmitSiswa(studentId, sClass, tokenKey, trackingKey);
@@ -4369,13 +4336,11 @@
 
                 el.innerText = formatSecondsToHMS(Math.floor(remainingMs / 1000));
 
-
                 if (remainingMs <= 300000) {
                     el.style.color = '#e74c3c';
                 }
             }
         });
-
 
         if (document.getElementById('studentStatusSection').style.display === 'block') {
             let shouldRefresh = false;
@@ -4398,7 +4363,6 @@
                             break;
                         }
 
-
                         if (!s._isStuck && computeStuckThresholdMinutes(s._computedStatus, s._jumlahDijawab, s._totalSoal, s._examStartTime, s._lastAnswerSaveTimestamp)) {
                             shouldRefresh = true;
                             break;
@@ -4411,7 +4375,6 @@
             }
         }
     }, 1000);
-
 
     async function executeAutoSubmitSiswa(studentId, sClass, fbKeyToSubmit, trackingKey) {
         const studentGrade = getNumericClass(sClass);
@@ -4439,7 +4402,6 @@
         if (authAturan.currentUser && isLocationEnabledAdmin) loadSetlokasiSettings();
         periksaAndUpdateStatusToken();
     }, 10 * 1000);
-
 </script>
 </body>
 </html>
