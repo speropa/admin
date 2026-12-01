@@ -5,8 +5,8 @@
   <title>Panel Admin Ujian (Multi-Server)</title>
   <meta name="viewport" content="width=device-width, initial-scale=0.67" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
-  <style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+<style>
     html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
     body { font-family: 'Inter', sans-serif; background-color: #f4f7f6; display: flex; width: 100%; }
     .sidebar { width: 220px; background-color: #2c3e50; color: white; padding: 20px; box-shadow: 2px 0 10px rgba(0,0,0,0.1); display: none; flex-direction: column; align-items: center; position: sticky; top: 0; height: 100vh; overflow-y: auto; flex-shrink: 0; z-index: 20; box-sizing: border-box; transition: width 0.3s ease; }
@@ -21,7 +21,7 @@
     .sidebar-nav button .menu-text { transition: opacity 0.3s ease; }
     .sidebar-nav button:hover { background-color: #34495e; transform: translateX(5px); }
     .sidebar-nav button.active { background-color: #3498db; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
-    /* Submenu dropdown (Bank Soal) */
+
     .sidebar-nav button .submenu-caret { margin-left: auto; width: auto; font-size: 0.85em; transition: transform 0.3s ease; }
     .sidebar-nav button .submenu-caret.rotated { transform: rotate(180deg); }
     .sidebar-submenu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; margin-bottom: 0; }
@@ -29,7 +29,7 @@
     .sidebar-nav .sidebar-submenu button.submenu-item { padding: 9px 20px 9px 52px; margin-bottom: 4px; font-size: 14px; color: #ecf0f1; background-color: rgba(255,255,255,0.05); }
     .sidebar-nav .sidebar-submenu button.submenu-item:hover { background-color: #34495e; }
     .sidebar-nav .sidebar-submenu button.submenu-item.active { background-color: #2980b9; font-weight: bold; box-shadow: none; }
-    /* Badge jumlah siswa bermasalah di menu Status Peserta */
+
     #studentStatusMenuBtn { position: relative; }
     .menu-badge { margin-left: auto; background-color: #e74c3c; color: white; font-size: 12px; font-weight: bold; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; display: none; align-items: center; justify-content: center; box-sizing: border-box; animation: badgePulse 1.5s infinite; }
     .menu-badge.show { display: inline-flex; }
@@ -103,7 +103,7 @@
     #minDurationSettingsTableBody td, #shuffleSettingsTableBody td { text-align: center; }
     .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; overflow-y: auto; padding: 20px 0; }
     .modal-content { background: #fff; padding: 30px; border-radius: 10px; width: 90%; max-width: 450px; box-sizing: border-box; box-shadow: 0 8px 16px rgba(0,0,0,0.2); text-align: left; margin: auto; position: relative; }
-    
+
     .modal-container-flex { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; align-items: flex-start; width: 100%; max-width: 1400px; padding: 20px; box-sizing: border-box; }
     .modal-container-flex .modal-content { margin: 0; width: 100%; max-width: 400px; flex-shrink: 0; }
 
@@ -181,14 +181,19 @@
     .password-input-container input { padding-right: 40px; margin: 0; }
     .password-input-container .toggle-password { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #7f8c8d; font-size: 1.2em; }
     .password-input-container .toggle-password:hover { color: #2c3e50; }
-    .set-pilih-kelas-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-    @media (min-width: 768px) { .set-pilih-kelas-grid { grid-template-columns: 1fr 1fr; } }
     .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
     .card h3 { color: #2c3e50; margin-top: 0; margin-bottom: 15px; text-align: left; }
-    .setting-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
-    .setting-group > div { display: flex; align-items: center; justify-content: space-between; }
-    .setting-group label { flex-shrink: 0; font-weight: bold; margin-right: 10px; }
-    .setting-group input[type="url"] { flex-grow: 1; margin: 0; padding: 8px 12px; font-size: 14px; }
+    #customButtonTable td.link-cell { word-break: break-all; }
+    #customButtonTable td.link-cell a { color: #3498db; text-decoration: none; }
+    .color-badge { display: inline-block; padding: 4px 12px; border-radius: 4px; color: #fff; font-weight: bold; font-size: 12px; }
+    .color-badge.blue, .color-option.blue span { background-color: #007bff; }
+    .color-badge.orange, .color-option.orange span { background-color: #ff9900; }
+    .color-badge.maroon, .color-option.maroon span { background-color: #800000; }
+    .color-picker { display: flex; gap: 8px; margin-bottom: 10px; }
+    .color-option { flex: 1; margin: 0; cursor: pointer; }
+    .color-option input { display: none; }
+    .color-option span { display: block; text-align: center; padding: 10px 0; border-radius: 6px; color: #fff; font-weight: bold; font-size: 13px; opacity: 0.45; border: 3px solid transparent; }
+    .color-option input:checked + span { opacity: 1; border-color: #2c3e50; }
     .switch { position: relative; display: inline-block; width: 40px; height: 20px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 20px; }
@@ -196,31 +201,23 @@
     input:checked + .slider { background-color: #2196F3; }
     input:focus + .slider { box-shadow: 0 0 1px #2196F3; }
     input:checked + .slider:before { transform: translateX(20px); }
-    .info-list { list-style: none; padding: 0; }
-    .info-list-item { display: flex; flex-direction: column; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 0.95em; }
-    .info-list-item:last-child { border-bottom: none; }
-    .info-list-item div:first-child { display: flex; align-items: center; font-weight: bold; color: #333; margin-bottom: 4px; }
-    .info-list-item .link-info { font-size: 0.9em; color: #666; margin-left: 18px; word-break: break-all; }
-    .info-list-item a { color: #3498db; text-decoration: none; word-break: break-all; margin-left: 5px; }
-    .info-list-item .delete-button { background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 1em; padding: 0 5px; flex-shrink: 0; }
-    .status-indicator { width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; display: inline-block; vertical-align: middle; }
     .sidebar .footer { margin-top: auto; width: 100%; text-align: center; }
     .floating-bulk-actions { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); background-color: #2c3e50; padding: 15px 25px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 15px; z-index: 9999; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.27); }
     .floating-bulk-actions.visible { transform: translateX(-50%) translateY(0); }
     .floating-bulk-actions span { color: white; font-weight: bold; margin-right: 10px; border-right: 1px solid #7f8c8d; padding-right: 15px; }
     .floating-bulk-actions button { margin: 0; padding: 8px 20px; border-radius: 25px; font-size: 14px; box-shadow: none; }
-    
+
     :root {
-        --bs-primary-color: #3498db; 
+        --bs-primary-color: #3498db;
         --bs-primary-hover: #2980b9;
-        --bs-primary-light: #ebf5fb; 
+        --bs-primary-light: #ebf5fb;
         --bs-secondary-color: #95a5a6;
         --bs-secondary-hover: #7f8c8d;
         --bs-success-color: #27ae60;
         --bs-success-hover: #219150;
         --bs-danger-color: #e74c3c;
         --bs-danger-hover: #c0392b;
-        --bs-warning-color: #f39c12; 
+        --bs-warning-color: #f39c12;
         --bs-card-background: #FFFFFF;
         --bs-text-color: #2c3e50;
         --bs-text-light: #7f8c8d;
@@ -266,7 +263,7 @@
     .bs-actions-cell button svg { width: 18px; height: 18px; }
     .bs-actions-cell button[onclick*="edit"] svg { color: var(--bs-primary-color); }
     .bs-actions-cell button[onclick*="delete"] svg { color: var(--bs-danger-color); }
-    
+
     .bs-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 1050; animation: bsFadeIn 0.3s ease; }
     .bs-modal-content { background-color: var(--bs-card-background); padding: 30px; border-radius: 10px; width: 90%; max-width: 600px; box-shadow: 0 8px 16px rgba(0,0,0,0.2); animation: bsZoomIn 0.3s ease-out; display: flex; flex-direction: column; margin: auto;}
     @keyframes bsZoomIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
@@ -280,7 +277,7 @@
     .bs-form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: #34495e; font-size: 0.9rem;}
     .bs-form-control { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; background-color: #fff; color: #2c3e50; transition: border-color 0.3s, box-shadow 0.3s; margin: 0;}
     .bs-form-control:focus { border-color: var(--bs-primary-color); box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2); outline: none; }
-    
+
     .bs-empty-state { text-align: center; padding: 40px; color: #bdc3c7; font-style: italic; }
     .bs-toggle-switch { position: relative; display: inline-block; width: 40px; height: 20px; flex-shrink: 0;}
     .bs-toggle-switch input { opacity: 0; width: 0; height: 0; }
@@ -290,7 +287,7 @@
     .bs-dynamic-access-row .bs-form-group { margin-bottom: 0; }
     .bs-remove-row-btn { background: #fee2e2; color: #b91c1c; border: none; width: 42px; height: 42px; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; margin: 0; box-shadow: none;}
     .bs-remove-row-btn:hover { background: #fecaca; }
-    
+
     .bs-accordion-item { border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 15px; background: white; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
     .bs-accordion-header { padding: 16px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background-color: #fff; transition: background-color 0.2s; user-select: none; }
     .bs-accordion-header:hover { background-color: #f8f9fa; }
@@ -348,7 +345,7 @@
       .actions-group .text-button { padding: 8px 10px; }
       .pagination-controls { flex-direction: row; gap: 5px; }
       .pagination-controls button { width: auto; padding: 6px 10px; }
-      
+
       .bs-top-header { padding: 0 10px; }
       .bs-main-content { padding: 10px; }
       .bs-view-header h2 { font-size: 1.2em; }
@@ -362,13 +359,13 @@
       .bs-dynamic-access-row .bs-form-group:nth-child(2) { width: calc(100% - 140px); flex: unset; }
       .bs-mapel-grid { grid-template-columns: 1fr; }
     }
-  </style>
+</style>
 </head>
 <body>
   <div class="sidebar" id="sidebar">
     <div class="logo-container">
       <img src="https://raw.githubusercontent.com/smp2pajangan/gambar/refs/heads/main/logosmpn2pjg.png" alt="Logo SMPN 2 Pajangan" class="logo">
-      <h2>SMPN 2 PAJANGAN</h2> 
+      <h2>SMPN 2 PAJANGAN</h2>
     </div>
     <nav class="sidebar-nav">
       <button id="dashboardMenuBtn" data-section-id="dashboardSection" onclick="handleMenuClick(this)" title="Dashboard">
@@ -402,8 +399,8 @@
       <button id="aturanMenuBtn" data-section-id="rulesSection" onclick="handleMenuClick(this)" title="Aturan">
           <i class="fas fa-gavel"></i><span class="menu-text">Aturan</span>
       </button>
-      <button id="setSelectClassMenuBtn" data-section-id="setSelectClassSection" onclick="handleMenuClick(this)" title="Set Pilih Kelas">
-          <i class="fas fa-list-ol"></i><span class="menu-text">Set Pilih Kelas</span>
+      <button id="setSelectClassMenuBtn" data-section-id="setSelectClassSection" onclick="handleMenuClick(this)" title="Tombol Custom">
+          <i class="fas fa-list-ol"></i><span class="menu-text">Tombol Custom</span>
       </button>
       <button data-action="promptLogout" onclick="handleMenuClick(this)" title="Keluar">
           <i class="fas fa-sign-out-alt"></i><span class="menu-text">Keluar</span>
@@ -413,7 +410,7 @@
       <div id="adminDateTime" class="date-time" style="color: #bdc3c7;"></div>
     </div>
   </div>
-  
+
   <div class="main-content" id="mainContent">
     <div class="container" id="loginSection" style="max-width: 400px; margin: auto; display: none;">
       <div style="text-align: center; margin-bottom: 20px;">
@@ -433,7 +430,7 @@
         <div id="currentTime" class="date-time"></div>
       </div>
     </div>
-    
+
     <div id="dashboardContent" style="display:none; flex-direction: column; flex: 1; height: 100%; min-height: 0;">
       <div id="dashboardSection" class="dashboard-section container">
         <div class="highlight-cards" id="highlightCards">
@@ -443,12 +440,9 @@
             </div>
         </div>
       </div>
-      
-      <!-- ========================================== -->
-      <!-- SECTION BANK SOAL NATIVE -->
-      <!-- ========================================== -->
+
       <div id="bankSoalSection" class="dashboard-section container" style="display: flex; flex-direction: column; flex: 1; margin-bottom: 0; min-height: 0; padding: 0; position: relative; border-radius: 8px; overflow: hidden;">
-        
+
         <div id="bs-app-shell">
             <header class="bs-top-header">
                 <div class="bs-header-content">
@@ -463,7 +457,7 @@
             </header>
 
             <main class="bs-main-content">
-                <!-- Mapel View -->
+
                 <div id="mata-pelajaran-view" class="bs-content-view active">
                     <div class="bs-view-header">
                         <h2>Manajemen Mata Pelajaran</h2>
@@ -479,7 +473,6 @@
                     </div>
                 </div>
 
-                <!-- Guru View -->
                 <div id="daftar-guru-view" class="bs-content-view">
                     <div class="bs-view-header">
                         <h2>Manajemen Daftar Guru</h2>
@@ -498,7 +491,6 @@
                     </div>
                 </div>
 
-                <!-- Topik Ujian View -->
                 <div id="topik-ujian-view" class="bs-content-view">
                     <div class="bs-view-header">
                         <h2>Manajemen Topik Ujian</h2>
@@ -509,13 +501,11 @@
                     <div class="bs-card"><div class="bs-table-wrapper"><table><thead><tr><th style="width: 50px;">No</th><th>Topik Ujian</th><th>Tahun Ajaran</th><th style="width: 100px;">Status</th><th style="width: 100px;">Aksi</th></tr></thead><tbody id="ujian-table-body"></tbody></table></div></div>
                 </div>
 
-                <!-- Akses Guru View -->
                 <div id="akses-guru-view" class="bs-content-view">
                     <div class="bs-view-header"><h2>Manajemen Akses Guru</h2></div>
                     <div class="bs-card"><div class="bs-table-wrapper"><table><thead><tr><th style="width: 50px;">No</th><th>Nama Guru</th><th>Akses Kelas & Mapel</th><th style="width: 100px;">Aksi</th></tr></thead><tbody id="akses-table-body"></tbody></table></div></div>
                 </div>
 
-                <!-- Bank Soal Hierarchy View -->
                 <div id="bank-soal-view" class="bs-content-view">
                     <div class="bs-view-header"><h2>Tinjauan Bank Soal</h2></div>
                     <div id="bank-soal-hierarchy"></div>
@@ -524,8 +514,7 @@
         </div>
 
       </div>
-      <!-- ========================================== -->
-      
+
       <div id="tokenSection" class="dashboard-section container">
         <h1 id="tokenSectionTitle" style="text-align: left; color: #34495e;">Manajemen Token</h1>
         <div class="controls-header">
@@ -540,7 +529,7 @@
                  <input type="text" id="tokenSearchSubject" placeholder="Cari Mapel..." />
             </div>
         </div>
-        
+
         <div class="table-responsive">
           <table id="tokenTable">
             <thead>
@@ -561,10 +550,10 @@
           </table>
         </div>
       </div>
-      
+
       <div id="studentStatusSection" class="dashboard-section container">
         <h1 style="text-align: left; margin-bottom: 20px; color: #34495e;">Status Peserta</h1>
-         
+
         <div id="selectedExamInfo" style="margin-bottom: 20px; padding: 15px; background-color: #e3f2fd; border-left: 5px solid #2196F3; border-radius: 4px; display: none;"></div>
 
         <div class="controls-header">
@@ -612,10 +601,10 @@
         </div>
         <div id="studentStatusPagination" class="pagination-controls"></div>
       </div>
-      
+
       <div id="rulesSection" class="dashboard-section container">
         <h1 id="rulesSectionTitle" style="text-align: left; margin-bottom: 20px; color: #34495e;">Pengaturan Ujian Global</h1>
-        
+
         <div style="margin-bottom: 20px;">
           <h3>ATUR AKSES LOKASI</h3>
           <p style="text-align: left; font-size: 0.9em; color: #555; margin-top: 5px; margin-bottom: 15px;">
@@ -678,78 +667,28 @@
       </div>
 
       <div id="setSelectClassSection" class="dashboard-section container">
-        <h1 style="text-align: left; color: #34495e;">Pengaturan Tampilan Pilih Kelas</h1>
+        <h1 style="text-align: left; color: #34495e;">Pengaturan Tombol Custom</h1>
         <p style="font-size: 0.9em; color: #555; margin-top: 5px; margin-bottom: 15px;">
-          Jika ada tombol yang aktif, tampilan aplikasi siswa akan menampilkan pilihan kelas tersebut.
+          Jika ada tombol yang aktif (ON), halaman awal siswa akan menampilkan tombol custom ini. Jika tidak ada yang aktif, halaman siswa menampilkan tombol default (Kelas 7, 8, 9).
         </p>
-        <div class="set-pilih-kelas-grid">
-            <div>
-                <div class="card">
-                    <h3>Pengaturan Tombol Utama</h3>
-                    <div class="setting-group">
-                        <div>
-                            <label for="kelas7Toggle">Kelas 7:</label>
-                            <label class="switch">
-                                <input type="checkbox" id="kelas7Toggle">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                        <input type="url" id="kelas7Url" placeholder="URL tombol Kelas 7">
-                    </div>
-                    <div class="setting-group">
-                        <div>
-                            <label for="kelas8Toggle">Kelas 8:</label>
-                            <label class="switch">
-                                <input type="checkbox" id="kelas8Toggle">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                        <input type="url" id="kelas8Url" placeholder="URL tombol Kelas 8">
-                    </div>
-                    <div class="setting-group">
-                        <div>
-                            <label for="kelas9Toggle">Kelas 9:</label>
-                            <label class="switch">
-                                <input type="checkbox" id="kelas9Toggle">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                        <input type="url" id="kelas9Url" placeholder="URL tombol Kelas 9">
-                    </div>
-                    <div class="setting-group">
-                        <div>
-                            <label for="susulanToggle">Susulan:</label>
-                            <label class="switch">
-                                <input type="checkbox" id="susulanToggle">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                    </div>
-                    <button class="text-button green" onclick="savePublicSettings()">
-                        <i class="fas fa-save"></i> Simpan Pengaturan
-                    </button>
-                </div>
-
-                <div class="card">
-                    <h3>Pengaturan Ujian Susulan</h3>
-                    <p style="font-size: 0.9em; color: #555; text-align: left; margin-bottom: 10px;">
-                        Tambahkan daftar ujian susulan. List akan terhapus otomatis setelah 1 minggu.
-                    </p>
-                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
-                        <input type="text" id="addSusulanName" placeholder="Nama Ujian Susulan">
-                        <input type="url" id="addSusulanUrl" placeholder="URL Ujian Susulan">
-                    </div>
-                    <button class="text-button blue-gray" onclick="addSusulanUjian()">
-                        <i class="fas fa-plus"></i> Simpan Susulan
-                    </button>
-                </div>
+        <div class="controls-header">
+            <div class="actions-group">
+                <button onclick="openCustomButtonModal()" class="text-button green"><i class="fas fa-plus"></i> Tambah Tombol</button>
             </div>
-
-            <div class="card">
-                <h3>Informasi Tombol Aktif</h3>
-                <ul class="info-list" id="activeButtonsInfoList">
-                </ul>
-            </div>
+        </div>
+        <div class="table-responsive">
+          <table id="customButtonTable">
+            <thead>
+              <tr>
+                <th>NAMA TOMBOL</th>
+                <th>WARNA</th>
+                <th>LINK TUJUAN</th>
+                <th>STATUS</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="customButtonTableBody"></tbody>
+          </table>
         </div>
       </div>
       <div id="studentSection" class="dashboard-section container">
@@ -800,7 +739,7 @@
       </div>
       <div id="scoreSection" class="dashboard-section container">
         <h1 id="scoreSectionTitle" style="text-align: left; margin-bottom: 20px; color: #34495e;">Daftar Nilai Ujian</h1>
-        
+
         <div class="actions-group" style="justify-content: center; margin-bottom: 20px;">
             <button class="text-button orange" onclick="refreshDataNilai()">
                 <i class="fas fa-sync-alt"></i> Ambil Data Nilai Terbaru
@@ -812,7 +751,7 @@
                 <button class="text-button light-blue" onclick="loadScoresForGrade('7')"><i class="fas fa-graduation-cap"></i> Kelas 7</button>
                 <button class="text-button light-blue" onclick="loadScoresForGrade('8')"><i class="fas fa-graduation-cap"></i> Kelas 8</button>
                 <button class="text-button light-blue" onclick="loadScoresForGrade('9')"><i class="fas fa-graduation-cap"></i> Kelas 9</button>
-                
+
                 <button class="text-button gray" id="scorePrintBtn" style="display: none;" onclick="openCopyPrintModal('scoreTable', 'Ekspor Daftar Nilai')"><i class="fas fa-print"></i> Cetak</button>
             </div>
             <div class="filters-group">
@@ -847,7 +786,6 @@
     </div>
   </div>
 
-  <!-- MODALS UTAMA -->
   <div id="floatingBulkActions" class="floating-bulk-actions">
       <span id="selectedCountDisplay">0 Terpilih</span>
       <button class="text-button purple" onclick="initiateBulkReset()" style="background-color: #9b59b6;"><i class="fas fa-redo"></i> Reset Login</button>
@@ -855,7 +793,7 @@
       <button class="text-button red" onclick="initiateBulkDelete()" style="background-color: #e74c3c;"><i class="fas fa-eraser"></i> Hapus Jawaban</button>
       <button class="icon-button" onclick="clearSelection()" style="background: rgba(255,255,255,0.2); width: 30px; height: 30px;" title="Batalkan Pilihan"><i class="fas fa-times" style="color: white;"></i></button>
   </div>
-  
+
   <div id="floatingManagementBulkActions" class="floating-bulk-actions">
       <span id="selectedManagementCountDisplay">0 Terpilih</span>
       <button class="text-button blue-gray" onclick="openBulkEditStudentModal()"><i class="fas fa-edit"></i> Edit Kelas/Ruang</button>
@@ -866,12 +804,11 @@
   <div id="addTokenModal" class="modal">
       <div id="addTokenModalContainer" class="modal-container-flex"></div>
   </div>
-  
+
   <div id="editModal" class="modal">
       <div id="editTokenModalContainer" class="modal-container-flex"></div>
   </div>
 
-  <!-- MODAL PILIH UJIAN (PENGGANTI MENU STATUS UJIAN) -->
   <div id="examStatusModal" class="modal">
     <div class="modal-content">
       <button type="button" class="modal-close-btn" onclick="closeExamStatusModal()" title="Tutup" style="position: absolute; top: 20px; right: 20px; font-size: 1.5em;"><i class="fas fa-times"></i></button>
@@ -916,7 +853,7 @@
   <div id="resetStudentModal" class="modal"><div class="modal-content"><h4>Reset Status Login Siswa</h4><p>Anda yakin ingin mereset status login siswa <b id="resetStudentNameDisplay"></b> (ID: <b id="resetStudentIdDisplay"></b>) untuk ujian yang dipilih?</p><p style="font-size: 0.9em; color: #555;">Ini akan memaksa siswa untuk login ulang jika mereka sedang dalam sesi.</p><div class="modal-buttons"><button onclick="closeResetStudentModal()" class="cancel-button">Batal</button><button onclick="confirmResetStudent()" class="confirm-button">Reset</button></div></div></div>
   <div id="submitAnswerModal" class="modal"><div class="modal-content"><h4>Kirim Jawaban Siswa (Manual)</h4><p>Anda yakin ingin menandai ujian yang dipilih untuk siswa <b id="submitStudentNameDisplay"></b> (ID: <b id="submitStudentIdDisplay"></b>) sebagai 'Sudah submit'?</p><p style="font-size: 0.9em; color: #555;">Tindakan ini akan mengunci jawaban siswa untuk ujian yang relevan.</p><div class="modal-buttons"><button onclick="closeSubmitAnswerModal()" class="cancel-button">Batal</button><button onclick="confirmSubmitAnswer()" class="confirm-button">Kirim</button></div></div></div>
   <div id="deleteAnswerModal" class="modal"><div class="modal-content"><h4>Hapus Jawaban Siswa</h4><p>Anda yakin ingin menghapus jawaban dan status submit untuk siswa <b id="deleteAnswerStudentNameDisplay"></b> (ID: <b id="deleteAnswerStudentIdDisplay"></b>) pada ujian yang dipilih?</p><p style="font-size: 0.9em; color: #e74c3c; font-weight: bold;">Tindakan ini tidak dapat dibatalkan!</p><div><label for="deleteAnswerPassword">Password Login Admin:</label><div class="password-input-container"><input type="password" id="deleteAnswerPassword"><i class="fas fa-eye toggle-password"></i></div><p id="deleteAnswerPasswordError" class="error"></p></div><div class="modal-buttons"><button onclick="closeDeleteAnswerModal()" class="cancel-button">Batal</button><button onclick="confirmDeleteAnswer()" class="confirm-button">Hapus Jawaban</button></div></div></div>
-  
+
   <div id="bulkActionModal" class="modal">
     <div class="modal-content" style="max-width: 600px;">
         <h4 id="bulkActionTitle">Konfirmasi Tindakan Massal</h4>
@@ -966,14 +903,14 @@
   </div>
 
   <div id="loadingOverlay" class="loading-overlay" style="display: flex;"><div class="spinner"></div></div>
-  
+
   <div id="emptyTokensModal" class="modal"><div class="modal-content"><h4>Kosongkan Semua Token?</h4><p>Anda yakin ingin menghapus <b>SEMUA</b> token dan data terkait (akses, submit, jawaban siswa)? Tindakan ini tidak dapat dibatalkan.</p><div><label for="adminPasswordConfirmation">Password Login Admin:</label><div class="password-input-container"><input type="password" id="adminPasswordConfirmation"><i class="fas fa-eye toggle-password"></i></div><p id="adminPasswordConfirmationError" class="error"></p></div><div class="modal-buttons"><button onclick="closeEmptyTokensModal()" class="cancel-button">Batal</button><button onclick="confirmEmptyTokens()" class="confirm-button">Konfirmasi Hapus</button></div></div></div>
   <div id="restoreModal" class="modal"><div class="modal-content"><h4>Pulihkan Data dari Backup</h4><p style="text-align: center; color: red; font-weight: bold;">PERINGATAN: Tindakan ini akan MENIMPA SEMUA DATA yang ada di database Anda dengan data dari file backup. Pastikan Anda mengunggah file backup yang benar.</p><input type="file" id="backupFileInput" accept=".json" style="margin-top: 15px; margin-bottom: 10px;" /><p id="restoreFileError" class="error"></p><div class="modal-buttons"><button onclick="closeRestoreModal()" class="cancel-button">Batal</button><button onclick="confirmRestoreInternal()" class="confirm-button">Pulihkan</button></div></div></div>
   <div id="restorePasswordModal" class="modal"><div class="modal-content"><h4>Verifikasi Admin untuk Pulihkan Data</h4><p>Masukkan password login admin untuk melanjutkan proses pemulihan data.</p><div><label for="restoreAdminPassword">Password Login Admin:</label><div class="password-input-container"><input type="password" id="restoreAdminPassword"><i class="fas fa-eye toggle-password"></i></div><p id="restoreAdminPasswordError" class="error"></p></div><div class="modal-buttons"><button onclick="closeRestorePasswordModal()" class="cancel-button">Batal</button><button onclick="checkRestoreAdminPassword()" class="confirm-button">Lanjutkan</button></div></div></div>
   <div id="setMinDurationModal" class="modal"><div class="modal-content"><h4>Atur Durasi Minimal Kirim Jawaban</h4><label for="minDurationMinutesInput">Durasi Sisa Minimal (menit):</label><input type="number" id="minDurationMinutesInput" placeholder="Contoh: 30" required /><p id="minDurationError" class="error"></p><div style="text-align: center; margin-top: 10px;"><button onclick="setMinDurationAndActivate()" class="confirm-button">Ganti & Aktifkan</button><button onclick="aktifkanMinDuration()" class="text-button green">Aktifkan Saja</button><button onclick="nonaktifkanMinDuration()" class="cancel-button">Nonaktifkan</button><button onclick="closeSetMinDurationModal()" class="gray text-button" style="margin-top: 10px;">Batal</button></div></div></div>
+  <div id="customButtonModal" class="modal"><div class="modal-content"><h4 id="customButtonModalTitle">Tambah Tombol</h4><form id="customButtonForm"><p id="customButtonErrorMsg" class="error"></p><label for="customButtonName">Nama Tombol</label><input type="text" id="customButtonName" placeholder="Contoh: UJIAN SUSULAN" required /><label>Warna Tombol</label><div class="color-picker"><label class="color-option blue"><input type="radio" name="customButtonColor" value="blue" checked /><span>BIRU</span></label><label class="color-option orange"><input type="radio" name="customButtonColor" value="orange" /><span>ORANGE</span></label><label class="color-option maroon"><input type="radio" name="customButtonColor" value="maroon" /><span>MAROON</span></label></div><label for="customButtonUrl">Link / Tujuan</label><input type="text" id="customButtonUrl" placeholder="https://contoh.com/ujian" required /><div class="modal-buttons"><button type="button" onclick="closeCustomButtonModal()" class="cancel-button">Batal</button><button type="submit">Simpan</button></div></form></div></div>
   <div id="genericConfirmModal" class="modal"><div class="modal-content"><h4 id="genericConfirmTitle"></h4><p id="genericConfirmMessage"></p><div class="modal-buttons"><button onclick="closeGenericConfirmModal()" class="cancel-button">Batal</button><button id="genericConfirmButton" class="confirm-button" onclick="handleGenericConfirm()">Konfirmasi</button></div></div></div>
-  
-  <!-- MODAL BANK SOAL -->
+
   <div id="bs-mapel-modal" class="bs-modal-overlay"><div class="bs-modal-content"><form id="bs-mapel-form"><div class="bs-modal-header"><h3>Manajemen Mata Pelajaran</h3><button type="button" class="bs-close-btn">&times;</button></div><div class="bs-modal-body"><input type="hidden" id="bs-mapel-id"><div class="bs-form-group"><label for="bs-mapel-name">Nama Mata Pelajaran</label><input type="text" id="bs-mapel-name" class="bs-form-control" required></div></div><div class="bs-modal-actions"><button type="button" class="bs-btn bs-btn-secondary bs-modal-cancel-btn">Batal</button><button type="submit" class="bs-btn">Simpan</button></div></form></div></div>
   <div id="bs-guru-modal" class="bs-modal-overlay"><div class="bs-modal-content"><form id="bs-guru-form"><div class="bs-modal-header"><h3>Manajemen Guru</h3><button type="button" class="bs-close-btn">&times;</button></div><div class="bs-modal-body"><input type="hidden" id="bs-guru-id"><div class="bs-form-group"><label for="bs-guru-nama">Nama Guru</label><input type="text" id="bs-guru-nama" class="bs-form-control" required></div><div class="bs-form-group"><label for="bs-guru-username">Username</label><input type="text" id="bs-guru-username" class="bs-form-control" required></div><div class="bs-form-group"><label for="bs-guru-password">Password</label><input type="text" id="bs-guru-password" class="bs-form-control" required></div></div><div class="bs-modal-actions"><button type="button" class="bs-btn bs-btn-secondary bs-modal-cancel-btn">Batal</button><button type="submit" class="bs-btn">Simpan</button></div></form></div></div>
   <div id="bs-ujian-modal" class="bs-modal-overlay"><div class="bs-modal-content"><form id="bs-ujian-form"><div class="bs-modal-header"><h3>Manajemen Topik Ujian</h3><button type="button" class="bs-close-btn">&times;</button></div><div class="bs-modal-body"><input type="hidden" id="bs-ujian-id"><div class="bs-form-group"><label for="bs-ujian-name">Nama Topik Ujian</label><input type="text" id="bs-ujian-name" class="bs-form-control" required></div><div class="bs-form-group"><label for="bs-ujian-modal-ta-select">Tahun Ajaran</label><select id="bs-ujian-modal-ta-select" class="bs-form-control" required></select></div></div><div class="bs-modal-actions"><button type="button" class="bs-btn bs-btn-secondary bs-modal-cancel-btn">Batal</button><button type="submit" class="bs-btn">Simpan</button></div></form></div></div>
@@ -996,14 +933,12 @@
     </div>
   </div>
 
-  <script type="module">
+<script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
     import { getDatabase, ref, push, onValue, update, remove, get, set, off, child, query, orderByChild, startAt, limitToLast } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, EmailAuthProvider, reauthenticateWithCredential, setPersistence, inMemoryPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
 
-    // --- KONFIGURASI MULTI-FIREBASE ---
-    
-    // 1. FIREBASE ATURAN
+
     const configAturan = {
         apiKey: "AIzaSyAoH-kHpL15GHnFa41ZdG7dWFUsUZ4QJKc",
         authDomain: "aturan-694fe.firebaseapp.com",
@@ -1014,7 +949,7 @@
         appId: "1:1008762962672:web:57815d4f3c49f211ebf835"
     };
 
-    // 2. FIREBASE 7ABCDEF (Kelas 7)
+
     const config7 = {
         apiKey: "AIzaSyBkhBZw3oADXUAJ9FXY9-g7XBsSmQhzZVk",
         authDomain: "def-ab5ee.firebaseapp.com",
@@ -1025,7 +960,7 @@
         appId: "1:129712840107:web:ab10576fed95f735dd46ee"
     };
 
-    // 3. FIREBASE 8ABCDEF (Kelas 8)
+
     const config8 = {
         apiKey: "AIzaSyAwilwwwEJ2MAdSf09BotxNH-z6RiXaHXY",
         authDomain: "abc-43e73.firebaseapp.com",
@@ -1036,7 +971,7 @@
         appId: "1:1043754727577:web:56c3732bf2a6ac900c2008"
     };
 
-    // 4. FIREBASE 9ABCDEF (Kelas 9)
+
     const config9 = {
         apiKey: "AIzaSyBZ6JR3ggnUiZFQ-wdrewbfhzMUwFaGGzQ",
         authDomain: "abc-d272a.firebaseapp.com",
@@ -1047,13 +982,13 @@
         appId: "1:1036605132828:web:2b59f91290d50afe304fd9"
     };
 
-    // Inisialisasi Apps
+
     const appAturan = initializeApp(configAturan, "appAturan");
     const app7 = initializeApp(config7, "app7");
     const app8 = initializeApp(config8, "app8");
     const app9 = initializeApp(config9, "app9");
 
-    // Inisialisasi Auth & Database untuk setiap App
+
     const authAturan = getAuth(appAturan);
     const dbAturan = getDatabase(appAturan);
 
@@ -1066,21 +1001,19 @@
     const auth9 = getAuth(app9);
     const db9 = getDatabase(app9);
 
-    // Variabel Global & Cache
-    const defaultLocationCoordinate = '-7.868779, 110.284737'; 
+
+    const defaultLocationCoordinate = '-7.868779, 110.284737';
     const THIRTY_DAYS_IN_MS = 30 * 24 * 60 * 60 * 1000;
     const FIFTEEN_MINUTES_IN_MS = 15 * 60 * 1000;
-    const ONE_WEEK_IN_MS = 7 * 24 * 60 * 60 * 1000;
     const VALID_ROMBELS = ['7A', '7B', '7C', '7D', '7E', '7F', '8A', '8B', '8C', '8D', '8E', '8F', '9A', '9B', '9C', '9D', '9E', '9F'];
-    const DASHBOARD_DISPLAY_GRACE_MS = 30 * 60 * 1000; 
-    const PROGRESS_STUCK_ZERO_MS = 10 * 60 * 1000; // Dianggap "macet" kalau 0/soal selama > 10 menit sejak mulai mengerjakan
-    const PROGRESS_STUCK_MOVING_MS = 15 * 60 * 1000; // Dianggap "macet" kalau progresnya sudah jalan tapi tidak nambah lagi > 15 menit
+    const DASHBOARD_DISPLAY_GRACE_MS = 30 * 60 * 1000;
+    const PROGRESS_STUCK_ZERO_MS = 10 * 60 * 1000;
+    const PROGRESS_STUCK_MOVING_MS = 15 * 60 * 1000;
 
-    // Hanya berlaku saat status "Sedang mengerjakan". Pakai ambang beda tergantung sudah pernah menjawab atau belum.
-    // Mengembalikan: false (aman), atau angka menit (10/15) sesuai ambang mana yang kena - dipakai buat teks peringatan dinamis.
+
     function computeStuckThresholdMinutes(computedStatus, jumlahDijawab, totalSoal, examStartTime, lastAnswerSaveTimestamp) {
         if (computedStatus !== 'Sedang mengerjakan') return false;
-        // Sudah menjawab semua soal (mis. lagi review sebelum submit) -> jangan pernah ditandai macet
+
         if (totalSoal && jumlahDijawab !== null && jumlahDijawab !== undefined && jumlahDijawab >= totalSoal) return false;
 
         const belumAdaJawaban = (jumlahDijawab === null || jumlahDijawab === undefined || jumlahDijawab <= 0);
@@ -1090,17 +1023,17 @@
         const refTime = lastAnswerSaveTimestamp > 0 ? lastAnswerSaveTimestamp : examStartTime;
         return (refTime && (Date.now() - refTime) > PROGRESS_STUCK_MOVING_MS) ? 15 : false;
     }
-    
-    // Variabel Global untuk URL Bank Soal
+
+
     let globalBankSoalUrl = '';
 
-    // Helper untuk memilih Database berdasarkan Kelas
+
     function getDbForGrade(gradeInput) {
         const gradeStr = String(gradeInput).trim().toUpperCase();
         if (gradeStr.startsWith('7')) return db7;
         if (gradeStr.startsWith('8')) return db8;
         if (gradeStr.startsWith('9')) return db9;
-        return dbAturan; // Default fallback
+        return dbAturan;
     }
 
     function getAuthForDb(dbInstance) {
@@ -1112,28 +1045,28 @@
 
     let isImporting = false;
     let bankSoalCache = {};
-    
+
     let rawTokens = { '7': [], '8': [], '9': [] };
     let rawStudents = { '7': [], '8': [], '9': [] };
-    
+
     let tokenCache = [];
     let studentCache = [];
-    
+
     let tokenAccessStatus = {};
     let submittedExamsCache = {};
     let studentAnswersCache = {};
-    
+
     let consolidatedTokensMap = new Map();
     let countdownIntervals = {};
-    const editFormContexts = new Map(); 
-    
+    const editFormContexts = new Map();
+
     let activeListeners = {
         '7': { access: {}, submitted: {} },
         '8': { access: {}, submitted: {} },
         '9': { access: {}, submitted: {} }
     };
 
-    let currentConsolidatedTokenInfo = null; 
+    let currentConsolidatedTokenInfo = null;
     let currentStudentKey = null;
     let deleteStudentKey = null;
     let studentKeyForAction = null;
@@ -1142,11 +1075,11 @@
     let studentClassForAction = null;
     let currentTableIdToCopy = '';
 
-    const localHeartbeatTracker = {}; // Menyimpan rekam jejak kedatangan sinyal lokal (mencegah isu perbedaan jam HP & PC)
+    const localHeartbeatTracker = {};
 
     let selectedStatusKeys = new Set();
-    let selectedManagementKeys = new Set(); // Set baru khusus menu Manajemen Peserta
-    let pendingBulkActionType = null; 
+    let selectedManagementKeys = new Set();
+    let pendingBulkActionType = null;
     let pendingBulkActionStudents = [];
 
     let selectedItemsPerPage = parseInt(localStorage.getItem('selectedItemsPerPage') || '200', 10);
@@ -1158,31 +1091,24 @@
     let filteredStudentsStatus = [];
     let filteredScores = [];
     window.currentScoreGradeFilter = 'ALL';
-    
+
     let isLocationEnabledAdmin = false;
     let allowedRadiusMeterAdmin = 75;
-    let currentLocationKeyAdmin = ''; 
-    let keyLastGeneratedAdmin = 0; 
-    let minSubmitDurationSecondsAdmin = 30 * 60; 
+    let currentLocationKeyAdmin = '';
+    let keyLastGeneratedAdmin = 0;
+    let minSubmitDurationSecondsAdmin = 30 * 60;
     let isMinDurationEnabledAdmin = false;
     let shuffleSettingsCache = { soal: true, pilgan: true };
 
-    let publicSettingsCache = {
-        kelas7: { enabled: false, url: '' },
-        kelas8: { enabled: false, url: '' },
-        kelas9: { enabled: false, url: '' },
-        susulan: { enabled: false, list: {} }
-    };
-    
+    let customButtonsCache = {};
+
     let lastSelectedTokens = { '7': 'DEFAULT', '8': 'DEFAULT', '9': 'DEFAULT' };
-    
-    // ==========================================
-    // STATE DAN VARIABEL BANK SOAL NATIVE
-    // ==========================================
+
+
     window.bsApp = window.bsApp || {};
     let bsState = { mapels: [], gurus: {}, ujians: {}, akses: {}, bankSoal: [] };
     let bsGithubToken = null;
-    let bsTempAccessList = []; 
+    let bsTempAccessList = [];
     let bsBankSoalCache = { '7': [], '8': [], '9': [] };
 
     const bsModals = {
@@ -1201,20 +1127,19 @@
         document.querySelectorAll('.bs-content-view').forEach(v => v.classList.remove('active'));
         document.getElementById(`bs-tab-${tabId}`).classList.add('active');
         document.getElementById(`${tabId}-view`).classList.add('active');
-        // Sinkronkan sorotan di submenu sidebar
+
         document.querySelectorAll('.submenu-item').forEach(b => b.classList.remove('active'));
         document.getElementById(`sidebar-bs-tab-${tabId}`)?.classList.add('active');
     };
 
-    // Menyorot submenu sidebar sesuai tab Bank Soal yang sedang aktif (dipanggil setelah showSection membersihkan sorotan)
+
     function syncBankSoalSubmenuActive() {
         document.querySelectorAll('.submenu-item').forEach(b => b.classList.remove('active'));
         const activeLink = document.querySelector('.bs-nav-link.active');
         if (activeLink) document.getElementById(`sidebar-${activeLink.id}`)?.classList.add('active');
     }
 
-    // Klik tombol "Bank Soal" di sidebar: buka halamannya + buka/tutup dropdown.
-    // Kalau halamannya belum terbuka -> pasti buka dropdown. Kalau sudah terbuka -> buka/tutup bergantian.
+
     window.toggleBankSoalSubmenu = (buttonElement) => {
         const section = document.getElementById('bankSoalSection');
         const wasVisible = !!section && section.style.display !== 'none' && section.style.display !== '';
@@ -1226,7 +1151,7 @@
         if (caret) caret.classList.toggle('rotated', shouldOpen);
     };
 
-    // Klik salah satu item dropdown: langsung ke halaman Bank Soal + tab yang dipilih
+
     window.handleBankSoalSubmenuClick = (tabId) => {
         window.showSection('bankSoalSection');
         window.bsSwitchTab(tabId);
@@ -1236,7 +1161,7 @@
             document.getElementById('bankSoalCaret')?.classList.add('rotated');
         }
     };
-    // ==========================================
+
 
     const sidebar = document.getElementById('sidebar');
     const loginSection = document.getElementById('loginSection');
@@ -1254,7 +1179,7 @@
     const scoreTableBody = document.getElementById('scoreTableBody');
     const scoreTableMessage = document.getElementById('scoreTableMessage');
     const locationSettingsTableBody = document.getElementById('locationSettingsTableBody');
-    const minDurationSettingsTableBody = document.getElementById('minDurationSettingsTableBody'); 
+    const minDurationSettingsTableBody = document.getElementById('minDurationSettingsTableBody');
     const shuffleSettingsTableBody = document.getElementById('shuffleSettingsTableBody');
 
     const studentPaginationDiv = document.getElementById('studentPagination');
@@ -1264,26 +1189,25 @@
     const grade7TokenSelect = document.getElementById('grade7TokenSelect');
     const grade8TokenSelect = document.getElementById('grade8TokenSelect');
     const grade9TokenSelect = document.getElementById('grade9TokenSelect');
-    const activeButtonsInfoList = document.getElementById('activeButtonsInfoList');
-    
+
     const floatingBulkActions = document.getElementById('floatingBulkActions');
     const floatingManagementBulkActions = document.getElementById('floatingManagementBulkActions');
     const selectedCountDisplay = document.getElementById('selectedCountDisplay');
     const selectedManagementCountDisplay = document.getElementById('selectedManagementCountDisplay');
 
-    let currentConfirmAction = null; 
+    let currentConfirmAction = null;
 
     const padStudentId = (id) => String(id).padStart(3, '0');
     const padRoomNumber = (room) => { if (!room) return '-'; const numRoom = parseInt(room, 10); return !isNaN(numRoom) ? String(numRoom).padStart(2, '0') : String(room).toUpperCase(); };
     const formatDisplayTime = (dateTimeString) => { if (!dateTimeString) return '-'; const date = new Date(dateTimeString); return date.toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }); };
     const getNumericClass = (classString) => String(classString || '').match(/^(\d+)/)?.[1] || null;
     const escapeHtmlAttributeForJsString = (s) => String(s).replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&#x3E;');
-    const showNotification = (message, isError = false) => { 
+    const showNotification = (message, isError = false) => {
         const n = document.getElementById('notification');
-        n.innerText = message; 
-        n.className = isError ? 'notification error' : 'notification'; 
-        n.style.display = 'block'; 
-        setTimeout(() => { n.style.display = 'none'; }, 3000); 
+        n.innerText = message;
+        n.className = isError ? 'notification error' : 'notification';
+        n.style.display = 'block';
+        setTimeout(() => { n.style.display = 'none'; }, 3000);
     };
 
     function formatSecondsToHMS(totalSeconds) {
@@ -1302,12 +1226,12 @@
         }
         return result;
     }
-    
+
     function initializeAppUI() {
         loginSection.style.display = 'none';
         sidebar.style.display = 'flex';
-        dashboardContent.style.display = 'flex'; 
-        document.body.style.flexDirection = 'row'; 
+        dashboardContent.style.display = 'flex';
+        document.body.style.flexDirection = 'row';
         document.body.style.alignItems = 'stretch';
         document.body.style.justifyContent = 'flex-start';
         showSection('dashboardSection');
@@ -1324,11 +1248,11 @@
             });
             setTimeout(() => {
                 unsubscribe();
-                resolve(authInstance.currentUser); 
-            }, 3000); 
+                resolve(authInstance.currentUser);
+            }, 3000);
         });
     };
-    
+
     onAuthStateChanged(authAturan, async (user) => {
         if (user) {
             const loginTime = localStorage.getItem('adminLoginTime');
@@ -1337,11 +1261,11 @@
                 showNotification('Sesi Anda telah habis (24 jam). Silakan login ulang.', true);
                 signOut(authAturan); signOut(auth7); signOut(auth8); signOut(auth9);
                 localStorage.removeItem('adminLoginTime');
-                return; 
+                return;
             }
 
             loadingOverlay.style.display = 'flex';
-            
+
             try {
                 await Promise.all([waitForAuth(auth7), waitForAuth(auth8), waitForAuth(auth9)]);
             } catch (e) {
@@ -1350,7 +1274,7 @@
 
             await loadAndSetPrintCardUrl();
             await loadOneTimeData();
-            
+
             bsPopulateTahunAjaranDropdowns();
             await bsFetchGithubToken();
             bsAttachDataListeners();
@@ -1363,22 +1287,19 @@
             loadingOverlay.style.display = 'none';
         }
     });
-    
+
     async function loadAndSetPrintCardUrl() {
         const frame = document.getElementById('printCardFrame');
         if (frame && !frame.getAttribute('src')) { frame.src = 'https://speropa.github.io/cetakkartu'; }
     }
-    
+
     async function loadOneTimeData() {
         itemsPerPageSelect.value = selectedItemsPerPage;
-        const oneTimePromises = [loadBankSoal(), loadSetlokasiSettings(), loadMinDurationSettings(), loadShuffleSettings(), loadLastSelectedTokens(), loadPublicSettings()];
+        const oneTimePromises = [loadBankSoal(), loadSetlokasiSettings(), loadMinDurationSettings(), loadShuffleSettings(), loadLastSelectedTokens(), loadCustomButtons()];
         await Promise.all(oneTimePromises);
     }
-    
-    // ========================================================
-    // FUNGSI-FUNGSI BANK SOAL (NATIVE)
-    // ========================================================
-    
+
+
     function bsPopulateTahunAjaranDropdowns() {
         const date = new Date(), cy = date.getFullYear(), cm = date.getMonth();
         let las = (cm < 6) ? cy - 1 : cy;
@@ -1416,7 +1337,7 @@
                     if (!kunjabStr && b.soal && Array.isArray(b.soal)) {
                         kunjabStr = b.soal.filter(item => item && item.kunciJawaban).map(item => {
                             let kj = item.kunciJawaban;
-                            // Jika kunci mengandung koma (hybrid) dan belum dibungkus kurung siku, maka bungkus
+
                             if (kj.includes(',') && !kj.startsWith('[')) {
                                 return `[${kj}]`;
                             }
@@ -1433,15 +1354,15 @@
 
     function bsMergeAndRenderBankSoal() {
         bsState.bankSoal = [...bsBankSoalCache['7'], ...bsBankSoalCache['8'], ...bsBankSoalCache['9']];
-        bsRenderBankSoalHierarchy(); 
+        bsRenderBankSoalHierarchy();
     }
-    
+
     function bsRenderMapelTable() {
         const tb = document.getElementById('mapel-table-body');
         const sm = [...bsState.mapels].sort((a, b) => a.localeCompare(b));
         tb.innerHTML = sm.length ? sm.map((m, i) => `<tr><td>${i + 1}</td><td>${m}</td><td class="bs-actions-cell"><button onclick="window.bsApp.editMapel(${bsState.mapels.indexOf(m)})"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z"></path></svg></button><button onclick="window.bsApp.deleteMapel(${bsState.mapels.indexOf(m)})"><svg class="delete-btn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></td></tr>`).join('') : `<tr><td colspan="3" class="bs-empty-state">Belum ada mata pelajaran.</td></tr>`;
     }
-    
+
     function bsRenderGuruTable() {
         const tb = document.getElementById('guru-table-body');
         const sg = Object.keys(bsState.gurus).sort((a, b) => bsState.gurus[a].nama.localeCompare(bsState.gurus[b].nama));
@@ -1455,7 +1376,7 @@
         au.sort((a, b) => b.tahunAjaran.localeCompare(a.tahunAjaran) || a.name.localeCompare(b.name));
         tb.innerHTML = au.length ? au.map((u, i) => `<tr><td>${i + 1}</td><td>${u.name}</td><td>${u.tahunAjaran.replace('-','/')}</td><td><label class="bs-toggle-switch"><input type="checkbox" onchange="window.bsApp.toggleUjianStatus('${u.tahunAjaran}', '${u.id}')" ${u.active ? 'checked' : ''}><span class="slider"></span></label></td><td class="bs-actions-cell"><button onclick="window.bsApp.editUjian('${u.tahunAjaran}', '${u.id}')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z"></path></svg></button><button onclick="window.bsApp.deleteUjian('${u.tahunAjaran}', '${u.id}')"><svg class="delete-btn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></td></tr>`).join('') : `<tr><td colspan="5" class="bs-empty-state">Belum ada topik ujian.</td></tr>`;
     }
-    
+
     function bsRenderAksesTable() {
         const tb = document.getElementById('akses-table-body');
         const sg = Object.keys(bsState.gurus).sort((a, b) => bsState.gurus[a].nama.localeCompare(bsState.gurus[b].nama));
@@ -1482,7 +1403,7 @@
             const d1 = document.createElement('div'); d1.className = 'bs-accordion-item level-1';
             d1.innerHTML = `<div class="bs-accordion-header bs-level-1-header" onclick="window.bsApp.toggleAccordion(this)"><div class="bs-accordion-title-wrapper"><div class="bs-accordion-title"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:20px;height:20px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>${ta}</div><button class="bs-btn-danger-sm" style="margin-left: auto;" onclick="event.stopPropagation(); window.bsApp.deleteHierarchy('tahun', '${ta}')" title="Hapus Tahun"><svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></div><svg class="bs-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></div><div class="bs-accordion-content"><div class="level-2-wrapper"></div></div>`;
             const w2 = d1.querySelector('.level-2-wrapper');
-            
+
             Object.keys(g[ta]).sort().forEach(uj => {
                 const d2 = document.createElement('div'); d2.className = 'bs-accordion-item level-2';
                 d2.innerHTML = `<div class="bs-accordion-header bs-level-2-header" onclick="window.bsApp.toggleAccordion(this)"><div class="bs-accordion-title-wrapper"><div class="bs-accordion-title"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:20px;height:20px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>${uj}</div><button class="bs-btn-danger-sm" style="margin-left: auto;" onclick="event.stopPropagation(); window.bsApp.deleteHierarchy('ujian', '${ta}', '${uj}')" title="Hapus Ujian"><svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></div><svg class="bs-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></div><div class="bs-accordion-content"><div class="level-3-wrapper"></div></div>`;
@@ -1491,10 +1412,10 @@
                 Object.keys(g[ta][uj]).sort((a,b) => a.localeCompare(b, undefined, {numeric: true})).forEach(kl => {
                     const d3 = document.createElement('div'); d3.className = 'bs-accordion-item level-3';
                     const ml = g[ta][uj][kl];
-                    
-                    // Diurutkan berdasarkan abjad (A-Z)
+
+
                     ml.sort((a,b) => a.mapel.localeCompare(b.mapel));
-                    
+
                     let gh = `<div class="bs-mapel-grid">`;
                     ml.forEach(i => {
                         gh += `<div class="bs-mapel-card"><div class="bs-mapel-info"><h4>${i.mapel}</h4><div class="bs-mapel-meta"><span class="bs-badge-count">${i.jmlSoal} Soal</span><span><small>${i.updateTerakhir}</small></span></div></div><button class="bs-btn-danger" style="padding: 6px; border-radius: 6px; border:none; cursor:pointer;" onclick='window.bsApp.deleteBankSoal(${JSON.stringify(i)})'><svg style="width:18px;height:18px;color:white;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></div>`;
@@ -1532,7 +1453,7 @@
             if (level === 'tahun') { fps = [`daftar_ujian/${ctx.ta}`, `ujian/${ctx.ta}`]; ghp = `${sta}`; }
             else if (level === 'ujian') { fps = [`daftar_ujian/${ctx.ta}/${suj}`, `ujian/${ctx.ta}/${suj}`]; ghp = `${sta}/${suj}`; }
             else { fps = [`daftar_ujian/${ctx.ta}/${suj}/${skl}`, `ujian/${ctx.ta}/${suj}/${skl}`]; ghp = `${sta}/${suj}/${skl}`; }
-            
+
             await bsRecursiveDeleteGithubFolder(ghp);
             await Promise.all(dbs.flatMap(db => fps.map(p => remove(ref(db, p)))));
             showNotification('Penghapusan selesai.');
@@ -1559,13 +1480,13 @@
         if (!bsTempAccessList.length) bsTempAccessList.push({ kelas: '7', mapel: bsState.mapels[0] || '' });
         bsRenderModalAccessList(); bsOpenModal('akses');
     };
-    
+
     function bsRenderModalAccessList() {
         document.getElementById('bs-dynamic-access-list').innerHTML = bsTempAccessList.map((it, i) => `<div class="bs-dynamic-access-row"><div class="bs-form-group" style="flex:0 0 auto;width:80px;"><label class="text-xs uppercase font-bold" style="color:#3498db;">Kelas</label><select class="bs-form-control" style="text-align:center;" onchange="window.bsApp.updateAccessRow(${i},'kelas',this.value)"><option value="7" ${it.kelas==='7'?'selected':''}>7</option><option value="8" ${it.kelas==='8'?'selected':''}>8</option><option value="9" ${it.kelas==='9'?'selected':''}>9</option></select></div><div class="bs-form-group" style="flex:1;"><label class="text-xs uppercase font-bold" style="color:#3498db;">Mata Pelajaran</label><select class="bs-form-control" onchange="window.bsApp.updateAccessRow(${i},'mapel',this.value)">${bsState.mapels.map(m=>`<option value="${m}" ${it.mapel===m?'selected':''}>${m}</option>`).join('')}</select></div>${i>0?`<button type="button" class="bs-remove-row-btn" onclick="window.bsApp.removeTempAccess(${i})"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>`:'<div style="width:42px;"></div>'}</div>`).join('');
     }
-    
+
     window.bsApp.updateAccessRow = (i, f, v) => { if(bsTempAccessList[i]) bsTempAccessList[i][f] = v; };
-    window.bsApp.addTempAccessRow = () => { 
+    window.bsApp.addTempAccessRow = () => {
         let nextKelas = '7', nextMapel = bsState.mapels[0] || '';
         if (bsTempAccessList.length > 0) {
             const lastEntry = bsTempAccessList[bsTempAccessList.length - 1];
@@ -1575,11 +1496,11 @@
                 nextMapel = bsState.mapels[(lastMapelIndex + 1) % bsState.mapels.length];
             }
         }
-        bsTempAccessList.push({ kelas: nextKelas, mapel: nextMapel }); 
-        bsRenderModalAccessList(); 
+        bsTempAccessList.push({ kelas: nextKelas, mapel: nextMapel });
+        bsRenderModalAccessList();
     };
     window.bsApp.removeTempAccess = (i) => { bsTempAccessList.splice(i, 1); bsRenderModalAccessList(); };
-    
+
     document.getElementById('bs-akses-form').addEventListener('submit', async (e) => {
         e.preventDefault(); loadingOverlay.style.display = 'flex';
         try { await set(ref(dbAturan, `akses/${document.getElementById('bs-akses-guru-id').value}`), bsTempAccessList.filter(i => i.mapel)); bsCloseModal('akses'); showNotification("Tersimpan."); } catch { showNotification("Gagal.", true); } finally { loadingOverlay.style.display = 'none'; }
@@ -1614,32 +1535,30 @@
     document.getElementById('bs-mapel-form').addEventListener('submit', async (e) => { e.preventDefault(); loadingOverlay.style.display='flex'; const id = e.target.dataset.id, n = document.getElementById('bs-mapel-name').value.trim(); let u = [...bsState.mapels]; if (id) u[id] = n; else u.push(n); await set(ref(dbAturan, 'customMapels'), u); bsCloseModal('mapel'); e.target.reset(); delete e.target.dataset.id; loadingOverlay.style.display='none'; });
     document.getElementById('bs-guru-form').addEventListener('submit', async (e) => { e.preventDefault(); loadingOverlay.style.display='flex'; const id = e.target.dataset.id, d = { nama: document.getElementById('bs-guru-nama').value, username: document.getElementById('bs-guru-username').value, password: document.getElementById('bs-guru-password').value }; const tr = id ? ref(dbAturan, `gurus/${id}`) : push(ref(dbAturan, 'gurus')); await set(tr, d); bsCloseModal('guru'); e.target.reset(); delete e.target.dataset.id; loadingOverlay.style.display='none'; });
     document.getElementById('bs-ujian-form').addEventListener('submit', async (e) => { e.preventDefault(); loadingOverlay.style.display='flex'; const id = e.target.dataset.id, ta = document.getElementById('bs-ujian-modal-ta-select').value.replace('/', '-'), d = { name: document.getElementById('bs-ujian-name').value, active: id && bsState.ujians[ta] && bsState.ujians[ta][id] ? bsState.ujians[ta][id].active : true }; const tr = id ? ref(dbAturan, `customUjians/${ta}/${id}`) : push(ref(dbAturan, `customUjians/${ta}`)); await set(tr, d); bsCloseModal('ujian'); e.target.reset(); delete e.target.dataset.id; loadingOverlay.style.display='none'; });
-    
+
     document.getElementById('upload-csv-btn').addEventListener('click', () => document.getElementById('csv-upload').click());
     document.getElementById('csv-upload').addEventListener('change', (e) => { const f = e.target.files[0]; if (!f) return; Papa.parse(f, { header: false, skipEmptyLines: true, complete: async (r) => { loadingOverlay.style.display='flex'; const ng = {}; for(let i = 1; i < r.data.length; i++) { const rw = r.data[i]; if (rw.length >= 4) { const gd = { nama: rw[1], username: rw[2], password: rw[3] }; ng[push(ref(dbAturan, 'gurus')).key] = gd; } } await update(ref(dbAturan, 'gurus'), ng); e.target.value = ''; loadingOverlay.style.display='none'; showNotification('Selesai.'); } }); });
 
     document.querySelectorAll('.bs-modal-overlay').forEach(m => m.addEventListener('click', e => { if (e.target === m) bsCloseModal(m.id.replace('bs-', '').replace('-modal', '')); }));
     document.querySelectorAll('.bs-close-btn, .bs-modal-cancel-btn').forEach(b => b.addEventListener('click', () => bsCloseModal(b.closest('.bs-modal-overlay').id.replace('bs-', '').replace('-modal', ''))));
-    
+
     document.getElementById('add-mapel-btn').addEventListener('click', () => { document.getElementById('bs-mapel-form').reset(); delete document.getElementById('bs-mapel-form').dataset.id; bsOpenModal('mapel'); });
     document.getElementById('empty-mapel-btn').addEventListener('click', () => window.bsApp.emptyMapel());
     document.getElementById('add-guru-btn').addEventListener('click', () => { document.getElementById('bs-guru-form').reset(); delete document.getElementById('bs-guru-form').dataset.id; bsOpenModal('guru'); });
     document.getElementById('empty-guru-btn').addEventListener('click', () => window.bsApp.emptyGuru());
     document.getElementById('add-ujian-btn').addEventListener('click', () => { const f = document.getElementById('bs-ujian-form'); f.reset(); delete f.dataset.id; document.getElementById('bs-ujian-modal-ta-select').value = document.getElementById('bs-ujian-modal-ta-select').options[0].value; bsOpenModal('ujian'); });
-    
-    // ========================================================
-    
+
+
     function setupRealtimeListeners() {
         let loadedListeners = 0;
         let initialLoadDone = false;
-        let uiUpdateTimeout = null; 
+        let uiUpdateTimeout = null;
 
-        // Fungsi ini akan dipanggil untuk memastikan loading ditutup, 
-        // baik datanya sukses ditarik maupun gagal/ditolak izinnya.
+
         const checkLoadComplete = () => {
             if (!initialLoadDone) {
                 loadedListeners++;
-                // Kita mengharapkan 6 listeners awal (3 server x 2 node: tokens & students)
+
                 if (loadedListeners >= 6) {
                     initialLoadDone = true;
                     buildConsolidatedTokensMap();
@@ -1647,19 +1566,19 @@
                     loadingOverlay.style.display = 'none';
                 }
             } else {
-                if (uiUpdateTimeout) return; 
+                if (uiUpdateTimeout) return;
                 uiUpdateTimeout = setTimeout(() => {
                     buildConsolidatedTokensMap();
                     updateAllDependentUI();
                     uiUpdateTimeout = null;
-                }, 500); 
+                }, 500);
             }
         };
 
         const onDataReceived = () => {
             tokenCache = [...rawTokens['7'], ...rawTokens['8'], ...rawTokens['9']];
             studentCache = [...rawStudents['7'], ...rawStudents['8'], ...rawStudents['9']];
-            
+
             manageTokenListeners();
             checkLoadComplete();
         };
@@ -1672,20 +1591,20 @@
 
         dbs.forEach(({ db, label }) => {
             const tokenQuery = query(ref(db, 'tokens'), orderByChild('createdAt'), limitToLast(20));
-            
+
             onValue(tokenQuery, (snapshot) => {
                 const tokensList = [];
                 snapshot.forEach(child => {
                     const data = child.val();
                     data.key = child.key;
-                    data.firebaseGroup = label; 
+                    data.firebaseGroup = label;
                     tokensList.push(data);
                 });
                 rawTokens[label] = tokensList;
                 onDataReceived();
             }, (error) => {
                 console.warn(`Gagal memuat Token dari server Kelas ${label}:`, error);
-                checkLoadComplete(); // Paksa hitung jika error (termasuk permission denied)
+                checkLoadComplete();
             });
 
             onValue(ref(db, 'students'), (snapshot) => {
@@ -1697,7 +1616,7 @@
                 onDataReceived();
             }, (error) => {
                 console.warn(`Gagal memuat Siswa dari server Kelas ${label}:`, error);
-                checkLoadComplete(); // Paksa hitung jika error
+                checkLoadComplete();
             });
         });
     }
@@ -1705,7 +1624,7 @@
     function manageTokenListeners() {
         const activeTokens = tokenCache.filter(t => {
             if (t.isForceActive) return true;
-            
+
             const now = Date.now();
             const startTime = new Date(t.startTime).getTime();
             const endTime = new Date(t.endTime).getTime();
@@ -1717,7 +1636,7 @@
                 const [selToken, selKelas] = selectedId.split('_');
                 if (t.token === selToken && t.kelas === selKelas) return true;
             }
-            
+
             if (window.currentScoreGradeFilter === numericGrade) {
                return true;
             }
@@ -1738,7 +1657,7 @@
         }
 
         activeTokens.forEach(token => {
-            const group = token.firebaseGroup; 
+            const group = token.firebaseGroup;
             const key = token.key;
             const targetDb = getDbForGrade(group);
 
@@ -1746,16 +1665,16 @@
                 const r = ref(targetDb, `exam_access_status/${key}`);
                 const callback = onValue(r, (snapshot) => {
                     const val = snapshot.val() || {};
-                    
+
                     let autoUpdates = {};
                     let hasAutoUpdates = false;
                     for (const stuId in val) {
                         const data = val[stuId];
-                        
-                        // TRACK HEARTBEAT LOKAL (Mengatasi perbedaan jam HP siswa dan PC Admin)
+
+
                         if (data.lastAccessTimestamp) {
                             const trackingKey = `${key}_${stuId}`;
-                            // Jika data heartbeat berubah, catat waktu lokal Admin saat ini
+
                             if (!localHeartbeatTracker[trackingKey] || localHeartbeatTracker[trackingKey].lastTimestampValue !== data.lastAccessTimestamp) {
                                 localHeartbeatTracker[trackingKey] = {
                                     lastTimestampValue: data.lastAccessTimestamp,
@@ -1764,26 +1683,26 @@
                             }
                         }
 
-                        // Logika Auto-Resume Waktu Ujian
+
                         if (data.isLoggedIn && data.lastResetTime && data.examStartTime) {
                             const timeOffline = Date.now() - data.lastResetTime;
-                            // Geser examStartTime ke depan agar waktu yang ditinggalkan tidak hilang
+
                             const newExamStartTime = data.examStartTime + timeOffline;
-                            
+
                             autoUpdates[`${stuId}/examStartTime`] = newExamStartTime;
-                            autoUpdates[`${stuId}/lastResetTime`] = null; // Bersihkan flag reset
+                            autoUpdates[`${stuId}/lastResetTime`] = null;
                             hasAutoUpdates = true;
-                            
-                            // Update lokal sementara agar UI tidak berkedip
+
+
                             val[stuId].examStartTime = newExamStartTime;
                             delete val[stuId].lastResetTime;
                         }
                     }
                     if (hasAutoUpdates) {
-                        // Jalankan sinkronisasi waktu di background
+
                         update(r, autoUpdates).catch(err => console.error("Gagal auto-resume waktu:", err));
                     }
-                    // ------------------------------------------------
+
 
                     tokenAccessStatus[key] = val;
                     triggerDebouncedUIUpdate();
@@ -1818,8 +1737,7 @@
         });
     }
 
-    // Menghitung jumlah siswa "macet" di SEMUA ujian aktif (tidak terpengaruh filter tabel / halaman yang sedang dibuka),
-    // lalu menampilkannya sebagai lencana merah di tombol "Status Peserta" pada sidebar.
+
     function updateStuckBadge() {
         const badge = document.getElementById('stuckStudentBadge');
         if (!badge) return;
@@ -1832,7 +1750,7 @@
                 if (!a || !a.isLoggedIn) return;
                 if (submittedExamsCache[fbKey]?.[studentIdPadded]?.isSubmitted) return;
 
-                // Status "Sedang mengerjakan" vs "Offline" ditentukan sama persis seperti di tabel Status Peserta
+
                 const last = a.lastAccessTimestamp || 0;
                 let gap = 0;
                 if (last > 0) {
@@ -1859,12 +1777,12 @@
     }
 
     function updateAllDependentUI() {
-        updateStuckBadge(); // Selalu diperbarui, apa pun halaman yang sedang dibuka admin
+        updateStuckBadge();
         const visibleSection = document.querySelector('#dashboardContent > .container[style*="display: block"], #dashboardContent > div > .container[style*="display: block"]');
         if (!visibleSection) return;
-        
+
         updateDashboard();
-        // populateExamSelectionDropdowns(); // Diupdate hanya saat membuka modal saja sekarang
+
 
         const actionMap = {
             'tokenSection': renderTokenTable,
@@ -1874,7 +1792,7 @@
         };
         actionMap[visibleSection.id]?.();
     }
-    
+
     function buildConsolidatedTokensMap() {
         consolidatedTokensMap.clear();
         tokenCache.forEach(tokenData => {
@@ -1896,7 +1814,7 @@
         const password = document.getElementById("password").value.trim();
         const loginError = document.getElementById("loginError");
         loginError.innerText = "";
-        loadingOverlay.style.display = 'flex'; 
+        loadingOverlay.style.display = 'flex';
 
         try {
             await Promise.all([
@@ -1926,8 +1844,8 @@
         } catch (error) {
             console.error(error);
             loginError.innerText = "Email atau password salah.";
-            loadingOverlay.style.display = 'none'; 
-            localStorage.removeItem('adminLoginTime'); 
+            loadingOverlay.style.display = 'none';
+            localStorage.removeItem('adminLoginTime');
             signOut(authAturan); signOut(auth7); signOut(auth8); signOut(auth9);
         }
     };
@@ -1940,20 +1858,20 @@
         const room = document.getElementById('newStudentRoom').value.trim();
         const errorMsg = document.getElementById('addStudentErrorMsg');
         errorMsg.innerText = "";
-        
+
         if (!VALID_ROMBELS.includes(studentClass)) return errorMsg.innerText = "Kelas tidak valid.";
         if (!/^\d+$/.test(id)) return errorMsg.innerText = "ID Siswa harus angka!";
         const paddedId = padStudentId(id);
-        
+
         if (studentCache.some(s => s.id === paddedId && getNumericClass(s.class) === getNumericClass(studentClass) && s.class === studentClass)) { return errorMsg.innerText = "ID Siswa sudah ada di kelas ini."; }
-        
+
         const data = { id: paddedId, name, class: studentClass, room: padRoomNumber(room) };
-        try { 
+        try {
             const targetDb = getDbForGrade(studentClass);
-            await push(ref(targetDb, 'students'), data); 
-            showNotification('Siswa berhasil ditambahkan.'); 
-            closeAddStudentModal(); 
-        } 
+            await push(ref(targetDb, 'students'), data);
+            showNotification('Siswa berhasil ditambahkan.');
+            closeAddStudentModal();
+        }
         catch (error) { errorMsg.innerText = "Gagal: " + error.message; }
     }
 
@@ -1961,8 +1879,8 @@
         const student = rawStudents[firebaseGroup]?.find(s => s.key === key);
         if (!student) return;
         currentStudentKey = key;
-        currentConsolidatedTokenInfo = { firebaseGroups: new Set([firebaseGroup]) }; 
-        
+        currentConsolidatedTokenInfo = { firebaseGroups: new Set([firebaseGroup]) };
+
         document.getElementById('modalStudentId').value = student.id;
         document.getElementById('modalStudentName').value = student.name;
         document.getElementById('modalStudentClass').value = student.class;
@@ -1979,53 +1897,53 @@
         const errorMsg = document.getElementById('editStudentErrorMsg');
         errorMsg.innerText = "";
         if (!VALID_ROMBELS.includes(newClass)) return errorMsg.innerText = "Kelas tidak valid.";
-        
+
         const oldGroup = Array.from(currentConsolidatedTokenInfo.firebaseGroups)[0];
         const originalStudent = rawStudents[oldGroup]?.find(s => s.key === currentStudentKey);
         if (!originalStudent) return errorMsg.innerText = "Data siswa asli tidak ditemukan.";
-        
+
         const paddedId = padStudentId(id);
         if ((paddedId !== originalStudent.id || newClass !== originalStudent.class) && studentCache.some(s => s.id === paddedId && s.class === newClass && s.key !== currentStudentKey)) { return errorMsg.innerText = "ID Siswa sudah ada di kelas tersebut."; }
-        
+
         loadingOverlay.style.display = 'flex';
         const updatedData = { id: paddedId, name, class: newClass, room: padRoomNumber(room) };
-        
-        try { 
+
+        try {
             const newGroup = getNumericClass(newClass);
-            
+
             if (oldGroup !== newGroup) {
                 const oldDb = getDbForGrade(originalStudent.class);
                 const newDb = getDbForGrade(newClass);
-                
+
                 await remove(ref(oldDb, 'students/' + currentStudentKey));
                 await push(ref(newDb, 'students'), updatedData);
                 showNotification(`Siswa dipindahkan dari Server ${oldGroup} ke ${newGroup}.`);
             } else {
                 const targetDb = getDbForGrade(originalStudent.class);
-                await update(ref(targetDb, 'students/' + currentStudentKey), updatedData); 
-                showNotification('Data siswa diperbarui.'); 
+                await update(ref(targetDb, 'students/' + currentStudentKey), updatedData);
+                showNotification('Data siswa diperbarui.');
             }
-            closeEditStudentModal(); 
-        } 
+            closeEditStudentModal();
+        }
         catch (error) { errorMsg.innerText = "Gagal: " + error.message; } finally { loadingOverlay.style.display = 'none'; }
     };
 
-    window.openDeleteStudentConfirmModal = (key, firebaseGroup) => { 
-        deleteStudentKey = key; 
+    window.openDeleteStudentConfirmModal = (key, firebaseGroup) => {
+        deleteStudentKey = key;
         currentConsolidatedTokenInfo = { firebaseGroups: new Set([firebaseGroup]) };
-        document.getElementById('deleteStudentConfirmModal').style.display = 'flex'; 
+        document.getElementById('deleteStudentConfirmModal').style.display = 'flex';
     };
 
     window.confirmDeleteStudent = async () => {
         if (!deleteStudentKey) return;
         loadingOverlay.style.display = 'flex';
-        try { 
+        try {
             const group = Array.from(currentConsolidatedTokenInfo.firebaseGroups)[0];
             const targetDb = getDbForGrade(group);
-            
-            await remove(ref(targetDb, 'students/' + deleteStudentKey)); 
-            showNotification('Siswa berhasil dihapus.'); 
-        } 
+
+            await remove(ref(targetDb, 'students/' + deleteStudentKey));
+            showNotification('Siswa berhasil dihapus.');
+        }
         catch (error) { showNotification("Gagal: " + error.message, true); } finally { loadingOverlay.style.display = 'none'; closeDeleteStudentConfirmModal(); }
     };
 
@@ -2043,7 +1961,7 @@
         errorEl.innerText = '';
         if (!file) return errorEl.innerText = 'Pilih file CSV.';
         if (!file.name.endsWith('.csv')) return errorEl.innerText = 'File harus berformat CSV.';
-        
+
         isImporting = true;
         loadingOverlay.style.display = 'flex';
         const reader = new FileReader();
@@ -2053,7 +1971,7 @@
             const batchMap7 = {};
             const batchMap8 = {};
             const batchMap9 = {};
-            
+
             if (lines.length <= 1) errors.push("File CSV kosong atau hanya header.");
             let delimiter = ',';
             if (lines.length > 0 && lines[0].includes(';')) { delimiter = ';'; }
@@ -2064,12 +1982,12 @@
                 if (!/^\d+$/.test(id) || !name || !VALID_ROMBELS.includes(sClass.toUpperCase())) { skipped++; errors.push(`Baris ${i+1}: Data tidak valid.`); continue; }
                 const paddedId = padStudentId(id);
                 if (studentCache.some(s => s.id === paddedId && s.class === sClass.toUpperCase())) { skipped++; errors.push(`Baris ${i+1}: ID ${id} sudah ada.`); continue; }
-                
+
                 const data = { id: paddedId, name: name.toUpperCase().replace(/'/g, ''), class: sClass.toUpperCase(), room: padRoomNumber(room) };
-                
+
                 const grade = getNumericClass(sClass);
                 if (grade === '7') {
-                     const newKey = push(ref(db7, 'students')).key; 
+                     const newKey = push(ref(db7, 'students')).key;
                      batchMap7[`students/${newKey}`] = data;
                 } else if (grade === '8') {
                      const newKey = push(ref(db8, 'students')).key;
@@ -2104,14 +2022,14 @@
             const updates7 = {}; updates7['students'] = null; updates7['exam_access_status'] = null; updates7['submitted_exams'] = null; updates7['student_answers'] = null;
             const updates8 = { ...updates7 };
             const updates9 = { ...updates7 };
-            
+
             const promises = [
                 update(ref(db7), updates7),
                 update(ref(db8), updates8),
                 update(ref(db9), updates9)
             ];
             await Promise.all(promises);
-            
+
             showNotification('Semua data peserta di semua server berhasil dikosongkan!');
             closeEmptyStudentsModal();
         });
@@ -2143,7 +2061,7 @@
                     update(ref(db8), updates),
                     update(ref(db9), updates)
                 ];
-                
+
                 await Promise.all(promises);
                 showNotification('Semua token dan data ujian berhasil dihapus!');
                 closeEmptyTokensModal();
@@ -2159,8 +2077,8 @@
         const isEdit = type === 'edit';
         const title = isEdit ? 'Edit Token' : 'Tambah Token';
         const submitText = isEdit ? 'Simpan' : 'Tambah Token';
-        
-        const kelasInputHtml = isEdit 
+
+        const kelasInputHtml = isEdit
             ? `<input type="text" id="kelas_${uid}" placeholder="Berupa angka saja" required />`
             : `<select id="kelas_${uid}" required>
                 <option value="" disabled selected>-- Pilih Kelas --</option>
@@ -2214,16 +2132,16 @@
         `;
     }
 
-    window.openAddTokenModal = () => { 
-        document.getElementById('addTokenModalContainer').innerHTML = ''; 
+    window.openAddTokenModal = () => {
+        document.getElementById('addTokenModalContainer').innerHTML = '';
         spawnTokenForm('add');
-        document.getElementById('addTokenModal').style.display = 'flex'; 
+        document.getElementById('addTokenModal').style.display = 'flex';
     };
 
     window.editTokenConsolidated = (baseToken, kelas) => {
         const tokenInfo = Array.from(consolidatedTokensMap.values()).find(t => t.token === unescape(baseToken) && t.kelas === kelas);
         if (!tokenInfo) return;
-        
+
         const container = document.getElementById('editTokenModalContainer');
         if (container.children.length >= 3) {
             showNotification('Maksimal 3 form edit yang dapat ditampilkan bersamaan.', true);
@@ -2237,7 +2155,7 @@
     function spawnTokenForm(type, sourceData = null, tokenInfoContext = null) {
         const containerId = type === 'add' ? 'addTokenModalContainer' : 'editTokenModalContainer';
         const container = document.getElementById(containerId);
-        
+
         if (container.children.length >= 3) {
             showNotification('Maksimal 3 modal yang dapat ditampilkan bersamaan.', true);
             return;
@@ -2247,7 +2165,7 @@
         const content = document.createElement('div');
         content.className = 'modal-content';
         content.id = `modal-content-${uid}`;
-        
+
         if (type === 'edit') {
             editFormContexts.set(uid, tokenInfoContext);
         }
@@ -2262,7 +2180,7 @@
         const mapelSel = document.getElementById(`mapel_${uid}`);
 
         kelasInput.addEventListener('change', () => scopedPopulateDropdowns(uid));
-        kelasInput.addEventListener('keyup', () => { if(type === 'edit') scopedPopulateDropdowns(uid); }); 
+        kelasInput.addEventListener('keyup', () => { if(type === 'edit') scopedPopulateDropdowns(uid); });
         taSel.addEventListener('change', () => scopedPopulateDropdowns(uid));
         ujianSel.addEventListener('change', () => scopedPopulateDropdowns(uid));
         mapelSel.addEventListener('change', () => scopedDisplayBankSoal(uid));
@@ -2286,7 +2204,7 @@
             scopedPopulateDropdowns(uid, initialData.ta, initialData.ujian, initialData.mapel);
             document.getElementById(`token_${uid}`).value = initialData.token;
             document.getElementById(`startTime_${uid}`).value = initialData.startTime;
-            
+
             let durasi = initialData.durationMinutes;
             if (!durasi && initialData.startTime && initialData.endTime) {
                 durasi = Math.round((new Date(initialData.endTime).getTime() - new Date(initialData.startTime).getTime()) / 60000);
@@ -2301,7 +2219,7 @@
         const startTime = document.getElementById(`startTime_${sourceUid}`).value;
         const durasi = parseInt(document.getElementById(`durasi_${sourceUid}`).value) || 0;
         let endTime = '';
-        
+
         if (startTime && durasi) {
             const endObj = new Date(new Date(startTime).getTime() + durasi * 60000);
             const pad = (n) => String(n).padStart(2, '0');
@@ -2323,7 +2241,7 @@
             spawnTokenForm('add', sourceData);
         } else if (type === 'edit') {
             const context = editFormContexts.get(sourceUid);
-            spawnTokenForm('edit', sourceData, context); 
+            spawnTokenForm('edit', sourceData, context);
         }
     };
 
@@ -2338,7 +2256,7 @@
         const containerId = type === 'add' ? 'addTokenModalContainer' : 'editTokenModalContainer';
         const modalId = type === 'add' ? 'addTokenModal' : 'editModal';
         const container = document.getElementById(containerId);
-        
+
         if (container.children.length === 0) {
             document.getElementById(modalId).style.display = 'none';
         }
@@ -2349,7 +2267,7 @@
         const taSel = document.getElementById(`tahunAjaran_${uid}`);
         const ujianSel = document.getElementById(`ujianName_${uid}`);
         const mapelSel = document.getElementById(`mapel_${uid}`);
-        
+
         const selectedTa = forcedTa || taSel.value;
         const selectedUjian = forcedUjian || ujianSel.value;
         const selectedMapel = forcedMapel || mapelSel.value;
@@ -2357,10 +2275,10 @@
         const resetSelect = (select, placeholder) => { select.innerHTML = `<option value="" disabled selected>${placeholder}</option>`; select.disabled = true; };
 
         if (!kelasVal) { resetSelect(taSel, '-- Pilih Tahun Ajaran --'); resetSelect(ujianSel, '-- Pilih Nama Ujian --'); resetSelect(mapelSel, '-- Pilih Mata Pelajaran --'); scopedDisplayBankSoal(uid); return; }
-        
+
         const bankSoalKelas = bsBankSoalCache[`${getNumericClass(kelasVal)}`] || [];
-        
-        // Buat struktur unik
+
+
         let tersediaTahun = new Set();
         let tersediaUjian = new Set();
         let tersediaMapel = new Set();
@@ -2381,21 +2299,21 @@
         if (selectedTa && taSel.querySelector(`option[value="${selectedTa}"]`)) taSel.value = selectedTa;
 
         resetSelect(ujianSel, '-- Pilih Nama Ujian --');
-        if (taSel.value) { 
+        if (taSel.value) {
              bankSoalKelas.filter(b => b.tahunAjaran === taSel.value.replace(/\//g, '-')).forEach(b => tersediaUjian.add(b.ujian));
-             Array.from(tersediaUjian).sort().forEach(ujian => { ujianSel.innerHTML += `<option value="${ujian}">${ujian}</option>`; }); 
-             ujianSel.disabled = false; 
+             Array.from(tersediaUjian).sort().forEach(ujian => { ujianSel.innerHTML += `<option value="${ujian}">${ujian}</option>`; });
+             ujianSel.disabled = false;
         }
         if (selectedUjian && ujianSel.querySelector(`option[value="${selectedUjian}"]`)) ujianSel.value = selectedUjian;
 
         resetSelect(mapelSel, '-- Pilih Mata Pelajaran --');
-        if (taSel.value && ujianSel.value) { 
+        if (taSel.value && ujianSel.value) {
              bankSoalKelas.filter(b => b.tahunAjaran === taSel.value.replace(/\//g, '-') && b.ujian === ujianSel.value).forEach(b => tersediaMapel.add(b.mapel));
-             Array.from(tersediaMapel).sort().forEach(mapel => { mapelSel.innerHTML += `<option value="${mapel}">${mapel}</option>`; }); 
-             mapelSel.disabled = false; 
+             Array.from(tersediaMapel).sort().forEach(mapel => { mapelSel.innerHTML += `<option value="${mapel}">${mapel}</option>`; });
+             mapelSel.disabled = false;
         }
         if (selectedMapel && mapelSel.querySelector(`option[value="${selectedMapel}"]`)) mapelSel.value = selectedMapel;
-        
+
         scopedDisplayBankSoal(uid);
     }
 
@@ -2407,25 +2325,25 @@
         const infoDiv = document.getElementById(`bankSoalInfo_${uid}`);
 
         if (!kelas || !ta || !ujian || !mapel) { infoDiv.textContent = 'Lengkapi pilihan untuk melihat detail bank soal.'; infoDiv.className = 'bank-soal-info'; return; }
-        
+
         const numericClass = getNumericClass(kelas);
         const bankSoalDataArray = bsBankSoalCache[numericClass] || [];
         const bankSoalData = bankSoalDataArray.find(b => b.tahunAjaran === ta.replace(/\//g, '-') && b.ujian === ujian && b.mapel === mapel);
-        
-        if (bankSoalData) { 
-            const soalCount = bankSoalData.jmlSoal; 
-            
-            // Hitung rincian soal berdasarkan kunjab
+
+        if (bankSoalData) {
+            const soalCount = bankSoalData.jmlSoal;
+
+
             let countPG = 0, countPGK = 0, countBS = 0;
             if (bankSoalData.kunjab) {
                 const matches = bankSoalData.kunjab.match(/\[.*?\]|[^,]+/g) || [];
                 const keys = matches.map(m => m.replace(/\[|\]/g, ''));
-                
+
                 keys.forEach(k => {
                     if (k.includes(',')) {
                         const parts = k.split(',');
                         const isBS = parts.every(p => p.trim().toUpperCase() === 'B' || p.trim().toUpperCase() === 'S');
-                        // Deteksi: Jika ada 3 bagian dan semuanya B/S -> Benar/Salah. Selain itu -> PG Kompleks
+
                         if (isBS && parts.length === 3) {
                             countBS++;
                         } else {
@@ -2436,23 +2354,23 @@
                     }
                 });
             }
-            
+
             let detailHtml = '';
             if (bankSoalData.kunjab) {
                 detailHtml = `<br><span style="font-size: 0.9em; color: #555;">(PG: <b>${countPG}</b> | PG Kompleks: <b>${countPGK}</b> | B/S: <b>${countBS}</b>)</span>`;
             }
-            
-            infoDiv.innerHTML = `Bank soal ditemukan: <b>${soalCount} soal</b>${detailHtml}<br>Update: ${bankSoalData.updateTerakhir}`; 
-            infoDiv.className = 'bank-soal-info found'; 
-        } else { 
-            infoDiv.textContent = 'Bank soal tidak ditemukan untuk pilihan ini.'; 
-            infoDiv.className = 'bank-soal-info not-found'; 
+
+            infoDiv.innerHTML = `Bank soal ditemukan: <b>${soalCount} soal</b>${detailHtml}<br>Update: ${bankSoalData.updateTerakhir}`;
+            infoDiv.className = 'bank-soal-info found';
+        } else {
+            infoDiv.textContent = 'Bank soal tidak ditemukan untuk pilihan ini.';
+            infoDiv.className = 'bank-soal-info not-found';
         }
     }
 
     window.submitSpecificTokenForm = async (e, type, uid) => {
         e.preventDefault();
-        
+
         const formEl = document.getElementById(`form_${uid}`);
         if (!formEl.checkValidity()) { formEl.reportValidity(); return; }
 
@@ -2465,18 +2383,18 @@
         const durationMinutesRaw = document.getElementById(`durasi_${uid}`).value;
         const errorMsg = document.getElementById(`errorMsg_${uid}`);
         errorMsg.innerText = "";
-        
+
         if (!kelas || !tahunAjaran || !ujianName || !subject || !tokenStr || !startTime || !durationMinutesRaw) { return errorMsg.innerText = "Semua field harus diisi!"; }
-        
+
         const durationMinutes = parseInt(durationMinutesRaw, 10);
         if (isNaN(durationMinutes) || durationMinutes <= 0) return errorMsg.innerText = "Durasi harus lebih dari 0 menit!";
-        
+
         const startTimeObj = new Date(startTime);
         const endTimeObj = new Date(startTimeObj.getTime() + durationMinutes * 60000);
-        
+
         const pad = (n) => String(n).padStart(2, '0');
         const endTime = `${endTimeObj.getFullYear()}-${pad(endTimeObj.getMonth() + 1)}-${pad(endTimeObj.getDate())}T${pad(endTimeObj.getHours())}:${pad(endTimeObj.getMinutes())}`;
-        
+
         if (type === 'add') {
             if (tokenCache.some(item => item.token === tokenStr && getNumericClass(item.kelas) === getNumericClass(kelas))) { return errorMsg.innerText = "Token sudah ada untuk kelas ini!"; }
             loadingOverlay.style.display = 'flex';
@@ -2487,14 +2405,14 @@
                 showNotification('Token berhasil ditambahkan ke Server ' + getNumericClass(kelas));
                 closeSpecificTokenForm('add', uid);
             } catch (err) { errorMsg.innerText = "Gagal menyimpan token: " + err.message; } finally { loadingOverlay.style.display = 'none'; }
-        
+
         } else if (type === 'edit') {
             const contextInfo = editFormContexts.get(uid);
             if (!contextInfo) return errorMsg.innerText = "Error: Konteks form hilang.";
-            
+
             const oldKelas = contextInfo.kelas;
             const oldToken = contextInfo.token;
-            
+
             if (tokenCache.some(item => item.token === tokenStr && item.kelas === kelas && !(item.token === oldToken && item.kelas === oldKelas))) { return errorMsg.innerText = "Token sudah ada untuk kelas ini!"; }
 
             loadingOverlay.style.display = 'flex';
@@ -2502,7 +2420,7 @@
             delete updatedData.firebaseKeys;
             delete updatedData.firebaseGroups;
             delete updatedData.key;
-            
+
             try {
                 const oldDbGrade = getNumericClass(oldKelas);
                 const newDbGrade = getNumericClass(kelas);
@@ -2516,8 +2434,8 @@
                     showNotification(`Token dipindahkan dari Server ${oldDbGrade} ke ${newDbGrade}!`);
                 } else {
                     const targetDb = getDbForGrade(oldKelas);
-                    const updatePromises = Array.from(contextInfo.firebaseKeys).map(fbKey => { 
-                        return update(ref(targetDb, `tokens/${fbKey}`), updatedData); 
+                    const updatePromises = Array.from(contextInfo.firebaseKeys).map(fbKey => {
+                        return update(ref(targetDb, `tokens/${fbKey}`), updatedData);
                     });
                     await Promise.all(updatePromises);
                     showNotification('Token berhasil diedit!');
@@ -2527,19 +2445,19 @@
         }
     };
 
-    window.closeAddTokenModal = () => { 
+    window.closeAddTokenModal = () => {
         document.getElementById('addTokenModalContainer').innerHTML = '';
-        document.getElementById('addTokenModal').style.display = 'none'; 
+        document.getElementById('addTokenModal').style.display = 'none';
     };
-    window.closeEditModal = () => { 
+    window.closeEditModal = () => {
         document.getElementById('editTokenModalContainer').innerHTML = '';
         editFormContexts.clear();
-        document.getElementById('editModal').style.display = 'none'; 
+        document.getElementById('editModal').style.display = 'none';
     };
-    
-    // FUNGSI MODAL STATUS UJIAN (BARU)
+
+
     window.openExamStatusModal = () => {
-        populateExamSelectionDropdowns(); 
+        populateExamSelectionDropdowns();
         document.getElementById('examStatusModal').style.display = 'flex';
     };
     window.closeExamStatusModal = () => {
@@ -2547,12 +2465,12 @@
     };
 
 
-    window.onclick = (event) => { 
+    window.onclick = (event) => {
         if (event.target.classList.contains('modal')) {
             if (event.target.id === 'addTokenModal') window.closeAddTokenModal();
             else if (event.target.id === 'editModal') window.closeEditModal();
             else if (event.target.id === 'examStatusModal') window.closeExamStatusModal();
-            else event.target.style.display = 'none'; 
+            else event.target.style.display = 'none';
         }
     };
 
@@ -2561,13 +2479,13 @@
         document.getElementById('tokenSearchSubject').addEventListener('keyup', renderTokenTable);
         document.getElementById('scoreSearchName').addEventListener('keyup', () => renderScoreTable(1));
         document.getElementById('scoreSearchClass').addEventListener('keyup', () => renderScoreTable(1));
-        
+
         const studentSearchInput = document.getElementById('studentSearchInput');
         if (studentSearchInput) { studentSearchInput.addEventListener('keyup', () => renderStudentManagementTable(1)); }
 
         const studentStatusSearchInput = document.getElementById('studentStatusSearchInput');
         if (studentStatusSearchInput) { studentStatusSearchInput.addEventListener('keyup', () => renderStudentStatusTable(1)); }
-        
+
         document.getElementById('addStudentForm').addEventListener('submit', handleAddStudent);
 
         const confirmationPasswordInputs = [
@@ -2607,16 +2525,16 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         itemsPerPageSelect.value = localStorage.getItem('selectedItemsPerPage') || '50';
-        window.attachEventListeners(); 
+        window.attachEventListeners();
     });
 
     window.loadScoresForGrade = async (grade) => {
         loadingOverlay.style.display = 'flex';
         try {
             const targetDb = getDbForGrade(grade);
-            
+
             const relevantTokens = tokenCache.filter(t => getNumericClass(t.kelas) === grade);
-            
+
             if (relevantTokens.length === 0) {
                  window.currentScoreGradeFilter = grade;
                  renderScoreTable(1);
@@ -2626,23 +2544,23 @@
 
             const fetchPromises = relevantTokens.map(async token => {
                 try {
-                    // 1. Download info 'submitted_exams' terlebih dahulu
+
                     const submittedSnap = await get(ref(targetDb, `submitted_exams/${token.key}`));
                     const submittedVal = submittedSnap.val() || {};
-                    
-                    // 2. Kumpulkan ID siswa yang sudah submit tapi belum dihitung nilainya
+
+
                     const fetchMissingAnswers = [];
                     const missingStudentIds = [];
 
                     for (const studentId in submittedVal) {
                         if (submittedVal[studentId].isSubmitted && submittedVal[studentId].nilai === undefined) {
                             missingStudentIds.push(studentId);
-                            // Siapkan pengambilan data jawaban HANYA untuk siswa ini
+
                             fetchMissingAnswers.push(get(ref(targetDb, `student_answers/${token.key}/${studentId}`)));
                         }
                     }
-                    
-                    // 3. Download 'student_answers' HANYA untuk ID siswa yang kosong tersebut
+
+
                     let answersVal = null;
                     if (fetchMissingAnswers.length > 0) {
                         answersVal = {};
@@ -2653,9 +2571,9 @@
                             }
                         });
                     }
-                    
-                    return { 
-                        key: token.key, 
+
+                    return {
+                        key: token.key,
                         answersVal: answersVal,
                         submittedVal: submittedVal,
                         tokenData: token,
@@ -2668,50 +2586,50 @@
             });
 
             const results = await Promise.all(fetchPromises);
-            
+
             results.forEach(res => {
                 if (res) {
                     let submittedData = res.submittedVal;
-                    
-                    // 4. Jika ada jawaban siswa baru yang barusan didownload, hitung nilainya
+
+
                     if (res.answersVal) {
                         const numericClass = getNumericClass(res.tokenData.kelas);
                         const bankSoalArray = bsBankSoalCache[numericClass] || [];
                         const targetTa = res.tokenData.tahunAjaran.replace(/\//g, '-');
                         const bankSoalData = bankSoalArray.find(b => b.tahunAjaran === targetTa && b.ujian === res.tokenData.ujianName && b.mapel === res.tokenData.subject);
                         let kunjab = bankSoalData?.kunjab;
-                        
+
                         if (kunjab) {
                             const updates = {};
-                            // Hanya loop pada siswa yang baru kita download jawabannya
+
                             for (const studentId in res.answersVal) {
                                 const ans = res.answersVal[studentId]?.answers;
                                 if (ans) {
                                     const calcScore = calculateScore(ans, kunjab);
-                                    // Simpan untuk dipatch ke Firebase
+
                                     updates[`submitted_exams/${res.key}/${studentId}/nilai`] = calcScore;
-                                    // Update cache memori seketika
+
                                     submittedData[studentId].nilai = calcScore;
                                 }
                             }
                             if (Object.keys(updates).length > 0) {
-                                // Eksekusi patch ke Firebase secara asinkron
+
                                 update(ref(res.targetDb), updates).catch(err => console.error("Gagal patch nilai otomatis:", err));
                             }
                         }
-                        
-                        // Simpan ke memori lokal jika sewaktu-waktu dibutuhkan
+
+
                         if (!studentAnswersCache[res.key]) studentAnswersCache[res.key] = {};
                         Object.assign(studentAnswersCache[res.key], res.answersVal);
                     }
-                    
+
                     submittedExamsCache[res.key] = submittedData;
                 }
             });
-            
+
             window.currentScoreGradeFilter = grade;
             showNotification(`Data nilai kelas ${grade} berhasil dimuat.`, false);
-            
+
             renderScoreTable(1);
         } catch (error) {
             console.error(error);
@@ -2720,7 +2638,7 @@
             loadingOverlay.style.display = 'none';
         }
     };
-    
+
     window.refreshDataNilai = async () => {
         if(window.currentScoreGradeFilter === 'ALL') {
             showNotification("Pilih kelas terlebih dahulu.", true);
@@ -2733,7 +2651,7 @@
         document.querySelectorAll('#dashboardContent > .container, #dashboardContent > div > .container').forEach(s => s.style.display = 'none');
         document.getElementById(sectionId).style.display = 'block';
 
-        if (sectionId === 'bankSoalSection') { 
+        if (sectionId === 'bankSoalSection') {
             document.getElementById(sectionId).style.display = 'flex';
         }
 
@@ -2741,8 +2659,8 @@
         const activeBtn = document.querySelector(`.sidebar-nav button[data-section-id="${sectionId}"]`);
         if (activeBtn) activeBtn.classList.add('active');
         if (sectionId === 'bankSoalSection') syncBankSoalSubmenuActive();
-        // Membersihkan pilihan setiap pindah tab agar tombol massal tertutup
-        clearSelection(); 
+
+        clearSelection();
         clearManagementSelection();
 
         if (sectionId === 'scoreSection') {
@@ -2755,20 +2673,20 @@
             'bankSoalSection': () => {},
             'tokenSection': renderTokenTable,
             'rulesSection': () => { updateSetlokasiStatusDisplay(); renderMinDurationSettingsTable(); renderShuffleSettingsTable(); },
-            'setSelectClassSection': () => { renderPublicSettingsControls(); renderActiveButtonsInfo(); },
+            'setSelectClassSection': renderCustomButtonTable,
             'studentStatusSection': () => renderStudentStatusTable(currentPageStatus),
             'studentSection': () => renderStudentManagementTable(currentPageManagement),
             'scoreSection': () => { }
         };
         actionMap[sectionId]?.();
-        
+
         if (tokenCache.length > 0) manageTokenListeners();
     };
 
     window.handleMenuClick = (buttonElement) => {
         const sectionId = buttonElement.dataset.sectionId;
         const action = buttonElement.dataset.action;
-        if (action === 'promptLogout') { window.promptLogout(); } 
+        if (action === 'promptLogout') { window.promptLogout(); }
         else if (sectionId) { window.showSection(sectionId); }
     };
 
@@ -2779,7 +2697,7 @@
         if (searchSubject) {
             consolidatedTokens = consolidatedTokens.filter(token => token.subject.toUpperCase().includes(searchSubject));
         }
-        
+
         consolidatedTokens.sort((a, b) => {
             const timeA = new Date(a.startTime).getTime();
             const timeB = new Date(b.startTime).getTime();
@@ -2790,13 +2708,13 @@
             const classB = parseInt(String(b.kelas).match(/\d+/)?.[0] || '0', 10);
             return classA - classB;
         });
-        
+
         const nowTime = Date.now();
 
         consolidatedTokens.forEach((data, index) => {
             const row = document.createElement('tr');
-            
-            // Logika untuk mendeteksi token kadaluarsa
+
+
             const isExpired = !data.isForceActive && (nowTime >= new Date(data.endTime).getTime());
             if (isExpired) {
                 row.classList.add('expired-row');
@@ -2811,7 +2729,7 @@
                     if (tokenAccessStatus[fbKey]?.[padStudentId(student.id)]) hasAccessed = true;
                     if (submittedExamsCache[fbKey]?.[padStudentId(student.id)]?.isSubmitted) {
                         sudahSubmitCount++;
-                        break; 
+                        break;
                     }
                 }
                 if (hasAccessed) sudahAksesCount++;
@@ -2821,7 +2739,7 @@
             const statusClass = isCurrentlyActive ? 'on' : 'off';
             const statusText = isCurrentlyActive ? 'ON' : 'OFF';
             const tokenDisplayHtml = `${data.token} <span class="token-status ${statusClass}" onclick="promptToggleForceActive('${escape(data.token)}', '${data.kelas}', ${isCurrentlyActive})">(${statusText})</span>`;
-            
+
             const ujianTaDisplay = `<div style="white-space: normal; line-height: 1.3;"><b>${escapeHtmlAttributeForJsString(data.ujianName || '-')}</b><br><span style="font-size: 0.85em; color: #7f8c8d;">${escapeHtmlAttributeForJsString(data.tahunAjaran || '-')}</span></div>`;
 
             row.innerHTML = `
@@ -2845,7 +2763,7 @@
     }
 
     async function reauthenticateAndExecute(password, errorElementId, actionFunction) {
-        const user = authAturan.currentUser; 
+        const user = authAturan.currentUser;
         const errorElement = document.getElementById(errorElementId);
         errorElement.innerText = '';
         if (!user || !user.email) return errorElement.innerText = 'Sesi tidak valid. Silakan login ulang.';
@@ -2857,22 +2775,22 @@
             await actionFunction();
         } catch (error) { errorElement.innerText = 'Password salah. Verifikasi gagal.'; } finally { loadingOverlay.style.display = 'none'; }
     }
-    
+
     window.promptToggleForceActive = (token, kelas, isCurrentlyActive) => {
         const consolidatedToken = Array.from(consolidatedTokensMap.values()).find(t => t.token === unescape(token) && t.kelas === kelas);
         if (!consolidatedToken) return;
         currentConsolidatedTokenInfo = consolidatedToken;
-        if (isCurrentlyActive) { document.getElementById('forceInactiveModal').style.display = 'flex'; } 
+        if (isCurrentlyActive) { document.getElementById('forceInactiveModal').style.display = 'flex'; }
         else { document.getElementById('forceActiveModal').style.display = 'flex'; }
     };
-    
+
     window.confirmForceActive = async () => {
         if (!currentConsolidatedTokenInfo) return;
         loadingOverlay.style.display = 'flex';
         try {
             const updatePromises = [];
             for (const key of currentConsolidatedTokenInfo.firebaseKeys) {
-                const group = Array.from(currentConsolidatedTokenInfo.firebaseGroups)[0]; 
+                const group = Array.from(currentConsolidatedTokenInfo.firebaseGroups)[0];
                 const targetDb = getDbForGrade(group || currentConsolidatedTokenInfo.kelas);
                 updatePromises.push(update(ref(targetDb, `tokens/${key}`), { isForceActive: true, isActive: true }));
             }
@@ -2925,8 +2843,8 @@
             showNotification('Token dan semua data terkait berhasil dihapus!');
         } catch (err) { showNotification("Gagal menghapus: " + err.message, true); } finally { loadingOverlay.style.display = 'none'; closeDeleteModal(); }
     };
-    
-    // --- FUNGSI BARU UNTUK SELEKSI MASSAL DI MANAJEMEN PESERTA ---
+
+
     window.toggleStudentManagementSelection = (key) => {
         if (selectedManagementKeys.has(key)) { selectedManagementKeys.delete(key); } else { selectedManagementKeys.add(key); }
         updateManagementBulkControlVisibility();
@@ -2955,15 +2873,15 @@
     };
 
     function updateManagementBulkControlVisibility() {
-        if (selectedManagementKeys.size > 0) { 
-            floatingManagementBulkActions.classList.add('visible'); 
-            selectedManagementCountDisplay.innerText = `${selectedManagementKeys.size} Terpilih`; 
-        } else { 
-            floatingManagementBulkActions.classList.remove('visible'); 
+        if (selectedManagementKeys.size > 0) {
+            floatingManagementBulkActions.classList.add('visible');
+            selectedManagementCountDisplay.innerText = `${selectedManagementKeys.size} Terpilih`;
+        } else {
+            floatingManagementBulkActions.classList.remove('visible');
         }
     }
 
-    // Modal Edit Massal
+
     window.openBulkEditStudentModal = () => {
         document.getElementById('bulkEditCount').innerText = selectedManagementKeys.size;
         document.getElementById('bulkEditClass').value = '';
@@ -3003,20 +2921,20 @@
                 const oldGrade = getNumericClass(student.class);
                 const newGrade = getNumericClass(finalClass);
 
-                const newData = { 
-                    id: student.id, 
-                    name: student.name, 
-                    class: finalClass, 
-                    room: finalRoom 
+                const newData = {
+                    id: student.id,
+                    name: student.name,
+                    class: finalClass,
+                    room: finalRoom
                 };
 
                 if (oldGrade === newGrade) {
-                    // Update di database yang sama
+
                     if (newGrade === '7') updates7[`students/${key}`] = newData;
                     if (newGrade === '8') updates8[`students/${key}`] = newData;
                     if (newGrade === '9') updates9[`students/${key}`] = newData;
                 } else {
-                    // Pindah database: Hapus dari yang lama, set di yang baru dengan key yang sama
+
                     if (oldGrade === '7') updates7[`students/${key}`] = null;
                     if (oldGrade === '8') updates8[`students/${key}`] = null;
                     if (oldGrade === '9') updates9[`students/${key}`] = null;
@@ -3044,7 +2962,7 @@
         }
     };
 
-    // Modal Hapus Massal
+
     window.openBulkDeleteStudentModal = () => {
         document.getElementById('bulkDeleteCount').innerText = selectedManagementKeys.size;
         document.getElementById('bulkDeleteStudentModal').style.display = 'flex';
@@ -3066,7 +2984,7 @@
                 if (grade === '8') updates8[`students/${key}`] = null;
                 if (grade === '9') updates9[`students/${key}`] = null;
             }
-            
+
             const promises = [];
             if (Object.keys(updates7).length > 0) promises.push(update(ref(db7), updates7));
             if (Object.keys(updates8).length > 0) promises.push(update(ref(db8), updates8));
@@ -3091,18 +3009,18 @@
             if (classComparison !== 0) return classComparison;
             return a.name.toString().localeCompare(b.name.toString(), undefined, {sensitivity: 'base'});
         });
-        
+
         const searchInput = document.getElementById('studentSearchInput').value.trim().toUpperCase();
         if (searchInput) {
             studentsToDisplay = studentsToDisplay.filter(s => s.id.toUpperCase().includes(searchInput) || s.name.toUpperCase().includes(searchInput) || s.class.toUpperCase().includes(searchInput));
         }
-        
+
         filteredStudentsManagement = studentsToDisplay;
         const totalPages = Math.ceil(filteredStudentsManagement.length / selectedItemsPerPage);
         const studentsForPage = filteredStudentsManagement.slice((page - 1) * selectedItemsPerPage, page * selectedItemsPerPage);
-        
+
         studentTableBody.innerHTML = '';
-        
+
         const allSelected = studentsForPage.length > 0 && studentsForPage.every(s => selectedManagementKeys.has(s.key));
         const selectAllCheckbox = document.getElementById('selectAllManagement');
         if(selectAllCheckbox) selectAllCheckbox.checked = allSelected;
@@ -3111,7 +3029,7 @@
         studentsForPage.forEach((student, index) => {
             const row = document.createElement('tr');
             const isChecked = selectedManagementKeys.has(student.key);
-            
+
             row.innerHTML = `
                 <td style="text-align: center;">
                     <div style="display: flex; align-items: center; justify-content: center; gap: 5px;">
@@ -3159,7 +3077,7 @@
         infoHtml += '</div>';
 
         if (selectedExamInfoDiv) {
-            if (hasInfoToDisplay) { selectedExamInfoDiv.innerHTML = infoHtml; selectedExamInfoDiv.style.display = 'block'; } 
+            if (hasInfoToDisplay) { selectedExamInfoDiv.innerHTML = infoHtml; selectedExamInfoDiv.style.display = 'block'; }
             else { selectedExamInfoDiv.style.display = 'none'; }
         }
 
@@ -3173,17 +3091,17 @@
 
         studentStatusInitialMessage.style.display = 'none';
         studentStatusTableContainer.style.display = 'block';
-    
+
         let studentsToDisplay = studentCache.filter(student => {
             const studentGrade = getNumericClass(student.class);
             return tokenCache.some(tc => tokenKeysForDisplay.includes(tc.key) && getNumericClass(tc.kelas) === studentGrade);
         });
-        
+
         const searchInput = document.getElementById('studentStatusSearchInput').value.trim().toUpperCase();
         if (searchInput) {
             studentsToDisplay = studentsToDisplay.filter(s => s.id.toUpperCase().includes(searchInput) || s.name.toUpperCase().includes(searchInput) || s.class.toUpperCase().includes(searchInput));
         }
-        
+
         let studentsWithStatus = studentsToDisplay.map(student => {
             const studentIdPadded = padStudentId(student.id);
             let isLoggedInAny = false, isSubmittedAny = false, hasAccessedAny = false;
@@ -3211,20 +3129,20 @@
                     }
                 }
             });
-            
-            // Hitung selisih waktu menggunakan Tracker Lokal
+
+
             let timeSinceLastPing = 0;
             if (lastAccessTimestamp > 0 && activeFbKey) {
                 const trackingKey = `${activeFbKey}_${studentIdPadded}`;
                 const localTracker = localHeartbeatTracker[trackingKey];
-                
+
                 if (localTracker) {
                     timeSinceLastPing = Date.now() - localTracker.localTimeReceived;
                 } else {
                     timeSinceLastPing = Date.now() - lastAccessTimestamp;
                 }
-                
-                // Jika selisih jam sangat brutal (misal > 5 menit) karena admin baru buka aplikasi, gunakan waktu mentah
+
+
                 if ((Date.now() - lastAccessTimestamp) > 300000) {
                     timeSinceLastPing = Date.now() - lastAccessTimestamp;
                 }
@@ -3241,9 +3159,7 @@
             }
             else if (hasAccessedAny) computedStatus = 'Belum Login (reset)';
 
-            // [DETEKSI PROGRES MACET] - device masih login (status "Sedang mengerjakan") tapi jawabannya
-            // tidak nambah-nambah. 10 menit kalau belum satupun terjawab, 15 menit kalau progresnya mandek.
-            // 30/30 (semua terjawab) dikecualikan - lihat computeStuckThresholdMinutes.
+
             const stuckMinutes = computeStuckThresholdMinutes(computedStatus, jumlahDijawab, totalSoal, examStartTime, lastAnswerSaveTimestamp);
             const isStuck = !!stuckMinutes;
 
@@ -3278,21 +3194,21 @@
         studentsWithStatus.sort((a,b) => {
             const isStuckA = a._isStuck ? 1 : 0;
             const isStuckB = b._isStuck ? 1 : 0;
-            if (isStuckA !== isStuckB) return isStuckB - isStuckA; // Yang macet muncul paling atas
+            if (isStuckA !== isStuckB) return isStuckB - isStuckA;
 
             const isOfflineA = a._computedStatus === 'Offline (Keluar aplikasi)' ? 1 : 0;
             const isOfflineB = b._computedStatus === 'Offline (Keluar aplikasi)' ? 1 : 0;
-            if (isOfflineA !== isOfflineB) return isOfflineB - isOfflineA; // Offline muncul paling atas
+            if (isOfflineA !== isOfflineB) return isOfflineB - isOfflineA;
 
             const classComparison = a.class.toString().localeCompare(b.class.toString(), undefined, {numeric: true, sensitivity: 'base'});
             if (classComparison !== 0) return classComparison;
             return a.name.toString().localeCompare(b.name.toString(), undefined, {sensitivity: 'base'});
         });
-        
-        window.filteredStudentsStatus = studentsWithStatus; 
+
+        window.filteredStudentsStatus = studentsWithStatus;
         const totalPages = Math.ceil(studentsWithStatus.length / selectedItemsPerPage);
         const studentsForPage = studentsWithStatus.slice((page - 1) * selectedItemsPerPage, page * selectedItemsPerPage);
-        
+
         const fragment = document.createDocumentFragment();
         const allSelected = studentsForPage.length > 0 && studentsForPage.every(s => selectedStatusKeys.has(s.key));
         const selectAllCheckbox = document.getElementById('selectAllStatus');
@@ -3303,11 +3219,11 @@
             const status = student._computedStatus;
             const isChecked = selectedStatusKeys.has(student.key);
             const stateHash = `${status}_${student._examStartTime}_${student._lastResetTime}_${isChecked}_${index}_${student._jumlahDijawab}_${student._totalSoal}_${student._stuckMinutes}`;
-            
+
             let row = document.getElementById(`status-row-${student.key}`);
-            
+
             if (row && row.getAttribute('data-state-hash') === stateHash) {
-                // Gunakan ulang baris (Mencegah berkedip)
+
                 fragment.appendChild(row);
             } else {
                 if (!row) {
@@ -3315,7 +3231,7 @@
                     row.id = `status-row-${student.key}`;
                 }
                 row.setAttribute('data-state-hash', stateHash);
-                
+
                 let currentTimerValue = '--:--:--';
                 const existingTimer = row.querySelector('.live-student-timer');
                 if (existingTimer && existingTimer.innerText !== '--:--:--') {
@@ -3325,7 +3241,7 @@
                 const statusColor = student._isStuck ? '#c0392b' : ({'Sudah submit': '#27ae60', 'Sedang mengerjakan': '#f39c12', 'Offline (Keluar aplikasi)': '#c0392b', 'Belum Login (reset)': '#8e44ad', 'Belum Login': '#e74c3c'}[status] || 'black');
                 const statusDisplayText = student._isStuck ? `Lebih ${student._stuckMinutes} menit tidak ada aktivitas (Server Terputus), Perlu dicek!` : status;
                 const statusCellHtml = `<td style="color: ${statusColor}; font-weight: bold;" ${student._isStuck ? `title="Status tercatat sistem: ${status}. Tidak ada progres jawaban baru masuk, kemungkinan device siswa terputus dari server."` : ''}>${statusDisplayText}</td>`;
-                
+
                 let sisaWaktuHtml = '<td style="text-align: center; color: #7f8c8d;">-</td>';
                 if (status === 'Sudah submit') {
                     sisaWaktuHtml = '<td style="text-align: center; color: #27ae60; font-weight: bold;">Selesai</td>';
@@ -3350,9 +3266,7 @@
                 const deleteDisabled = !isSubmitted;
                 const actionButtonsHtml = `<button class="icon-button reset" onclick="promptResetStudent('${student.key}', '${student.id}', '${escape(student.name)}', '${student.class}')" title="Reset Status Login" ${resetDisabled ? 'disabled' : ''}><i class="fas fa-redo"></i></button><button class="icon-button submit" onclick="promptSubmitAnswer('${student.key}', '${student.id}', '${escape(student.name)}', '${student.class}')" title="Kirim Jawaban Manual" ${submitDisabled ? 'disabled' : ''}><i class="fas fa-paper-plane"></i></button><button class="icon-button erase" onclick="promptDeleteAnswer('${student.key}', '${student.id}', '${escape(student.name)}', '${student.class}')" title="Hapus Jawaban" ${deleteDisabled ? 'disabled' : ''}><i class="fas fa-eraser"></i></button>`;
 
-                // [KOLOM PROGRES] - jumlah soal yang sudah tersimpan ke server.
-                // Warna angka mengikuti warna status: 0=warna "Belum Login", 1..n-1=warna "Sedang mengerjakan", penuh=warna "Sudah submit".
-                // Ikon segitiga ditambahkan terpisah kalau kondisinya terdeteksi macet (lihat computeStuckThresholdMinutes).
+
                 let progresHtml = '<td style="text-align: center; color: #bdc3c7;">-</td>';
                 const stuckBadge = student._isStuck ? ` <i class="fas fa-triangle-exclamation" style="color:#c0392b;" title="Lebih ${student._stuckMinutes} menit tidak ada aktivitas. Cek koneksi/device siswa ini."></i>` : '';
                 if (isSubmitted) {
@@ -3364,16 +3278,16 @@
                         const progresColor = jd <= 0 ? '#e74c3c' : (jd >= ts ? '#27ae60' : '#f39c12');
                         progresHtml = `<td style="text-align: center; font-weight: bold; color: ${progresColor};">${jd}/${ts}${stuckBadge}</td>`;
                     } else {
-                        // Sudah login/mengerjakan tapi belum ada satupun data progres masuk dari device-nya
+
                         progresHtml = `<td style="text-align: center; font-weight: bold; color: #e74c3c;" title="Belum ada data progres masuk dari device siswa">-/-${stuckBadge}</td>`;
                     }
                 }
-                
+
                 row.innerHTML = `<td style="text-align: center;"><div style="display: flex; align-items: center; justify-content: center; gap: 5px;"><input type="checkbox" class="status-checkbox" value="${student.key}" style="margin: 0; width: 16px; height: 16px;" ${isChecked ? 'checked' : ''} onchange="toggleStudentStatusSelection('${student.key}')"><span>${(page - 1) * selectedItemsPerPage + index + 1}</span></div></td><td>${student.id}</td><td>${student.name}</td><td>${student.class}</td><td>${padRoomNumber(student.room)}</td>${statusCellHtml}${sisaWaktuHtml}${progresHtml}<td><div class="action-buttons-group">${actionButtonsHtml}</div></td>`;
                 fragment.appendChild(row);
             }
         });
-        
+
         studentStatusTableBody.innerHTML = '';
         studentStatusTableBody.appendChild(fragment);
         renderPaginationControls(studentStatusPaginationDiv, page, totalPages, 'renderStudentStatusTable');
@@ -3416,10 +3330,10 @@
     };
 
     function updateBulkControlVisibility() {
-        if (selectedStatusKeys.size > 0) { floatingBulkActions.classList.add('visible'); selectedCountDisplay.innerText = `${selectedStatusKeys.size} Terpilih`; } 
+        if (selectedStatusKeys.size > 0) { floatingBulkActions.classList.add('visible'); selectedCountDisplay.innerText = `${selectedStatusKeys.size} Terpilih`; }
         else { floatingBulkActions.classList.remove('visible'); }
     }
-    
+
     window.initiateBulkReset = () => { prepareBulkAction('RESET'); };
     window.initiateBulkSubmit = () => { prepareBulkAction('SUBMIT'); };
     window.initiateBulkDelete = () => { prepareBulkAction('DELETE'); };
@@ -3444,7 +3358,7 @@
             let isLoggedInAny = false, isSubmittedAny = false, hasAccessedAny = false;
             let lastAccessTimestamp = 0;
             let activeFbKeyBulk = null;
-            
+
             tokenKeysForDisplay.forEach(fbKey => {
                 const token = tokenCache.find(t => t.key === fbKey);
                 if(token && getNumericClass(token.kelas) === getNumericClass(student.class)) {
@@ -3458,7 +3372,7 @@
                     }
                 }
             });
-            
+
             let timeSinceLastPing = 0;
             if (lastAccessTimestamp > 0 && activeFbKeyBulk) {
                  const trackingKey = `${activeFbKeyBulk}_${studentIdPadded}`;
@@ -3476,8 +3390,8 @@
             else if (hasAccessedAny) status = 'Belum Login (reset)';
 
             let isValid = false;
-            if (actionType === 'RESET') { if (status === 'Sedang mengerjakan' || status === 'Offline (Keluar aplikasi)') isValid = true; } 
-            else if (actionType === 'SUBMIT') { if (status === 'Sedang mengerjakan' || status === 'Belum Login (reset)' || status === 'Offline (Keluar aplikasi)') isValid = true; } 
+            if (actionType === 'RESET') { if (status === 'Sedang mengerjakan' || status === 'Offline (Keluar aplikasi)') isValid = true; }
+            else if (actionType === 'SUBMIT') { if (status === 'Sedang mengerjakan' || status === 'Belum Login (reset)' || status === 'Offline (Keluar aplikasi)') isValid = true; }
             else if (actionType === 'DELETE') { if (status === 'Sudah submit') isValid = true; }
             if (isValid) { pendingBulkActionStudents.push({ student: student, status: status }); }
         });
@@ -3492,8 +3406,8 @@
         }
 
         let title = ''; let statusColor = '';
-        if (actionType === 'RESET') { title = 'Reset Login Massal'; statusColor = '#f39c12'; } 
-        else if (actionType === 'SUBMIT') { title = 'Kirim Jawaban Massal'; statusColor = '#27ae60'; } 
+        if (actionType === 'RESET') { title = 'Reset Login Massal'; statusColor = '#f39c12'; }
+        else if (actionType === 'SUBMIT') { title = 'Kirim Jawaban Massal'; statusColor = '#27ae60'; }
         else { title = 'Hapus Jawaban Massal'; statusColor = '#e74c3c'; }
 
         document.getElementById('bulkActionTitle').innerText = title;
@@ -3524,7 +3438,7 @@
             errorElement.innerText = '';
             if (!password) { errorElement.innerText = 'Password diperlukan untuk menghapus data.'; return; }
             loadingOverlay.style.display = 'flex';
-            try { const user = authAturan.currentUser; await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password)); } 
+            try { const user = authAturan.currentUser; await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password)); }
             catch (error) { loadingOverlay.style.display = 'none'; errorElement.innerText = 'Password salah. Verifikasi gagal.'; return; }
         } else { loadingOverlay.style.display = 'flex'; }
 
@@ -3546,17 +3460,17 @@
                      const token = tokenCache.find(t => t.key === fbKey);
                      return token && getNumericClass(token.kelas) === getNumericClass(item.student.class);
                 });
-                
+
                 relevantFbKeys.forEach(fbKey => {
                     const token = tokenCache.find(t => t.key === fbKey);
                     const group = token ? token.firebaseGroup : getNumericClass(item.student.class);
-                    
+
                     if (updatesByDb[group]) {
-                        if (pendingBulkActionType === 'RESET') { 
-                            updatesByDb[group][`exam_access_status/${fbKey}/${studentIdPadded}/isLoggedIn`] = false; 
+                        if (pendingBulkActionType === 'RESET') {
+                            updatesByDb[group][`exam_access_status/${fbKey}/${studentIdPadded}/isLoggedIn`] = false;
                             updatesByDb[group][`exam_access_status/${fbKey}/${studentIdPadded}/lastResetTime`] = Date.now();
-                        } 
-                        else if (pendingBulkActionType === 'SUBMIT') { updatesByDb[group][`submitted_exams/${fbKey}/${studentIdPadded}`] = { isSubmitted: true, timestamp: Date.now() }; updatesByDb[group][`exam_access_status/${fbKey}/${studentIdPadded}/isLoggedIn`] = false; } 
+                        }
+                        else if (pendingBulkActionType === 'SUBMIT') { updatesByDb[group][`submitted_exams/${fbKey}/${studentIdPadded}`] = { isSubmitted: true, timestamp: Date.now() }; updatesByDb[group][`exam_access_status/${fbKey}/${studentIdPadded}/isLoggedIn`] = false; }
                         else if (pendingBulkActionType === 'DELETE') { updatesByDb[group][`submitted_exams/${fbKey}/${studentIdPadded}`] = null; updatesByDb[group][`student_answers/${fbKey}/${studentIdPadded}`] = null; updatesByDb[group][`exam_access_status/${fbKey}/${studentIdPadded}`] = null; }
                     }
                 });
@@ -3566,7 +3480,7 @@
             if(Object.keys(updatesByDb['7']).length > 0) promises.push(update(ref(db7), updatesByDb['7']));
             if(Object.keys(updatesByDb['8']).length > 0) promises.push(update(ref(db8), updatesByDb['8']));
             if(Object.keys(updatesByDb['9']).length > 0) promises.push(update(ref(db9), updatesByDb['9']));
-            
+
             await Promise.all(promises);
 
             showNotification(`Aksi massal berhasil dilakukan pada ${pendingBulkActionStudents.length} siswa.`);
@@ -3601,14 +3515,14 @@
     };
 
     window.populateExamSelectionDropdowns = populateExamSelectionDropdowns;
-    
-    window.saveSelectedExamTokens = () => { 
-        lastSelectedTokens = { '7': grade7TokenSelect.value, '8': grade8TokenSelect.value, '9': grade9TokenSelect.value }; 
-        localStorage.setItem('lastSelectedTokens', JSON.stringify(lastSelectedTokens)); 
-        showNotification('Pilihan ujian disimpan.'); 
-        manageTokenListeners(); 
-        
-        // Tutup modal dan langsung refresh tabel
+
+    window.saveSelectedExamTokens = () => {
+        lastSelectedTokens = { '7': grade7TokenSelect.value, '8': grade8TokenSelect.value, '9': grade9TokenSelect.value };
+        localStorage.setItem('lastSelectedTokens', JSON.stringify(lastSelectedTokens));
+        showNotification('Pilihan ujian disimpan.');
+        manageTokenListeners();
+
+
         closeExamStatusModal();
         renderStudentStatusTable(1);
     };
@@ -3627,29 +3541,29 @@
             const currentValue = currentSelections[grade];
             const isCurrentValid = currentValue && dropdown.querySelector(`option[value="${currentValue}"]`);
             const isSavedValid = savedValue && dropdown.querySelector(`option[value="${savedValue}"]`);
-            if (isCurrentValid) { dropdown.value = currentValue; } 
-            else if (isSavedValid) { dropdown.value = savedValue; } 
+            if (isCurrentValid) { dropdown.value = currentValue; }
+            else if (isSavedValid) { dropdown.value = savedValue; }
             else { dropdown.value = 'DEFAULT'; }
         });
     }
-    
-    function periksaAndUpdateStatusToken() { 
-        const now = new Date(); 
+
+    function periksaAndUpdateStatusToken() {
+        const now = new Date();
         let statusChanged = false;
-        tokenCache.forEach(token => { 
-            const newIsActive = token.isForceActive || (now >= new Date(token.startTime) && now < new Date(token.endTime)); 
+        tokenCache.forEach(token => {
+            const newIsActive = token.isForceActive || (now >= new Date(token.startTime) && now < new Date(token.endTime));
             if (token.isActive !== newIsActive) {
                 const group = token.firebaseGroup;
                 const targetDb = getDbForGrade(group);
                 update(ref(targetDb, `tokens/${token.key}`), { isActive: newIsActive });
                 statusChanged = true;
             }
-        }); 
+        });
         if (statusChanged) manageTokenListeners();
     }
-    
+
     window.promptResetStudent = (key, id, name, sClass) => { studentKeyForAction = key; studentIdForAction = id; studentNameForAction = unescape(name); studentClassForAction = sClass; document.getElementById('resetStudentNameDisplay').innerText = unescape(name); document.getElementById('resetStudentIdDisplay').innerText = id; document.getElementById('resetStudentModal').style.display = 'flex'; };
-    
+
     window.confirmResetStudent = async () => {
         if (!studentIdForAction || !studentClassForAction) return;
         const studentGrade = getNumericClass(studentClassForAction);
@@ -3658,14 +3572,14 @@
         const [token, kelas] = selectedTokenId.split('_');
         const consolidatedToken = Array.from(consolidatedTokensMap.values()).find(t => t.token === token && t.kelas === kelas);
         if (!consolidatedToken) { showNotification("Token yang dipilih tidak valid atau tidak ditemukan.", true); closeResetStudentModal(); return; }
-        
+
         loadingOverlay.style.display = 'flex';
         try {
             const targetDb = getDbForGrade(studentGrade);
             const updates = {};
             const studentIdPadded = padStudentId(studentIdForAction);
-            for (const fbKey of consolidatedToken.firebaseKeys) { 
-                updates[`exam_access_status/${fbKey}/${studentIdPadded}/isLoggedIn`] = false; 
+            for (const fbKey of consolidatedToken.firebaseKeys) {
+                updates[`exam_access_status/${fbKey}/${studentIdPadded}/isLoggedIn`] = false;
                 updates[`exam_access_status/${fbKey}/${studentIdPadded}/lastResetTime`] = Date.now();
             }
             await update(ref(targetDb), updates);
@@ -3692,7 +3606,7 @@
             showNotification(`Jawaban siswa ${studentIdForAction} untuk ujian yang dipilih berhasil disubmit.`);
         } catch (error) { showNotification("Gagal: " + error.message, true); } finally { loadingOverlay.style.display = 'none'; closeSubmitAnswerModal(); }
     };
-    
+
     window.promptDeleteAnswer = (key, id, name, sClass) => { studentKeyForAction = key; studentIdForAction = id; studentNameForAction = unescape(name); studentClassForAction = sClass; document.getElementById('deleteAnswerStudentNameDisplay').innerText = unescape(name); document.getElementById('deleteAnswerStudentIdDisplay').innerText = id; document.getElementById('deleteAnswerPassword').value = ''; document.getElementById('deleteAnswerPasswordError').innerText = ''; document.getElementById('deleteAnswerModal').style.display = 'flex'; };
     window.confirmDeleteAnswer = async () => {
         const password = document.getElementById('deleteAnswerPassword').value;
@@ -3704,7 +3618,7 @@
             const [token, kelas] = selectedTokenId.split('_');
             const consolidatedToken = Array.from(consolidatedTokensMap.values()).find(t => t.token === token && t.kelas === kelas);
             if (!consolidatedToken) { showNotification("Token yang dipilih tidak valid atau tidak ditemukan.", true); closeDeleteAnswerModal(); return; }
-            
+
             const targetDb = getDbForGrade(studentGrade);
             const updates = {};
             const studentIdPadded = padStudentId(studentIdForAction);
@@ -3714,62 +3628,104 @@
             closeDeleteAnswerModal();
         });
     };
-    
-    // DB ATURAN ONLY
+
+
     function loadSetlokasiSettings() { return new Promise(r => onValue(ref(dbAturan, 'setlokasi'), s => { const val=s.val()||{}; isLocationEnabledAdmin=val.isLocationEnabled||!1; allowedRadiusMeterAdmin=(val.allowedRadiusKm||0.075)*1000; currentLocationKeyAdmin=val.currentKey||''; keyLastGeneratedAdmin=val.keyLastGenerated||0; if(isLocationEnabledAdmin && Date.now()-keyLastGeneratedAdmin > FIFTEEN_MINUTES_IN_MS) update(ref(dbAturan,'setlokasi'),{currentKey:generateRandomKey(5),keyLastGenerated:Date.now()}); r(); }, {onlyOnce:!0})); }
-    
+
     function loadMinDurationSettings() { return new Promise(r => onValue(ref(dbAturan, 'min_duration_settings'), s => { const val=s.val()||{}; isMinDurationEnabledAdmin=val.isMinDurationEnabled||!1; minSubmitDurationSecondsAdmin=val.minDurationSeconds||1800; r(); }, {onlyOnce:!0})); }
-    
+
     function loadShuffleSettings() { return new Promise(r => onValue(ref(dbAturan, 'acaksoalpilgan'), s => { shuffleSettingsCache=s.val()||{soal:!0,pilgan:!0}; r(); }, {onlyOnce:!0})); }
 
     function renderShuffleSettingsTable() { shuffleSettingsTableBody.innerHTML = `<tr><td>Acak Urutan Soal</td><td style="color:${shuffleSettingsCache.soal?'green':'red'};font-weight:bold;">${shuffleSettingsCache.soal?'ON':'OFF'}</td><td><label class="switch"><input type="checkbox" onchange="toggleShuffleSetting('soal')" ${shuffleSettingsCache.soal?'checked':''}><span class="slider"></span></label></td></tr><tr><td>Acak Urutan Pilihan Ganda</td><td style="color:${shuffleSettingsCache.pilgan?'green':'red'};font-weight:bold;">${shuffleSettingsCache.pilgan?'ON':'OFF'}</td><td><label class="switch"><input type="checkbox" onchange="toggleShuffleSetting('pilgan')" ${shuffleSettingsCache.pilgan?'checked':''}><span class="slider"></span></label></td></tr>`; }
 
     window.toggleShuffleSetting = async (setting) => { const path = `acaksoalpilgan/${setting}`; const newValue = !shuffleSettingsCache[setting]; loadingOverlay.style.display = 'flex'; try { await update(ref(dbAturan, { [path]: newValue })); showNotification(`Pengaturan '${setting}' berhasil diperbarui.`); await loadShuffleSettings(); renderShuffleSettingsTable(); } catch (error) { showNotification(`Gagal memperbarui pengaturan: ${error.message}`, true); } finally { loadingOverlay.style.display = 'none'; } };
 
-    function loadPublicSettings() { return new Promise(r => onValue(ref(dbAturan, 'publicSettings'), s => { publicSettingsCache=s.val()||{kelas7:{e:0,u:''},kelas8:{e:0,u:''},kelas9:{e:0,u:''},susulan:{e:0,l:{}}}; cleanUpOldSusulanExams(); r(); }, {onlyOnce:!0})); }
+    const CUSTOM_BUTTON_COLORS = { blue: 'BIRU', orange: 'ORANGE', maroon: 'MAROON' };
+    const customButtonsRef = () => ref(dbAturan, 'publicSettings/customButtons');
 
-    function renderPublicSettingsControls() { document.getElementById('kelas7Toggle').checked = publicSettingsCache.kelas7.enabled; document.getElementById('kelas7Url').value = publicSettingsCache.kelas7.url; document.getElementById('kelas8Toggle').checked = publicSettingsCache.kelas8.enabled; document.getElementById('kelas8Url').value = publicSettingsCache.kelas8.url; document.getElementById('kelas9Toggle').checked = publicSettingsCache.kelas9.enabled; document.getElementById('kelas9Url').value = publicSettingsCache.kelas9.url; document.getElementById('susulanToggle').checked = publicSettingsCache.susulan.enabled; }
-    
-    function renderActiveButtonsInfo() {
-        const listEl = document.getElementById('activeButtonsInfoList');
-        if (!listEl) return;
-        listEl.innerHTML = '';
-        let hasActive = false;
-        const addInfo = (title, url) => {
-            listEl.innerHTML += `<li class="info-list-item"><div><span class="status-indicator on"></span>${title}</div><div class="link-info">${url ? `<a href="${url}" target="_blank">${url}</a>` : '<span style="color:#e74c3c;">URL belum diset</span>'}</div></li>`;
-        };
-        if (publicSettingsCache.kelas7?.enabled) { hasActive = true; addInfo('Kelas 7', publicSettingsCache.kelas7.url); }
-        if (publicSettingsCache.kelas8?.enabled) { hasActive = true; addInfo('Kelas 8', publicSettingsCache.kelas8.url); }
-        if (publicSettingsCache.kelas9?.enabled) { hasActive = true; addInfo('Kelas 9', publicSettingsCache.kelas9.url); }
-        if (publicSettingsCache.susulan?.enabled) {
-            hasActive = true;
-            const sList = publicSettingsCache.susulan.list || {};
-            if (Object.keys(sList).length > 0) {
-                Object.entries(sList).forEach(([id, exam]) => {
-                    listEl.innerHTML += `<li class="info-list-item" style="flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between;">
-                        <div style="width: 100%; margin-bottom: 4px;"><span class="status-indicator on"></span>Susulan: ${exam.name}</div>
-                        <div class="link-info" style="margin-left: 18px; margin-top: 0;">${exam.url ? `<a href="${exam.url}" target="_blank">${exam.url}</a>` : '<span style="color:#e74c3c;">URL belum diset</span>'}</div>
-                        <button class="delete-button" onclick="deleteSusulanUjian('${id}')" title="Hapus" style="margin-left: auto;"><i class="fas fa-trash"></i></button>
-                    </li>`;
-                });
-            } else {
-                addInfo('Susulan Aktif (Daftar kosong)', '');
-            }
-        }
-        if (!hasActive) listEl.innerHTML = '<li class="info-list-item" style="color:#7f8c8d;font-style:italic;">Tidak ada tombol yang aktif saat ini.</li>';
+    function loadCustomButtons() { return new Promise(r => onValue(customButtonsRef(), s => { customButtonsCache = s.val() || {}; r(); }, { onlyOnce: true })); }
+
+    const escapeHtml = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function renderCustomButtonTable() {
+        const body = document.getElementById('customButtonTableBody');
+        const items = Object.entries(customButtonsCache).sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
+        if (items.length === 0) { body.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#7f8c8d;font-style:italic;">Belum ada tombol custom.</td></tr>'; return; }
+        body.innerHTML = items.map(([id, b]) => {
+            const color = CUSTOM_BUTTON_COLORS[b.color] ? b.color : 'blue';
+            const url = escapeHtml(b.url);
+            return `<tr><td style="font-weight:bold;">${escapeHtml(b.name)}</td><td style="text-align:center;"><span class="color-badge ${color}">${CUSTOM_BUTTON_COLORS[color]}</span></td><td class="link-cell"><a href="${url}" target="_blank" rel="noopener">${url}</a></td><td style="text-align:center;color:${b.enabled ? 'green' : 'red'};font-weight:bold;">${b.enabled ? 'ON' : 'OFF'}</td><td><div class="action-buttons-group"><label class="switch"><input type="checkbox" onchange="toggleCustomButton('${id}')" ${b.enabled ? 'checked' : ''}><span class="slider"></span></label><button class="icon-button edit" onclick="openCustomButtonModal('${id}')" title="Edit"><i class="fas fa-edit"></i></button><button class="icon-button delete" onclick="deleteCustomButton('${id}')" title="Hapus"><i class="fas fa-trash"></i></button></div></td></tr>`;
+        }).join('');
     }
 
-    window.savePublicSettings = async () => { loadingOverlay.style.display = 'flex'; try { await update(ref(dbAturan, 'publicSettings'), { kelas7: { enabled: document.getElementById('kelas7Toggle').checked, url: document.getElementById('kelas7Url').value.trim() }, kelas8: { enabled: document.getElementById('kelas8Toggle').checked, url: document.getElementById('kelas8Url').value.trim() }, kelas9: { enabled: document.getElementById('kelas9Toggle').checked, url: document.getElementById('kelas9Url').value.trim() }, 'susulan/enabled': document.getElementById('susulanToggle').checked }); showNotification('Pengaturan berhasil disimpan!'); await loadPublicSettings(); renderActiveButtonsInfo(); } catch (error) { showNotification('Gagal: ' + error.message, true); } finally { loadingOverlay.style.display = 'none'; } };
-    
-    window.addSusulanUjian = async () => { const name = document.getElementById('addSusulanName').value.trim(); const url = document.getElementById('addSusulanUrl').value.trim(); if (!name || !url) return showNotification('Nama dan URL tidak boleh kosong!', true); loadingOverlay.style.display = 'flex'; try { await push(ref(dbAturan, 'publicSettings/susulan/list'), { name, url, createdAt: Date.now() }); showNotification('Ujian susulan ditambahkan!'); document.getElementById('addSusulanName').value = ''; document.getElementById('addSusulanUrl').value = ''; await loadPublicSettings(); renderActiveButtonsInfo(); } catch (error) { showNotification('Gagal: ' + error.message, true); } finally { loadingOverlay.style.display = 'none'; } };
+    window.openCustomButtonModal = (id) => {
+        const form = document.getElementById('customButtonForm');
+        form.reset();
+        form.dataset.id = id || '';
+        document.getElementById('customButtonErrorMsg').innerText = '';
+        document.getElementById('customButtonModalTitle').innerText = id ? 'Edit Tombol' : 'Tambah Tombol';
+        if (id && customButtonsCache[id]) {
+            const b = customButtonsCache[id];
+            document.getElementById('customButtonName').value = b.name || '';
+            document.getElementById('customButtonUrl').value = b.url || '';
+            const radio = form.querySelector(`input[name="customButtonColor"][value="${b.color}"]`);
+            if (radio) radio.checked = true;
+        }
+        document.getElementById('customButtonModal').style.display = 'flex';
+    };
+    window.closeCustomButtonModal = () => document.getElementById('customButtonModal').style.display = 'none';
 
-    window.deleteSusulanUjian = async (id) => { window.openGenericConfirmModal('Hapus Ujian Susulan', 'Yakin ingin menghapus ujian ini?', async () => { loadingOverlay.style.display = 'flex'; try { await remove(ref(dbAturan, `publicSettings/susulan/list/${id}`)); showNotification('Ujian susulan dihapus!'); await loadPublicSettings(); renderActiveButtonsInfo(); } catch (error) { showNotification('Gagal: ' + error.message, true); } finally { loadingOverlay.style.display = 'none'; } }); };
-    
-    function cleanUpOldSusulanExams() { if (!publicSettingsCache.susulan?.list) return; const updates = {}; Object.entries(publicSettingsCache.susulan.list).forEach(([id, exam]) => { if (Date.now() - exam.createdAt > ONE_WEEK_IN_MS) updates[id] = null; }); if(Object.keys(updates).length > 0) update(ref(dbAturan, 'publicSettings/susulan/list'), updates); }
+    document.getElementById('customButtonName').addEventListener('input', (e) => { e.target.value = e.target.value.toUpperCase(); });
+
+    document.getElementById('customButtonForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = e.target.dataset.id;
+        const name = document.getElementById('customButtonName').value.trim().toUpperCase();
+        let url = document.getElementById('customButtonUrl').value.trim();
+        const color = e.target.querySelector('input[name="customButtonColor"]:checked').value;
+        if (!name || !url) { document.getElementById('customButtonErrorMsg').innerText = 'Nama dan link tidak boleh kosong!'; return; }
+        if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+        loadingOverlay.style.display = 'flex';
+        try {
+            if (id) await update(ref(dbAturan, `publicSettings/customButtons/${id}`), { name, color, url });
+            else await push(customButtonsRef(), { name, color, url, enabled: true, createdAt: Date.now() });
+            closeCustomButtonModal();
+            showNotification(id ? 'Tombol berhasil diperbarui!' : 'Tombol berhasil ditambahkan!');
+            await loadCustomButtons();
+            renderCustomButtonTable();
+        } catch (error) { showNotification('Gagal: ' + error.message, true); }
+        finally { loadingOverlay.style.display = 'none'; }
+    });
+
+    window.toggleCustomButton = async (id) => {
+        const b = customButtonsCache[id];
+        if (!b) return;
+        loadingOverlay.style.display = 'flex';
+        try {
+            await update(ref(dbAturan, `publicSettings/customButtons/${id}`), { enabled: !b.enabled });
+            await loadCustomButtons();
+        } catch (error) { showNotification('Gagal: ' + error.message, true); }
+        finally { loadingOverlay.style.display = 'none'; renderCustomButtonTable(); }
+    };
+
+    window.deleteCustomButton = (id) => {
+        const b = customButtonsCache[id];
+        if (!b) return;
+        window.openGenericConfirmModal('Hapus Tombol', `Yakin ingin menghapus tombol "${b.name}"?`, async () => {
+            loadingOverlay.style.display = 'flex';
+            try {
+                await remove(ref(dbAturan, `publicSettings/customButtons/${id}`));
+                showNotification('Tombol dihapus!');
+                await loadCustomButtons();
+                renderCustomButtonTable();
+            } catch (error) { showNotification('Gagal: ' + error.message, true); }
+            finally { loadingOverlay.style.display = 'none'; }
+        });
+    };
 
     function updateSetlokasiStatusDisplay() { const statusText = isLocationEnabledAdmin ? 'ON' : 'OFF'; const statusColor = isLocationEnabledAdmin ? 'green' : 'red'; locationSettingsTableBody.innerHTML = `<tr><td>${currentLocationKeyAdmin}</td><td>${defaultLocationCoordinate}</td><td>${allowedRadiusMeterAdmin}m</td><td style="color:${statusColor};font-weight:bold;">${statusText}</td><td><button class="icon-button" onclick="openSetlokasiModal()"><i class="fas fa-map-marker-alt"></i></button></td></tr>`; }
     function renderMinDurationSettingsTable() { const statusText = isMinDurationEnabledAdmin ? 'ON' : 'OFF'; const statusColor = isMinDurationEnabledAdmin ? 'green' : 'red'; const displayString = `${formatSecondsToHMS(minSubmitDurationSecondsAdmin)} (${minSubmitDurationSecondsAdmin/60} menit)`; minDurationSettingsTableBody.innerHTML = `<tr><td>${displayString}</td><td style="color:${statusColor};font-weight:bold;">${statusText}</td><td><button class="icon-button edit" onclick="openSetMinDurationModal()"><i class="fas fa-edit"></i></button></td></tr>`; }
-    
+
     window.openSetlokasiModal = () => document.getElementById('setlokasiModal').style.display = 'flex';
     window.closeSetlokasiModal = () => document.getElementById('setlokasiModal').style.display = 'none';
     window.openGantiRadiusModal = () => { document.getElementById('gantiRadiusModal').style.display = 'flex'; document.getElementById('radiusMeter').value = allowedRadiusMeterAdmin; closeSetlokasiModal(); };
@@ -3783,13 +3739,13 @@
     window.aktifkanMinDuration = async () => { await update(ref(dbAturan, 'min_duration_settings'), { isMinDurationEnabled: true }); showNotification('Durasi minimal diaktifkan.'); closeSetMinDurationModal(); await loadMinDurationSettings(); renderMinDurationSettingsTable(); };
     window.nonaktifkanMinDuration = async () => { await update(ref(dbAturan, 'min_duration_settings'), { isMinDurationEnabled: false }); showNotification('Durasi minimal dinonaktifkan.'); closeSetMinDurationModal(); await loadMinDurationSettings(); renderMinDurationSettingsTable(); };
     window.setMinDurationAndActivate = async () => { const m = parseInt(document.getElementById('minDurationMinutesInput').value); if(isNaN(m)) return; await update(ref(dbAturan, 'min_duration_settings'), { minDurationSeconds: m * 60, isMinDurationEnabled: true }); showNotification(`Durasi minimal diubah & diaktifkan.`); closeSetMinDurationModal(); await loadMinDurationSettings(); renderMinDurationSettingsTable(); };
-    
+
     function updateDashboard() { if(document.getElementById('dashboardSection').style.display === 'block') { updateHighlightCards(); renderProgressCards(); } }
 
     function updateHighlightCards() {
         const now = Date.now();
 
-        // 1 & 2. Hitung Jumlah Token (Mendatang/Sedang Aktif) dan Token Nonaktif (Selesai) per kelas
+
         let upcomingOrActiveTokens = { '7': 0, '8': 0, '9': 0 };
         let expiredTokens = { '7': 0, '8': 0, '9': 0 };
 
@@ -3797,9 +3753,9 @@
             const grade = getNumericClass(t.kelas);
             if (!grade) return;
 
-            // Jika token tidak "force active" dan waktu selesainya sudah lewat, berarti sudah Nonaktif.
+
             const isExpired = !t.isForceActive && (now >= new Date(t.endTime).getTime());
-            
+
             if (!isExpired) {
                 if(upcomingOrActiveTokens[grade] !== undefined) upcomingOrActiveTokens[grade]++;
             } else {
@@ -3807,20 +3763,20 @@
             }
         });
 
-        // 3. Hitung Total Peserta per kelas
+
         let students = { '7': 0, '8': 0, '9': 0 };
         studentCache.forEach(s => {
             const grade = getNumericClass(s.class);
             if (students[grade] !== undefined) students[grade]++;
         });
 
-        // 4. Status Aturan Global
+
         const locStatus = isLocationEnabledAdmin ? 'ON' : 'OFF';
         const locColor = isLocationEnabledAdmin ? '#27ae60' : '#e74c3c';
-        
+
         const soalStatus = shuffleSettingsCache.soal ? 'ON' : 'OFF';
         const soalColor = shuffleSettingsCache.soal ? '#27ae60' : '#e74c3c';
-        
+
         const pilganStatus = shuffleSettingsCache.pilgan ? 'ON' : 'OFF';
         const pilganColor = shuffleSettingsCache.pilgan ? '#27ae60' : '#e74c3c';
 
@@ -3932,7 +3888,7 @@
                 card = document.createElement('div');
                 card.className = 'progress-card';
                 card.id = `card-${token.key}`;
-                card.dataset.forceActive = token.isForceActive; 
+                card.dataset.forceActive = token.isForceActive;
                 card.innerHTML = `
                     <div class="progress-card-header"><h4>${token.subject} - KLS ${token.kelas}</h4><span class="token-code">${token.token}</span></div>
                     <div class="progress-card-body" id="body-${token.key}">
@@ -3959,23 +3915,23 @@
         const statusEl = document.getElementById(`status-${token.key}`);
         if (!statusEl) return;
         if (countdownIntervals[token.key]) clearInterval(countdownIntervals[token.key]);
-        if (token.isForceActive) { statusEl.innerHTML = "<span class='forced'>PAKSA AKTIF</span>"; } 
+        if (token.isForceActive) { statusEl.innerHTML = "<span class='forced'>PAKSA AKTIF</span>"; }
         else {
             const updateTimer = () => {
                 const dist = new Date(token.endTime) - new Date();
                 if (dist < 0) {
                     clearInterval(countdownIntervals[token.key]);
-                    if (Math.abs(dist) < DASHBOARD_DISPLAY_GRACE_MS) { statusEl.innerHTML = "<span class='expired'>WAKTU HABIS (Monitoring)</span>"; } 
+                    if (Math.abs(dist) < DASHBOARD_DISPLAY_GRACE_MS) { statusEl.innerHTML = "<span class='expired'>WAKTU HABIS (Monitoring)</span>"; }
                     else { statusEl.innerHTML = "<span class='expired'>WAKTU HABIS</span>"; }
                 } else { statusEl.innerHTML = `<span class="countdown">${formatSecondsToHMS(Math.floor(dist/1000))}</span>`; }
             };
-            updateTimer(); 
+            updateTimer();
             countdownIntervals[token.key] = setInterval(updateTimer, 1000);
         }
     }
 
     function createProgressBar(label, value, total, color) { const p = total > 0 ? (value / total) * 100 : 0; return `<div class="progress-item"><div class="progress-text-info"><span>${label}</span><span>${value}/${total} (${Math.round(p)}%)</span></div><div class="progress-bar-container"><div class="progress-bar-fill" style="width:${p}%;background-color:${color};">${p > 15 ? `${Math.round(p)}%` : ''}</div></div></div>`; }
-    
+
     window.navigateToStudentManagement = (kelasRaw, tokenString) => {
         const kelas = String(kelasRaw);
         const specificToken = tokenString ? unescape(tokenString) : null;
@@ -4007,7 +3963,7 @@
                 get(ref(db8)),
                 get(ref(db9))
             ]);
-            
+
             const fullBackup = {
                 backupInfo: { createdAt: new Date().toISOString(), version: '3.0', type: 'multi-db' },
                 data: {
@@ -4017,7 +3973,7 @@
                     'DB_9': snap9.val() || {}
                 }
             };
-            
+
             const blob = new Blob([JSON.stringify(fullBackup, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -4030,18 +3986,18 @@
             showNotification('Unduhan backup telah dimulai.');
         } catch (error) { console.error("Backup failed:", error); showNotification('Gagal membuat backup: ' + error.message, true); } finally { loadingOverlay.style.display = 'none'; }
     };
-    
+
     window.openRestorePasswordModal = () => document.getElementById('restorePasswordModal').style.display = 'flex';
     window.closeRestorePasswordModal = () => document.getElementById('restorePasswordModal').style.display = 'none';
     window.checkRestoreAdminPassword = async () => {
         const password = document.getElementById('restoreAdminPassword').value;
         await reauthenticateAndExecute(password, 'restoreAdminPasswordError', () => {
-             closeRestorePasswordModal(); 
+             closeRestorePasswordModal();
              document.getElementById('restoreModal').style.display = 'flex';
         });
     };
     window.closeRestoreModal = () => document.getElementById('restoreModal').style.display = 'none';
-    window.confirmRestoreInternal = () => { openGenericConfirmModal('Konfirmasi Pemulihan', 'Yakin ingin memulihkan data? Ini akan MENIMPA SEMUA DATA.', async () => { 
+    window.confirmRestoreInternal = () => { openGenericConfirmModal('Konfirmasi Pemulihan', 'Yakin ingin memulihkan data? Ini akan MENIMPA SEMUA DATA.', async () => {
         const file = document.getElementById('backupFileInput').files[0];
         if (!file) { document.getElementById('restoreFileError').innerText = "Silakan pilih file backup."; return; }
         loadingOverlay.style.display = 'flex';
@@ -4065,7 +4021,7 @@
             } catch (error) { document.getElementById('restoreFileError').innerText = "Gagal memulihkan: " + error.message; } finally { loadingOverlay.style.display = 'none'; }
         };
         reader.readAsText(file);
-     }); 
+     });
     };
 
     function loadLastSelectedTokens() {
@@ -4078,14 +4034,14 @@
     }
 
     function loadBankSoal() {
-        // Kita sudah me-load bank soal via Native functions, fungsi lama ini dibiarkan resolve saja
+
         return Promise.resolve();
     }
 
     window.openGenericConfirmModal = (title, message, onConfirm) => { document.getElementById('genericConfirmTitle').innerText = title; document.getElementById('genericConfirmMessage').innerText = message; currentConfirmAction = onConfirm; document.getElementById('genericConfirmModal').style.display = 'flex'; };
     window.closeGenericConfirmModal = () => { document.getElementById('genericConfirmModal').style.display = 'none'; currentConfirmAction = null; };
     window.handleGenericConfirm = () => { if (currentConfirmAction) currentConfirmAction(); closeGenericConfirmModal(); };
-    
+
     window.openAddStudentModal = () => { document.getElementById('addStudentForm').reset(); document.getElementById('addStudentModal').style.display = 'flex'; };
     window.closeAddStudentModal = () => document.getElementById('addStudentModal').style.display = 'none';
     window.closeDeleteModal = () => document.getElementById('deleteModal').style.display = 'none';
@@ -4099,28 +4055,28 @@
     window.closeImportResultModal = () => document.getElementById('importResultModal').style.display = 'none';
     window.promptLogout = () => document.getElementById('logoutConfirmModal').style.display = 'flex';
     window.closeLogoutModal = () => document.getElementById('logoutConfirmModal').style.display = 'none';
-    window.confirmLogout = () => { 
-        sidebar.style.display = 'none'; 
+    window.confirmLogout = () => {
+        sidebar.style.display = 'none';
         signOut(authAturan); signOut(auth7); signOut(auth8); signOut(auth9);
         localStorage.removeItem('adminLoginTime');
-        localStorage.clear(); 
-        location.reload(); 
+        localStorage.clear();
+        location.reload();
     };
     window.closeResetStudentModal = () => { document.getElementById('resetStudentModal').style.display = 'none'; studentKeyForAction = null; };
     window.closeSubmitAnswerModal = () => { document.getElementById('submitAnswerModal').style.display = 'none'; studentKeyForAction = null; };
     window.closeDeleteAnswerModal = () => { document.getElementById('deleteAnswerModal').style.display = 'none'; studentKeyForAction = null; };
     window.closePrintCardModal = () => { document.getElementById('printCardModal').style.display = 'none'; };
     window.openPrintCardModal = () => { document.getElementById('printCardModal').style.display = 'flex'; };
-    
-    window.openCopyPrintModal = (tableId, modalTitle) => { 
-        currentTableIdToCopy = tableId; 
-        document.getElementById('copyPrintModalTitle').innerText = modalTitle; 
+
+    window.openCopyPrintModal = (tableId, modalTitle) => {
+        currentTableIdToCopy = tableId;
+        document.getElementById('copyPrintModalTitle').innerText = modalTitle;
         const genericOptions = document.getElementById('genericExportOptions');
         const scoreOptions = document.getElementById('scoreExportOptions');
         const tokenOptions = document.getElementById('tokenExportOptions');
         genericOptions.style.display = 'none'; scoreOptions.style.display = 'none'; tokenOptions.style.display = 'none';
         if (tableId === 'scoreTable') { scoreOptions.style.display = 'flex'; } else if (tableId === 'tokenTable') { tokenOptions.style.display = 'flex'; } else { genericOptions.style.display = 'block'; }
-        document.getElementById('copyPrintModal').style.display = 'flex'; 
+        document.getElementById('copyPrintModal').style.display = 'flex';
     };
     window.closeCopyPrintModal = () => { document.getElementById('copyPrintModal').style.display = 'none'; };
 
@@ -4147,7 +4103,7 @@
         } else if (currentTableIdToCopy === 'scoreTable') {
             let studentsForCopy = filteredScores;
             let relevantTokens = tokenCache.filter(t => getNumericClass(t.kelas) === window.currentScoreGradeFilter);
-            
+
             relevantTokens.sort((a, b) => {
                 if (a.tahunAjaran !== b.tahunAjaran) return (b.tahunAjaran || '').localeCompare(a.tahunAjaran || '');
                 if (a.ujianName !== b.ujianName) return (a.ujianName || '').localeCompare(b.ujianName || '');
@@ -4169,10 +4125,10 @@
                 let rowData = `${index + 1}\t${student.name}\t${student.class}`;
                 examColumns.forEach(col => {
                     let score = '-';
-                    const tokenInfo = Array.from(consolidatedTokensMap.values()).find(t => 
-                        t.tahunAjaran === col.ta && 
-                        t.ujianName === col.ujian && 
-                        t.subject === col.mapel && 
+                    const tokenInfo = Array.from(consolidatedTokensMap.values()).find(t =>
+                        t.tahunAjaran === col.ta &&
+                        t.ujianName === col.ujian &&
+                        t.subject === col.mapel &&
                         getNumericClass(t.kelas) === getNumericClass(student.class)
                     );
                     if(tokenInfo){
@@ -4181,10 +4137,10 @@
                              if(submittedExamsCache[fbKey]?.[studentIdPadded]?.isSubmitted) {
                                  const submitData = submittedExamsCache[fbKey][studentIdPadded];
                                  if (submitData.nilai !== undefined) {
-                                     // Gunakan nilai yang sudah ada di submitted_exams (TANPA perlu hitung ulang)
+
                                      score = submitData.nilai;
                                  } else {
-                                     // Fallback jika kunjab error sehingga tidak sempat ter-patch
+
                                      const answerData = studentAnswersCache[fbKey]?.[studentIdPadded];
                                      const numericClass = getNumericClass(tokenInfo.kelas);
                                      const bankSoalArray = bsBankSoalCache[numericClass] || [];
@@ -4195,7 +4151,7 @@
                                      if (answerData && kunjab) {
                                          score = calculateScore(answerData.answers, kunjab);
                                      } else {
-                                         score = 'Tersimpan'; 
+                                         score = 'Tersimpan';
                                      }
                                  }
                                  break;
@@ -4210,7 +4166,7 @@
         } else {
             const table = document.getElementById(currentTableIdToCopy);
             if (!table) return showNotification('Tabel tidak ditemukan.', true);
-            textToCopy = Array.from(table.querySelectorAll('tr')).map(row => 
+            textToCopy = Array.from(table.querySelectorAll('tr')).map(row =>
                 Array.from(row.querySelectorAll('th, td')).map(cell => cell.innerText.trim()).join('\t')
             ).join('\n');
         }
@@ -4231,8 +4187,8 @@
     function generateSmartAbbreviation(subjectName) {
         if (!subjectName) return '-';
         const words = subjectName.trim().split(/\s+/);
-        if (words.length === 1) { return words[0]; } 
-        else if (words.length === 2) { return `${words[0][0]}. ${words[1]}`; } 
+        if (words.length === 1) { return words[0]; }
+        else if (words.length === 2) { return `${words[0][0]}. ${words[1]}`; }
         else {
             let result = "";
             for(let i = 0; i < words.length - 1; i++) { result += `${words[i][0]}. `; }
@@ -4240,17 +4196,17 @@
             return result;
         }
     }
-    
+
     function renderScoreTable(page = 1) {
-        currentPageScore = page; 
+        currentPageScore = page;
         localStorage.setItem('currentPageScore', currentPageScore);
 
         if (window.currentScoreGradeFilter === 'ALL') return resetScoreTable();
-        
+
         document.getElementById('scorePrintBtn').style.display = 'inline-block';
         scoreTableMessage.style.display = 'none';
         document.getElementById('scoreTable').style.display = 'table';
-        
+
         let studentsForGrade = studentCache.filter(s => getNumericClass(s.class) === window.currentScoreGradeFilter);
         const searchName = document.getElementById('scoreSearchName').value.trim().toUpperCase();
         if (searchName) studentsForGrade = studentsForGrade.filter(s => s.name.toUpperCase().includes(searchName));
@@ -4259,9 +4215,9 @@
 
         filteredScores = studentsForGrade.sort((a,b) => a.class.localeCompare(b.class) || a.name.localeCompare(b.name));
         let relevantTokens = tokenCache.filter(t => getNumericClass(t.kelas) === window.currentScoreGradeFilter);
-        
+
         relevantTokens.sort((a, b) => {
-            if (a.tahunAjaran !== b.tahunAjaran) return (b.tahunAjaran || '').localeCompare(a.tahunAjaran || ''); // TA terbaru dulu
+            if (a.tahunAjaran !== b.tahunAjaran) return (b.tahunAjaran || '').localeCompare(a.tahunAjaran || '');
             if (a.ujianName !== b.ujianName) return (a.ujianName || '').localeCompare(b.ujianName || '');
             return (a.subject || '').localeCompare(b.subject || '');
         });
@@ -4276,7 +4232,7 @@
         const examColumns = Array.from(uniqueColsMap.values());
 
         scoreTableHeader.innerHTML = `<tr><th>NO</th><th>NAMA SISWA</th><th>KELAS</th>${examColumns.map(col => `<th class="vertical-header" title="${col.mapel} - ${col.ujian} (${col.ta})"><div class="v-text">${generateSmartAbbreviation(col.mapel)} <span style="font-weight:normal; font-size:0.9em;">(${col.ujian})</span></div></th>`).join('')}</tr>`;
-        
+
         const scoresForPage = filteredScores.slice((page - 1) * selectedItemsPerPage, page * selectedItemsPerPage);
         scoreTableBody.innerHTML = '';
         scoresForPage.forEach((student, index) => {
@@ -4285,10 +4241,10 @@
             examColumns.forEach(col => {
                 let score = '-';
                 let isExpired = false;
-                const tokenInfo = Array.from(consolidatedTokensMap.values()).find(t => 
-                    t.tahunAjaran === col.ta && 
-                    t.ujianName === col.ujian && 
-                    t.subject === col.mapel && 
+                const tokenInfo = Array.from(consolidatedTokensMap.values()).find(t =>
+                    t.tahunAjaran === col.ta &&
+                    t.ujianName === col.ujian &&
+                    t.subject === col.mapel &&
                     getNumericClass(t.kelas) === getNumericClass(student.class)
                 );
                 if (tokenInfo) {
@@ -4297,25 +4253,25 @@
                         const studentIdPadded = padStudentId(student.id);
                         if(submittedExamsCache[fbKey]?.[studentIdPadded]?.isSubmitted) {
                             const submitData = submittedExamsCache[fbKey][studentIdPadded];
-                            
+
                             if (submitData.nilai !== undefined) {
-                                // Gunakan nilai yang sudah tersimpan!
+
                                 score = submitData.nilai;
                             } else {
-                                // Fallback jika gagal patch
+
                                 const answerData = studentAnswersCache[fbKey]?.[studentIdPadded];
                                 const numericClass = getNumericClass(tokenInfo.kelas);
-                                
+
                                 const bankSoalArray = bsBankSoalCache[numericClass] || [];
                                 const targetTa = tokenInfo.tahunAjaran.replace(/\//g, '-');
                                 const bankSoalData = bankSoalArray.find(b => b.tahunAjaran === targetTa && b.ujian === tokenInfo.ujianName && b.mapel === tokenInfo.subject);
-                                
+
                                 let kunjab = bankSoalData?.kunjab;
 
                                 if (answerData && kunjab) {
                                     score = calculateScore(answerData.answers, kunjab);
                                 } else {
-                                    score = 'Tersimpan'; 
+                                    score = 'Tersimpan';
                                 }
                             }
                             break;
@@ -4335,10 +4291,10 @@
     function calculateScore(studentAnswersInput, answerKeyString) {
         if (!answerKeyString || !studentAnswersInput) return 0;
         try {
-            // Parsing kunci jawaban Hybrid menggunakan Regex (menangani koma di dalam kurung siku)
+
             const matches = answerKeyString.match(/\[.*?\]|[^,]+/g) || [];
             const correctAnswers = matches.map(m => m.replace(/\[|\]/g, ''));
-            
+
             let studentAnswers;
             if (typeof studentAnswersInput === 'string') {
                 studentAnswers = JSON.parse(studentAnswersInput);
@@ -4347,13 +4303,13 @@
             }
 
             if (!Array.isArray(studentAnswers)) return 0;
-            
+
             let correctCount = 0;
             const loopLimit = Math.min(correctAnswers.length, studentAnswers.length);
             for (let i = 0; i < loopLimit; i++) {
-                // Asumsinya jawabanSiswa dari frontend sudah dalam format string: "A,D" atau "B,S,B"
-                if (studentAnswers[i] && studentAnswers[i].trim().toUpperCase() === correctAnswers[i].trim().toUpperCase()) { 
-                    correctCount++; 
+
+                if (studentAnswers[i] && studentAnswers[i].trim().toUpperCase() === correctAnswers[i].trim().toUpperCase()) {
+                    correctCount++;
                 }
             }
             return parseFloat(((correctCount / correctAnswers.length) * 100).toFixed(2)) || 0;
@@ -4378,13 +4334,13 @@
     setInterval(updateTime, 1000);
     updateTime();
 
-    // Set pencegah ganda agar auto-submit tidak tertrigger berkali-kali untuk siswa yang sama
+
     const autoSubmitInProgress = new Set();
 
-    // Perbarui lencana "siswa macet" di sidebar secara berkala (supaya muncul sendiri saat batas 10/15 menit terlewati)
+
     setInterval(updateStuckBadge, 5000);
 
-    // MESIN PENGECEKAN SISA WAKTU SISWA (Berjalan setiap 1 detik)
+
     setInterval(() => {
         const timerElements = document.querySelectorAll('.live-student-timer');
         const now = Date.now();
@@ -4399,28 +4355,28 @@
 
             if (remainingMs <= 0) {
                 el.innerText = '00:00:00';
-                el.style.color = '#e74c3c'; // Merah (Habis)
-                el.classList.remove('live-student-timer'); // Berhenti menghitung elemen ini
+                el.style.color = '#e74c3c';
+                el.classList.remove('live-student-timer');
 
                 const trackingKey = `${tokenKey}_${studentId}`;
-                
-                // Pemicu Auto-Submit jika belum sedang diproses
+
+
                 if (!autoSubmitInProgress.has(trackingKey)) {
                     autoSubmitInProgress.add(trackingKey);
                     executeAutoSubmitSiswa(studentId, sClass, tokenKey, trackingKey);
                 }
             } else {
-                // Tampilkan Countdown
+
                 el.innerText = formatSecondsToHMS(Math.floor(remainingMs / 1000));
-                
-                // Jika kurang dari 5 menit (300.000 ms), ubah warna jadi merah sebagai peringatan
+
+
                 if (remainingMs <= 300000) {
                     el.style.color = '#e74c3c';
                 }
             }
         });
 
-        // Cek secara berkala apakah ada siswa yang berubah menjadi offline karena tidak ada heartbeat
+
         if (document.getElementById('studentStatusSection').style.display === 'block') {
             let shouldRefresh = false;
             if (window.filteredStudentsStatus) {
@@ -4430,21 +4386,19 @@
                         let currentPingGap = 0;
                         const trackingKey = `${s._activeFbKey}_${padStudentId(s.id)}`;
                         const localTracker = localHeartbeatTracker[trackingKey];
-                        
+
                         if (localTracker) {
                             currentPingGap = now - localTracker.localTimeReceived;
                         } else {
                             currentPingGap = now - s._lastAccessTimestamp;
                         }
-                        
+
                         if (currentPingGap > 60000) {
                             shouldRefresh = true;
                             break;
                         }
 
-                        // [CEK PROGRES MACET] - device masih login (status "Sedang mengerjakan") tapi data jawaban
-                        // tidak nambah-nambah. Cuma trigger refresh sekali saat statusnya BARU berubah jadi
-                        // macet (menghindari render ulang tabel tiap detik terus-menerus).
+
                         if (!s._isStuck && computeStuckThresholdMinutes(s._computedStatus, s._jumlahDijawab, s._totalSoal, s._examStartTime, s._lastAnswerSaveTimestamp)) {
                             shouldRefresh = true;
                             break;
@@ -4458,7 +4412,7 @@
         }
     }, 1000);
 
-    // Fungsi Auto Submit Latar Belakang (Tidak pakai alert/modal)
+
     async function executeAutoSubmitSiswa(studentId, sClass, fbKeyToSubmit, trackingKey) {
         const studentGrade = getNumericClass(sClass);
         const targetDb = getDbForGrade(studentGrade);
@@ -4470,21 +4424,21 @@
 
         try {
             await update(ref(targetDb), updates);
-            // Notifikasi popup kecil di layar admin
+
             showNotification(`Waktu habis! Jawaban siswa ID ${studentId} otomatis dikirim.`, false);
-            // Catatan: Listener Realtime otomatis akan me-refresh tabel sehingga status jadi "Selesai"
+
         } catch (error) {
             console.error(`Gagal auto-submit siswa ${studentId}:`, error);
         } finally {
-            // Hapus dari set antrian setelah 5 detik untuk mencegah loop API tak terduga
+
             setTimeout(() => { autoSubmitInProgress.delete(trackingKey); }, 5000);
         }
     }
 
     setInterval(() => {
-        if (authAturan.currentUser && isLocationEnabledAdmin) loadSetlokasiSettings(); 
-        periksaAndUpdateStatusToken(); 
-    }, 10 * 1000); 
+        if (authAturan.currentUser && isLocationEnabledAdmin) loadSetlokasiSettings();
+        periksaAndUpdateStatusToken();
+    }, 10 * 1000);
 
 </script>
 </body>
