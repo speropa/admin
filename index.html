@@ -684,7 +684,7 @@
                 <th>WARNA</th>
                 <th>LINK TUJUAN</th>
                 <th>STATUS</th>
-                <th>AKSI</th>
+                <th colspan="2">AKSI</th>
               </tr>
             </thead>
             <tbody id="customButtonTableBody"></tbody>
@@ -3650,11 +3650,11 @@
     function renderCustomButtonTable() {
         const body = document.getElementById('customButtonTableBody');
         const items = Object.entries(customButtonsCache).sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
-        if (items.length === 0) { body.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#7f8c8d;font-style:italic;">Belum ada tombol custom.</td></tr>'; return; }
+        if (items.length === 0) { body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#7f8c8d;font-style:italic;">Belum ada tombol custom.</td></tr>'; return; }
         body.innerHTML = items.map(([id, b]) => {
             const color = CUSTOM_BUTTON_COLORS[b.color] ? b.color : 'blue';
             const url = escapeHtml(b.url);
-            return `<tr><td style="font-weight:bold;">${escapeHtml(b.name)}</td><td style="text-align:center;"><span class="color-badge ${color}">${CUSTOM_BUTTON_COLORS[color]}</span></td><td class="link-cell"><a href="${url}" target="_blank" rel="noopener">${url}</a></td><td style="text-align:center;color:${b.enabled ? 'green' : 'red'};font-weight:bold;">${b.enabled ? 'ON' : 'OFF'}</td><td><div class="action-buttons-group"><label class="switch"><input type="checkbox" onchange="toggleCustomButton('${id}')" ${b.enabled ? 'checked' : ''}><span class="slider"></span></label><button class="icon-button edit" onclick="openCustomButtonModal('${id}')" title="Edit"><i class="fas fa-edit"></i></button><button class="icon-button delete" onclick="deleteCustomButton('${id}')" title="Hapus"><i class="fas fa-trash"></i></button></div></td></tr>`;
+            return `<tr><td style="font-weight:bold;">${escapeHtml(b.name)}</td><td style="text-align:center;"><span class="color-badge ${color}">${CUSTOM_BUTTON_COLORS[color]}</span></td><td class="link-cell"><a href="${url}" target="_blank" rel="noopener">${url}</a></td><td style="text-align:center;color:${b.enabled ? 'green' : 'red'};font-weight:bold;">${b.enabled ? 'ON' : 'OFF'}</td><td style="text-align:center;"><label class="switch"><input type="checkbox" onchange="toggleCustomButton('${id}')" ${b.enabled ? 'checked' : ''}><span class="slider"></span></label></td><td><div class="action-buttons-group"><button class="icon-button edit" onclick="openCustomButtonModal('${id}')" title="Edit"><i class="fas fa-edit"></i></button><button class="icon-button delete" onclick="deleteCustomButton('${id}')" title="Hapus"><i class="fas fa-trash-alt"></i></button></div></td></tr>`;
         }).join('');
     }
 
@@ -3723,7 +3723,7 @@
         });
     };
 
-    function updateSetlokasiStatusDisplay() { const statusText = isLocationEnabledAdmin ? 'ON' : 'OFF'; const statusColor = isLocationEnabledAdmin ? 'green' : 'red'; locationSettingsTableBody.innerHTML = `<tr><td>${currentLocationKeyAdmin}</td><td>${defaultLocationCoordinate}</td><td>${allowedRadiusMeterAdmin}m</td><td style="color:${statusColor};font-weight:bold;">${statusText}</td><td><button class="icon-button" onclick="openSetlokasiModal()"><i class="fas fa-map-marker-alt"></i></button></td></tr>`; }
+    function updateSetlokasiStatusDisplay() { const statusText = isLocationEnabledAdmin ? 'ON' : 'OFF'; const statusColor = isLocationEnabledAdmin ? 'green' : 'red'; locationSettingsTableBody.innerHTML = `<tr><td>${currentLocationKeyAdmin}</td><td>${defaultLocationCoordinate}</td><td>${allowedRadiusMeterAdmin}m</td><td style="color:${statusColor};font-weight:bold;">${statusText}</td><td><button class="icon-button edit" onclick="openSetlokasiModal()"><i class="fas fa-edit"></i></button></td></tr>`; }
     function renderMinDurationSettingsTable() { const statusText = isMinDurationEnabledAdmin ? 'ON' : 'OFF'; const statusColor = isMinDurationEnabledAdmin ? 'green' : 'red'; const displayString = `${formatSecondsToHMS(minSubmitDurationSecondsAdmin)} (${minSubmitDurationSecondsAdmin/60} menit)`; minDurationSettingsTableBody.innerHTML = `<tr><td>${displayString}</td><td style="color:${statusColor};font-weight:bold;">${statusText}</td><td><button class="icon-button edit" onclick="openSetMinDurationModal()"><i class="fas fa-edit"></i></button></td></tr>`; }
 
     window.openSetlokasiModal = () => document.getElementById('setlokasiModal').style.display = 'flex';
