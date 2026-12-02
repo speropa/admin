@@ -30,3 +30,9 @@
 
 ### Cara kembali ke versi lama
 Upload kembali `AdminV2.html` (cadangan) sebagai file utama repo Admin dan hapus file lain di atas.
+
+## 2026-12-02 (v3) — Perbaikan setelah uji coba
+1. **Data peserta dan token kosong saat login pertama.** Data siswa dan token diambil dari server kelas 7, 8, dan 9. Admin menunggu login ke ketiga server itu hanya 3 detik, jadi di jaringan lambat datanya diambil sebelum login selesai. Sekarang batas tunggunya 15 detik (`admin.js`). Kalau login lebih cepat selesai, tidak ada tambahan waktu tunggu.
+2. **Halaman Cetak Kartu tidak lagi dimuat saat login.** Sekarang baru dimuat ketika menu Cetak Kartu dibuka (`admin.js`), supaya tidak berebut jaringan dengan pemuatan data Admin.
+3. **Notifikasi "Data BERHASIL disimpan ke Database Aturan dan kartu dimuat!" dihapus** dari `kartu.html`. Notifikasi untuk kegagalan tetap ada.
+4. Nomor versi dinaikkan: `admin.js?v=3` di `index.html`, `kartu.html?v=3` di `admin.js`.
