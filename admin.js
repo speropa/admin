@@ -302,7 +302,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebas
 
     async function loadAndSetPrintCardUrl() {
         const frame = document.getElementById('printCardFrame');
-        if (frame && !frame.getAttribute('src')) { frame.src = 'kartu.html?v=3'; }
+        if (frame) { frame.src = 'kartu.html?v=4'; }
     }
 
     async function loadOneTimeData() {
@@ -3043,7 +3043,14 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebas
     window.closeResetStudentModal = () => { document.getElementById('resetStudentModal').style.display = 'none'; studentKeyForAction = null; };
     window.closeSubmitAnswerModal = () => { document.getElementById('submitAnswerModal').style.display = 'none'; studentKeyForAction = null; };
     window.closeDeleteAnswerModal = () => { document.getElementById('deleteAnswerModal').style.display = 'none'; studentKeyForAction = null; };
-    window.closePrintCardModal = () => { document.getElementById('printCardModal').style.display = 'none'; };
+    window.closePrintCardModal = () => {
+        document.getElementById('printCardModal').style.display = 'none';
+        const frame = document.getElementById('printCardFrame');
+        if (frame) frame.src = 'about:blank';
+    };
+    window.addEventListener('message', (e) => {
+        if (e.origin === window.location.origin && e.data && e.data.type === 'kartu-close') window.closePrintCardModal();
+    });
     window.openPrintCardModal = () => { loadAndSetPrintCardUrl(); document.getElementById('printCardModal').style.display = 'flex'; };
 
     window.openCopyPrintModal = (tableId, modalTitle) => {
