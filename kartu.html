@@ -684,7 +684,13 @@
 
         changeDataBtn.addEventListener('click', () => showModal(true));
 
-        closeModalBtn.addEventListener('click', hideModal);
+        closeModalBtn.addEventListener('click', () => {
+            hideModal();
+            // Kalau kartu belum pernah ditampilkan, tutup juga jendela Cetak Kartu di Admin
+            if (mainAppViewContainer.style.display === 'none' && window.parent !== window) {
+                window.parent.postMessage({ type: 'kartu-close' }, window.location.origin);
+            }
+        });
 
         modalSaveBtn.addEventListener('click', async () => {
             showLoadingSpinner(modalLoadingSpinner);
