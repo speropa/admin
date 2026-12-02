@@ -36,3 +36,8 @@ Upload kembali `AdminV2.html` (cadangan) sebagai file utama repo Admin dan hapus
 2. **Halaman Cetak Kartu tidak lagi dimuat saat login.** Sekarang baru dimuat ketika menu Cetak Kartu dibuka (`admin.js`), supaya tidak berebut jaringan dengan pemuatan data Admin.
 3. **Notifikasi "Data BERHASIL disimpan ke Database Aturan dan kartu dimuat!" dihapus** dari `kartu.html`. Notifikasi untuk kegagalan tetap ada.
 4. Nomor versi dinaikkan: `admin.js?v=3` di `index.html`, `kartu.html?v=3` di `admin.js`.
+
+## 2026-12-02 (v4) — Perbaikan jendela Cetak Kartu
+1. Kalau formulir "Isilah Data Kartu Ujian" ditutup dengan tanda silang sebelum kartu pernah ditampilkan, jendela Cetak Kartu di Admin ikut tertutup (tidak lagi kosong). Kalau kartu sudah tampil lalu Anda menekan "Ganti Data" dan menutup formulirnya, Anda kembali ke kartu seperti biasa.
+2. Setiap kali menu Cetak Kartu dibuka, halamannya dimuat ulang dari awal, jadi formulir selalu muncul lagi tanpa perlu refresh. Saat ditutup, halaman kartu dikosongkan.
+3. Nomor versi: `admin.js?v=4` di `index.html`, `kartu.html?v=4` di `admin.js`.
