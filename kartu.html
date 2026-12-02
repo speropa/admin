@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cetak Kartu Peserta Ujian</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --header-bg-color: #e67e22;
+            --header-text-color: #ffffff;
+            --main-text-color: #000000;
+            --dark-blue: #2c3e50;
+            --border-color: #000000;
+            --light-text: #666;
+            --ribbon-bg-color: #6c7a89;
+            --button-primary-bg: #3498db;
+            --button-primary-hover: #2980b9;
+            --button-secondary-bg: #e74c3c;
+            --button-secondary-hover: #c0392b;
+            --button-disabled-bg: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #e0e0e0;
+            display: block; 
+            min-height: 100vh;
+            color: var(--main-text-color);
+            overflow-x: hidden; 
+        }
+
+        .main-app-view-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* --- WRAPPER UNTUK SCROLLING DI HP --- */
+        .preview-scroller {
+            width: 100%;
+            overflow-x: auto; 
+            display: flex;
+            justify-content: center; 
+            padding-bottom: 20px;
+            -webkit-overflow-scrolling: touch; 
+        }
+
+        @media (max-width: 22cm) {
+            .preview-scroller {
+                justify-content: flex-start;
+                padding-left: 10px; 
+            }
+        }
+        /* ------------------------------------------ */
+
+        .action-buttons-after-render {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-content h2 {
+            margin-top: 0;
+            color: var(--dark-blue);
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+        .modal-content .close-button {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 30px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .modal-content .close-button:hover,
+        .modal-content .close-button:focus {
+            color: #333;
+        }
+
+        #modal-input-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            align-items: start;
+            justify-items: stretch;
+        }
+        .modal-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .modal-input-group label {
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+        .modal-input-group select,
+        .modal-input-group input[type="text"] {
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid #bdc3c7;
+            font-size: 1em;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        #modal-save-btn {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .action-button, .download-button {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            transition: background-color 0.3s, box-shadow 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-button {
+            background-color: var(--button-primary-bg);
+        }
+        .action-button:hover {
+            background-color: var(--button-primary-hover);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .download-button {
+            background-color: var(--button-secondary-bg);
+        }
+        .download-button:hover { 
+            background-color: var(--button-secondary-hover); 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .spinner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--dark-blue);
+            font-weight: 600;
+            z-index: 1050;
+            border-radius: 8px;
+        }
+        #global-download-spinner {
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+        }
+        .spinner-overlay i {
+            color: var(--button-primary-bg);
+        }
+        #global-download-spinner i {
+            color: white;
+        }
+        .spinner-overlay #download-progress-percent {
+            font-size: 2em;
+            margin-top: 10px;
+        }
+
+        .page-a4 {
+            width: 21cm;
+            padding: 0.5cm;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            margin: 0 auto; 
+            flex-shrink: 0; 
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 10cm);
+            gap: 0;
+            width: 20cm;
+            box-sizing: border-box;
+        }
+
+        .student-card { 
+            background: #ffffff; 
+            border: 2px solid var(--border-color);
+            box-sizing: border-box; 
+            width: 10cm; 
+            height: 5.64cm; 
+            overflow: hidden; 
+            position: relative; 
+            display: flex; 
+            flex-direction: column; 
+        } 
+         
+        .card-top-header {
+            background-color: var(--header-bg-color); 
+            width: calc(100% - 10mm);
+            height: 20mm;
+            display: flex; 
+            align-items: center; 
+            padding: 0 3mm; 
+            box-sizing: border-box; 
+            position: relative; 
+            z-index: 10;
+        }
+        .header-logo { width: 10mm; height: 10mm; margin-right: 3mm; object-fit: cover; flex-shrink: 0; }
+        .school-info-header {
+            flex-grow: 1; color: var(--header-text-color); line-height: 1.2; font-weight: 600;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .school-info-header span:first-child { font-size: 1.3em; font-weight: 800; white-space: nowrap; }
+        .school-info-header span:last-child { font-size: 0.8em; font-weight: 500; white-space: nowrap; }
+
+        .card-main-title {
+            width: calc(100% - 10mm); padding: 1.5mm 3mm; box-sizing: border-box; text-align: center;
+            font-size: 0.8em; font-weight: 800; color: #000000; text-transform: uppercase;
+            line-height: 1.2; padding-bottom: 1mm; z-index: 10;
+        }
+
+        .student-details-body {
+            width: calc(100% - 10mm); padding: 1.5mm 3mm; box-sizing: border-box; flex-grow: 1;
+            display: flex; flex-direction: column; justify-content: flex-start; z-index: 10; color: #000000;
+        }
+        .student-details-body p { margin: 0.5mm 0; font-size: 0.65em; line-height: 1.25; display: flex; align-items: baseline; }
+        .student-details-body .label { display: inline-block; width: 22mm; font-weight: 700; flex-shrink: 0; }
+
+        .signature-footer-area {
+            width: calc(100% - 10mm); padding: 0; box-sizing: border-box; position: relative;
+            margin-top: auto; z-index: 10; min-height: 22mm;
+        }
+         
+        .date-location {
+            position: absolute;
+            bottom: 21mm; 
+            left: 46mm; 
+            font-size: 0.7em;
+            font-weight: bold; 
+            color: var(--main-text-color);
+            z-index: 1; 
+            white-space: nowrap; 
+        }
+
+        .signature-details {
+            position: absolute;
+            bottom: 5mm; 
+            left: 46mm;   
+            z-index: 1;
+            line-height: 1.2;
+        }
+
+        .signature-name, .signature-nip {
+            font-size: 0.7em;
+            font-weight: bold; 
+            color: var(--main-text-color);
+            margin: 0;
+            padding: 0;
+        }
+         
+        .signature-stamp-img {
+            position: absolute;
+            bottom: 8mm; 
+            right: 28mm; 
+            width: 23mm;
+            height: 15mm;
+            object-fit: contain; 
+            z-index: 0;
+        }
+
+        /* --- STYLES FOR BARCODE --- */
+        .barcode-area {
+            position: absolute;
+            bottom: 6mm; 
+            left: 4mm;   
+            display: flex;
+            flex-direction: row; 
+            align-items: center;
+            z-index: 20;
+        }
+        .barcode-img {
+            width: 17mm;
+            height: 17mm;
+            object-fit: contain;
+        }
+        .barcode-label {
+            font-size: 0.5em;
+            font-weight: bold;
+            white-space: nowrap;
+            /* Rotate -90 degrees (reading bottom to top) */
+            transform: rotate(-90deg);
+            width: 20mm; 
+            text-align: center;
+            margin-left: -8mm; 
+            margin-bottom: 0;
+        }
+        /* -------------------------- */
+         
+        .card-right-ribbon {
+            position: absolute; top: 0; right: 0; width: 10mm; height: 100%;
+            background: linear-gradient(to bottom, var(--ribbon-bg-color), rgba(108, 122, 137, 0)); 
+            display: flex; justify-content: center; align-items: center; box-sizing: border-box; z-index: 12; 
+        }
+        .ribbon-peserta-text {
+            font-size: 6mm; 
+            line-height: 0.9;
+            font-weight: 900; 
+            color: var(--header-text-color);
+            text-transform: uppercase; 
+            text-align: center; 
+            margin-bottom: 14mm;
+        }
+
+        .school-logo-watermark {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://raw.githubusercontent.com/smp2pajangan/gambar/refs/heads/main/logosmpn2pjg.png');
+            background-repeat: no-repeat;
+            background-position: 3.5cm center; 
+            background-size: 110mm auto;
+            opacity: 0.05; pointer-events: none; z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-app-view-container" id="main-app-view-container" style="display: none;">
+        <div class="action-buttons-after-render">
+            <button id="change-data-btn" class="action-button"><i class="fas fa-sync-alt"></i> GANTI DATA KARTU UJIAN</button>
+            <button id="download-cards-btn" class="download-button">
+                <i class="fas fa-file-pdf"></i> UNDUH KARTU UJIAN
+            </button>
+        </div>
+        
+        <div class="preview-scroller">
+            <div id="contentToDownload" class="page-a4">
+                <div class="card-grid" id="studentCardGrid">
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <div id="exam-data-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-button" id="close-modal-btn">&times;</span>
+            <h2>Isilah Data Kartu Ujian</h2>
+            
+            <div id="modal-input-grid">
+                <div class="modal-input-group">
+                    <label for="modal-class-select">Pilih Tingkat Kelas:</label>
+                    <select id="modal-class-select">
+                        <option value="7">Kelas 7</option>
+                        <option value="8">Kelas 8</option>
+                        <option value="9">Kelas 9</option>
+                    </select>
+                </div>
+                <div class="modal-input-group">
+                    <label for="modal-academic-year-input">Tahun Ajaran:</label>
+                    <input type="text" id="modal-academic-year-input" value="">
+                </div>
+                <div class="modal-input-group">
+                    <label for="modal-exam-title-input">Judul Ujian:</label>
+                    <input type="text" id="modal-exam-title-input" value="">
+                </div>
+                <div class="modal-input-group">
+                    <label for="modal-exam-date-input">Tanggal Ujian:</label>
+                    <input type="text" id="modal-exam-date-input" value="">
+                </div>
+                <div class="modal-input-group">
+                    <label for="modal-principal-name-input">Nama Kepala Sekolah:</label>
+                    <input type="text" id="modal-principal-name-input" value="">
+                </div>
+                <div class="modal-input-group">
+                    <label for="modal-nip-number-input">NIP:</label>
+                    <input type="text" id="modal-nip-number-input" value="">
+                </div>
+                <button id="modal-save-btn" class="action-button"><i class="fas fa-save"></i> SIMPAN</button>
+            </div>
+
+            <div id="modal-loading-spinner" class="spinner-overlay" style="display: none;">
+                <i class="fas fa-spinner fa-spin fa-3x"></i>
+                <p>Memuat data...</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="global-download-spinner" class="spinner-overlay" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999;">
+        <i class="fas fa-spinner fa-spin fa-5x"></i>
+        <p class="mt-4">Sedang membuat dan mengunduh PDF...</p>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
+        import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
+        import { configAturan, config7, config8, config9 } from "./firebase-config.js?v=1";
+
+        // Inisialisasi Semua App
+        const appAturan = initializeApp(configAturan, "appAturan");
+        const app7 = initializeApp(config7, "app7");
+        const app8 = initializeApp(config8, "app8");
+        const app9 = initializeApp(config9, "app9");
+
+        // Auth & DB Instances
+        const authAturan = getAuth(appAturan);
+        const dbAturan = getDatabase(appAturan);
+
+        const auth7 = getAuth(app7);
+        const db7 = getDatabase(app7);
+
+        const auth8 = getAuth(app8);
+        const db8 = getDatabase(app8);
+
+        const auth9 = getAuth(app9);
+        const db9 = getDatabase(app9);
+
+        // Tidak ada lagi login otomatis. Halaman ini memakai sesi login dari Panel Admin
+        // (sama-sama di speropa.github.io, jadi sesinya terbaca di sini).
+        function waitForSession(authInstance) {
+            return new Promise(resolve => {
+                const unsub = onAuthStateChanged(authInstance, user => {
+                    if (user) { unsub(); resolve(user); }
+                });
+                setTimeout(() => { unsub(); resolve(authInstance.currentUser); }, 3000);
+            });
+        }
+
+        async function authenticateAll() {
+            const users = await Promise.all([authAturan, auth7, auth8, auth9].map(waitForSession));
+            if (!users[0]) {
+                const msg = "Sesi login tidak ditemukan. Silakan login dulu lewat Panel Admin, lalu buka menu Cetak Kartu dari sana.";
+                alert(msg);
+                throw new Error(msg);
+            }
+            return true;
+        }
+
+        let allStudents = [];
+        let currentExamData = {
+            class: '7',
+            academicYear: '2025/2026',
+            examTitle: 'ASSESMEN SEMESTER AKHIR TAHUN',
+            examDate: '12 Desember 2025',
+            principalName: 'Heru Supranoto, S.Pd.',
+            nipNumber: '196609271993121003'
+        };
+
+        const mainAppViewContainer = document.getElementById('main-app-view-container');
+        const changeDataBtn = document.getElementById('change-data-btn');
+        const downloadCardsBtn = document.getElementById('download-cards-btn');
+        const studentCardGrid = document.getElementById('studentCardGrid');
+        const contentToDownload = document.getElementById('contentToDownload');
+
+        const examDataModal = document.getElementById('exam-data-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalClassSelect = document.getElementById('modal-class-select');
+        const modalAcademicYearInput = document.getElementById('modal-academic-year-input');
+        const modalExamTitleInput = document.getElementById('modal-exam-title-input');
+        const modalExamDateInput = document.getElementById('modal-exam-date-input');
+        const modalPrincipalNameInput = document.getElementById('modal-principal-name-input');
+        const modalNipNumberInput = document.getElementById('modal-nip-number-input');
+        const modalSaveBtn = document.getElementById('modal-save-btn');
+        const modalLoadingSpinner = document.getElementById('modal-loading-spinner');
+        const modalInputGrid = document.getElementById('modal-input-grid');
+
+        const globalDownloadSpinner = document.getElementById('global-download-spinner');
+
+        const signatureUrl = 'ttd.png';
+        const barcodeUrl = 'barcode.png';
+
+        const padNumber = (num, length) => String(num).padStart(length, '0');
+
+        const createStudentCard = (student) => {
+            const card = document.createElement('div');
+            card.classList.add('student-card');
+            const studentId = student.id || 'N/A';
+            const studentName = student.name || 'N/A';
+            const studentClass = student.class || 'N/A';
+            const studentRoom = student.room || 'N/A';
+            card.innerHTML = `
+                <div class="school-logo-watermark"></div>
+                <div class="card-top-header">
+                    <img src="https://raw.githubusercontent.com/smp2pajangan/gambar/refs/heads/main/logosmpn2pjg.png" alt="Logo Sekolah" class="header-logo">
+                    <div class="school-info-header"><span>SMP N 2 PAJANGAN</span><span>TAHUN AJARAN ${currentExamData.academicYear}</span></div>
+                </div>
+                <div class="card-main-title">${currentExamData.examTitle}</div>
+                <div class="student-details-body">
+                    <p><span class="label">ID-Siswa</span>:&nbsp;${padNumber(studentId, 3)}</p>
+                    <p><span class="label">Nama</span>:&nbsp;${studentName}</p>
+                    <p><span class="label">Kelas</span>:&nbsp;${studentClass}</p>
+                    <p><span class="label">Ruang</span>:&nbsp;${padNumber(studentRoom, 2)}</p>
+                </div>
+                <div class="signature-footer-area">
+                    <div class="barcode-area">
+                        <img src="${barcodeUrl}" alt="Barcode Ujian" class="barcode-img">
+                        <div class="barcode-label">Scan Link Ujian</div>
+                    </div>
+                    
+                    <img src="${signatureUrl}" alt="Tanda Tangan & Cap" class="signature-stamp-img" onerror="this.style.display='none'">
+                    <div class="date-location">Pajangan, ${currentExamData.examDate}</div>
+                    <div class="signature-details">
+                        <p class="signature-name">${currentExamData.principalName}</p>
+                        <p class="signature-nip">NIP. ${currentExamData.nipNumber}</p> 
+                    </div>
+                </div>
+                <div class="card-right-ribbon"><div class="ribbon-peserta-text">P<br>E<br>S<br>E<br>R<br>T<br>A</div></div>`;
+            return card;
+        };
+
+        function renderAllCards() {
+            studentCardGrid.innerHTML = '';
+            allStudents.forEach((student, index) => {
+                const card = createStudentCard(student);
+                studentCardGrid.appendChild(card);
+
+                if ((index + 1) % 10 === 0 && index < allStudents.length - 1) {
+                    const breakDiv = document.createElement('div');
+                    breakDiv.style.height = '1.5cm'; 
+                    breakDiv.style.width = '100%';
+                    breakDiv.style.gridColumn = '1 / -1';
+                    studentCardGrid.appendChild(breakDiv);
+                }
+            });
+        }
+
+        // FUNGSI MEMUAT SETTINGS DARI DB ATURAN
+        async function initializeSettings() {
+            showLoadingSpinner(modalLoadingSpinner); 
+            examDataModal.style.display = 'flex';    
+            modalInputGrid.style.display = 'none';   
+            modalSaveBtn.style.display = 'none';
+
+            try {
+                if (!authAturan.currentUser) {
+                    await authenticateAll();
+                }
+                
+                // Ambil settings dari DB ATURAN
+                const settingsSnapshot = await get(ref(dbAturan, 'settings/print_card_settings'));
+                if (settingsSnapshot.exists()) {
+                    const fetchedSettings = settingsSnapshot.val();
+                    
+                    currentExamData.academicYear = fetchedSettings.academicYear || currentExamData.academicYear;
+                    currentExamData.examTitle = fetchedSettings.examTitle || currentExamData.examTitle;
+                    currentExamData.examDate = fetchedSettings.examDate || currentExamData.examDate;
+                    currentExamData.principalName = fetchedSettings.principalName || currentExamData.principalName;
+                    currentExamData.nipNumber = fetchedSettings.nipNumber || currentExamData.nipNumber;
+                }
+            } catch (err) {
+                console.error("Gagal inisialisasi settings:", err);
+            }
+
+            // Update UI Input
+            modalAcademicYearInput.value = currentExamData.academicYear;
+            modalExamTitleInput.value = currentExamData.examTitle;
+            modalExamDateInput.value = currentExamData.examDate;
+            modalPrincipalNameInput.value = currentExamData.principalName;
+            modalNipNumberInput.value = currentExamData.nipNumber;
+            modalClassSelect.value = '7'; // Default class
+
+            // Tampilkan form
+            hideLoadingSpinner(modalLoadingSpinner);
+            modalInputGrid.style.display = 'grid';
+            modalSaveBtn.style.display = 'block';
+        }
+
+        // FUNGSI LOAD DATA SISWA DARI DB SESUAI PILIHAN KELAS
+        async function loadDataAndRender() {
+            allStudents = [];
+            const selectedGrade = modalClassSelect.value; // "7", "8", "9"
+
+            try {
+                if (!authAturan.currentUser) {
+                    await authenticateAll();
+                }
+
+                // TENTUKAN DB MANA YANG AKAN DIAMBIL BERDASARKAN PILIHAN
+                let targetDb;
+                if (selectedGrade === '7') targetDb = db7;
+                else if (selectedGrade === '8') targetDb = db8;
+                else if (selectedGrade === '9') targetDb = db9;
+                else targetDb = db7; // Fallback
+
+                // Ambil data siswa dari DB yang sesuai
+                const snapshot = await get(ref(targetDb, 'students/'));
+                
+                if (snapshot.exists()) {
+                    const data = snapshot.val();
+                    const allData = Object.values(data);
+                    
+                    // Filter siswa (untuk memastikan hanya kelas yang relevan, meski DB sudah dipisah)
+                    // Dan juga untuk sorting
+                    allStudents = allData.filter(student => {
+                        if (!student.class) return false;
+                        return student.class.startsWith(selectedGrade);
+                    });
+                    
+                    // Sortir berdasarkan ID
+                    allStudents.sort((a, b) => (a.id || 0) - (b.id || 0));
+                }
+                
+                // Update currentExamData class agar sesuai pilihan
+                currentExamData.class = selectedGrade;
+
+                renderAllCards();
+            } catch (error) {
+                console.error("Kesalahan umum saat memuat data:", error);
+                alert("Terjadi kesalahan saat memuat data siswa: " + error.message);
+                hideLoadingSpinner(modalLoadingSpinner);
+            } 
+        }
+
+        function showModal(prefill = false) {
+            modalClassSelect.value = currentExamData.class || '7';
+            modalAcademicYearInput.value = currentExamData.academicYear;
+            modalExamTitleInput.value = currentExamData.examTitle;
+            modalExamDateInput.value = currentExamData.examDate;
+            modalPrincipalNameInput.value = currentExamData.principalName;
+            modalNipNumberInput.value = currentExamData.nipNumber;
+
+            examDataModal.style.display = 'flex';
+            hideLoadingSpinner(modalLoadingSpinner);
+            modalInputGrid.style.display = 'grid';
+            modalSaveBtn.style.display = 'block';
+        }
+
+        function hideModal() {
+            examDataModal.style.display = 'none';
+        }
+
+        function showLoadingSpinner(spinnerElement) {
+            spinnerElement.style.display = 'flex';
+        }
+
+        function hideLoadingSpinner(spinnerElement) {
+            spinnerElement.style.display = 'none';
+        }
+
+        changeDataBtn.addEventListener('click', () => showModal(true));
+
+        closeModalBtn.addEventListener('click', hideModal);
+
+        modalSaveBtn.addEventListener('click', async () => {
+            showLoadingSpinner(modalLoadingSpinner);
+            modalInputGrid.style.display = 'none';
+            modalSaveBtn.style.display = 'none';
+
+            // Update Data di Memori
+            currentExamData.academicYear = modalAcademicYearInput.value;
+            currentExamData.examTitle = modalExamTitleInput.value;
+            currentExamData.examDate = modalExamDateInput.value;
+            currentExamData.principalName = modalPrincipalNameInput.value;
+            currentExamData.nipNumber = modalNipNumberInput.value;
+            currentExamData.class = modalClassSelect.value;
+
+            const newDataToSave = {
+                academicYear: currentExamData.academicYear,
+                examTitle: currentExamData.examTitle,
+                examDate: currentExamData.examDate,
+                principalName: currentExamData.principalName,
+                nipNumber: currentExamData.nipNumber
+            };
+
+            // SIMPAN SETTINGS KE DB ATURAN
+            try {
+                if (!authAturan.currentUser) {
+                    await authenticateAll();
+                }
+                
+                await set(ref(dbAturan, 'settings/print_card_settings'), newDataToSave);
+                
+                // Setelah simpan, load data siswa dari DB yang dipilih
+                await loadDataAndRender();
+                
+                alert("Data BERHASIL disimpan ke Database Aturan dan kartu dimuat!");
+                hideLoadingSpinner(modalLoadingSpinner);
+                hideModal();
+                mainAppViewContainer.style.display = 'flex';
+
+            } catch (error) {
+                console.error("Gagal menyimpan data:", error);
+                alert("GAGAL menyimpan data: " + error.message);
+                
+                hideLoadingSpinner(modalLoadingSpinner);
+                modalInputGrid.style.display = 'grid';
+                modalSaveBtn.style.display = 'block';
+            }
+        });
+
+        downloadCardsBtn.addEventListener('click', async () => {
+            downloadCardsBtn.disabled = true;
+            downloadCardsBtn.style.opacity = '0.7';
+            downloadCardsBtn.style.cursor = 'not-allowed';
+
+            showLoadingSpinner(globalDownloadSpinner);
+            
+            try {
+                await downloadPdf();
+            } catch (error) {
+                console.error("Download failed:", error);
+            } finally {
+                hideLoadingSpinner(globalDownloadSpinner);
+                downloadCardsBtn.disabled = false;
+                downloadCardsBtn.style.opacity = '1';
+                downloadCardsBtn.style.cursor = 'pointer';
+            }
+        });
+
+        // SAAT APLIKASI DIMULAI:
+        document.addEventListener('DOMContentLoaded', () => {
+            mainAppViewContainer.style.display = 'none';
+            // PANGGIL FUNGSI INISIALISASI SETTINGS
+            initializeSettings();
+        });
+    </script>
+    <script>
+        async function downloadPdf() {
+            const element = document.getElementById('contentToDownload');
+            const classValue = document.getElementById('modal-class-select').value;
+            const examTitle = document.getElementById('modal-exam-title-input').value;
+            const filenameBase = `kartu_peserta_kelas_${classValue}_${examTitle.replace(/\s/g, '_').replace(/[^a-zA-Z0-9_]/g, '')}`;
+            const filename = `${filenameBase}_${new Date().toLocaleDateString('id-ID').replace(/\//g, '-')}.pdf`;
+
+            const elementToPrint = element.cloneNode(true);
+            const printContainer = document.createElement('div');
+             
+            printContainer.style.position = 'absolute';
+            printContainer.style.left = '-9999px';
+            printContainer.style.top = '0';
+            printContainer.style.width = '21cm';
+             
+            printContainer.appendChild(elementToPrint);
+            document.body.appendChild(printContainer);
+             
+            const options = {
+                margin: 0,
+                filename: filename,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2.5,
+                    logging: false,
+                    letterRendering: true, 
+                    useCORS: true,
+                    windowHeight: elementToPrint.scrollHeight 
+                },
+                jsPDF: { unit: 'cm', format: 'a4', orientation: 'portrait' }
+            };
+
+            try {
+                await html2pdf().from(elementToPrint).set(options).save();
+            } catch (err) {
+                console.error("Gagal membuat PDF:", err);
+                const errorDiv = document.createElement('div');
+                errorDiv.textContent = 'Gagal mengunduh PDF. Silakan coba lagi.';
+                errorDiv.style.color = 'red';
+                errorDiv.style.padding = '10px';
+                errorDiv.style.backgroundColor = '#ffdddd';
+                errorDiv.style.border = '1px solid red';
+                errorDiv.style.borderRadius = '5px';
+                document.body.insertBefore(errorDiv, document.body.firstChild);
+                setTimeout(() => errorDiv.remove(), 5000); 
+                throw err;
+            } finally {
+                document.body.removeChild(printContainer);
+            }
+        };
+        window.downloadPdf = downloadPdf;
+    </script>
+</body>
+</html>
