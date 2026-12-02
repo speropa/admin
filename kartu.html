@@ -438,7 +438,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
         import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
-        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
+        import { initializeAuth, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
         import { configAturan, config7, config8, config9 } from "./firebase-config.js?v=1";
 
         // Inisialisasi Semua App
@@ -448,16 +448,16 @@
         const app9 = initializeApp(config9, "app9");
 
         // Auth & DB Instances
-        const authAturan = getAuth(appAturan);
+        const authAturan = initializeAuth(appAturan, { persistence: browserLocalPersistence });
         const dbAturan = getDatabase(appAturan);
 
-        const auth7 = getAuth(app7);
+        const auth7 = initializeAuth(app7, { persistence: browserLocalPersistence });
         const db7 = getDatabase(app7);
 
-        const auth8 = getAuth(app8);
+        const auth8 = initializeAuth(app8, { persistence: browserLocalPersistence });
         const db8 = getDatabase(app8);
 
-        const auth9 = getAuth(app9);
+        const auth9 = initializeAuth(app9, { persistence: browserLocalPersistence });
         const db9 = getDatabase(app9);
 
         // Tidak ada lagi login otomatis. Halaman ini memakai sesi login dari Panel Admin
@@ -718,7 +718,6 @@
                 // Setelah simpan, load data siswa dari DB yang dipilih
                 await loadDataAndRender();
                 
-                alert("Data BERHASIL disimpan ke Database Aturan dan kartu dimuat!");
                 hideLoadingSpinner(modalLoadingSpinner);
                 hideModal();
                 mainAppViewContainer.style.display = 'flex';
