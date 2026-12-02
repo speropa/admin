@@ -1,6 +1,6 @@
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
     import { getDatabase, ref, push, onValue, update, remove, get, set, off, child, query, orderByChild, startAt, limitToLast } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, EmailAuthProvider, reauthenticateWithCredential, setPersistence, inMemoryPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
+    import { getAuth, initializeAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, EmailAuthProvider, reauthenticateWithCredential, setPersistence, inMemoryPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
 
     import { configAturan, config7, config8, config9 } from "./firebase-config.js?v=1";
 
@@ -9,16 +9,16 @@
     const app8 = initializeApp(config8, "app8");
     const app9 = initializeApp(config9, "app9");
 
-    const authAturan = getAuth(appAturan);
+    const authAturan = initializeAuth(appAturan, { persistence: browserLocalPersistence });
     const dbAturan = getDatabase(appAturan);
 
-    const auth7 = getAuth(app7);
+    const auth7 = initializeAuth(app7, { persistence: browserLocalPersistence });
     const db7 = getDatabase(app7);
 
-    const auth8 = getAuth(app8);
+    const auth8 = initializeAuth(app8, { persistence: browserLocalPersistence });
     const db8 = getDatabase(app8);
 
-    const auth9 = getAuth(app9);
+    const auth9 = initializeAuth(app9, { persistence: browserLocalPersistence });
     const db9 = getDatabase(app9);
 
     const defaultLocationCoordinate = '-7.868779, 110.284737';
@@ -250,7 +250,7 @@
         showSection('dashboardSection');
     }
 
-    const waitForAuth = (authInstance) => {
+    const waitForAuth = (authInstance, timeoutMs = 3000) => {
         return new Promise(resolve => {
             if (authInstance.currentUser) { resolve(authInstance.currentUser); return; }
             const unsubscribe = onAuthStateChanged(authInstance, (user) => {
@@ -262,7 +262,7 @@
             setTimeout(() => {
                 unsubscribe();
                 resolve(authInstance.currentUser);
-            }, 3000);
+            }, timeoutMs);
         });
     };
 
@@ -280,12 +280,11 @@
             loadingOverlay.style.display = 'flex';
 
             try {
-                await Promise.all([waitForAuth(auth7), waitForAuth(auth8), waitForAuth(auth9)]);
+                await Promise.all([waitForAuth(auth7, 15000), waitForAuth(auth8, 15000), waitForAuth(auth9, 15000)]);
             } catch (e) {
                 console.error("Auth sync warning", e);
             }
 
-            await loadAndSetPrintCardUrl();
             await loadOneTimeData();
 
             bsPopulateTahunAjaranDropdowns();
@@ -303,7 +302,7 @@
 
     async function loadAndSetPrintCardUrl() {
         const frame = document.getElementById('printCardFrame');
-        if (frame && !frame.getAttribute('src')) { frame.src = 'kartu.html?v=1'; }
+        if (frame && !frame.getAttribute('src')) { frame.src = 'kartu.html?v=3'; }
     }
 
     async function loadOneTimeData() {
@@ -613,6 +612,7 @@
                 onDataReceived();
             }, (error) => {
                 console.warn(`Gagal memuat Token dari server Kelas ${label}:`, error);
+                showNotification(`Gagal memuat Token Kelas ${label}: ${error.code || error.message}`, true);
                 checkLoadComplete();
             });
 
@@ -625,6 +625,7 @@
                 onDataReceived();
             }, (error) => {
                 console.warn(`Gagal memuat Siswa dari server Kelas ${label}:`, error);
+                showNotification(`Gagal memuat Siswa Kelas ${label}: ${error.code || error.message}`, true);
                 checkLoadComplete();
             });
         });
@@ -3043,7 +3044,7 @@
     window.closeSubmitAnswerModal = () => { document.getElementById('submitAnswerModal').style.display = 'none'; studentKeyForAction = null; };
     window.closeDeleteAnswerModal = () => { document.getElementById('deleteAnswerModal').style.display = 'none'; studentKeyForAction = null; };
     window.closePrintCardModal = () => { document.getElementById('printCardModal').style.display = 'none'; };
-    window.openPrintCardModal = () => { document.getElementById('printCardModal').style.display = 'flex'; };
+    window.openPrintCardModal = () => { loadAndSetPrintCardUrl(); document.getElementById('printCardModal').style.display = 'flex'; };
 
     window.openCopyPrintModal = (tableId, modalTitle) => {
         currentTableIdToCopy = tableId;
